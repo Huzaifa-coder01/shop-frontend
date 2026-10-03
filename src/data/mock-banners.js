@@ -1,0 +1,40 @@
+// Seed promotional banners (GET /banners).
+
+export const MOCK_BANNERS = [
+  {
+    id: 'banner-eid',
+    title: 'Festive Edit — Up to 25% Off',
+    subtitle: 'Celebrate in chiffon, reshmi and embroidered lawn. Limited pieces available.',
+    image: '/assets/images/shop/banners/festive-edit.jpg',
+    artwork: { base: '#6B1F2B', accent: '#D4B98A', motif: 'damask' },
+    ctaText: 'Shop the Sale',
+    ctaLink: '/sale',
+    startDate: '2026-09-01',
+    endDate: '2026-12-31',
+    active: true,
+  },
+  {
+    id: 'banner-winter',
+    title: 'Winter Collection 2026',
+    subtitle: 'Khaddar, linen and reshmi — warmth woven with tradition.',
+    image: '/assets/images/shop/banners/winter-collection.jpg',
+    artwork: { base: '#27335A', accent: '#E0A060', motif: 'paisley' },
+    ctaText: 'Explore Winter',
+    ctaLink: '/winter',
+    startDate: '2026-10-15',
+    endDate: '2027-02-28',
+    active: true,
+  },
+  {
+    id: 'banner-summer',
+    title: 'Summer Lawn Clearance',
+    subtitle: 'Last chance on this season’s lawn prints.',
+    image: '/assets/images/shop/banners/summer-lawn.jpg',
+    artwork: { base: '#F2D7D9', accent: '#6B1F2B', motif: 'floral' },
+    ctaText: 'Shop Lawn',
+    ctaLink: '/lawn',
+    startDate: '2026-06-01',
+    endDate: '2026-08-31',
+    active: false,
+  },
+];
