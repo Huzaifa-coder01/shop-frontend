@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 
 import { varPath } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function SvgPath() {
   const theme = useTheme();
 

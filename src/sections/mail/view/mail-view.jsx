@@ -18,11 +18,7 @@ import { MailHeader } from '../mail-header';
 import { MailCompose } from '../mail-compose';
 import { MailDetails } from '../mail-details';
 
-// ----------------------------------------------------------------------
-
 const LABEL_INDEX = 'inbox';
-
-// ----------------------------------------------------------------------
 
 export function MailView() {
   const router = useRouter();

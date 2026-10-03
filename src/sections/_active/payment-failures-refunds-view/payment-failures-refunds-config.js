@@ -1,28 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Disputes/Compliance/Audit Log: dense off, sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// This module covers three glossary entries in one workflow queue rather
-// than three separate modules, since they're the same shape (an issue
-// against a transaction that Support/Finance work through to resolution):
-//   - "Failed-Payment Queue" — contributions that didn't process, with
-//     reason codes and retry controls (Support-level).
-//   - "Refund" — return of funds to a contributor, issued ONLY via the
-//     Stripe Refund API, never a manual bank transfer (hard SRS
-//     exclusion — see the "Issue Refund (Stripe)" action label below).
-//   - "Reconciliation Flag" — auto-alert when the internal ledger and
-//     Stripe's records don't match (Finance-level).
-// `type` is the tab dimension; `status` is a shared 4-stage lifecycle
-// (Open → In Progress → Resolved/Rejected) so the three sub-areas don't
-// each need their own bespoke status vocabulary.
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
+export const ENABLE_SORTING = false;
 
 export const ISSUE_TYPE_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -81,8 +61,6 @@ export function canMarkResolved(row) {
   return row.status === 'In Progress';
 }
 
-// ----------------------------------------------------------------------
-
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
   { id: 'id', label: 'Issue ID', width: 130 },
@@ -96,8 +74,6 @@ export const TABLE_HEAD = [
   { id: 'raisedAt', label: 'Raised' },
   { id: 'action', label: 'Actions', width: 160 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const PAYMENT_ISSUE_FILTER_FIELDS = [
   createFilterField.status({
@@ -127,7 +103,6 @@ export const PAYMENT_ISSUE_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = PAYMENT_ISSUE_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;

@@ -8,8 +8,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 import { Scrollbar } from 'src/components/scrollbar';
 import { Iconify, FlagIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function AppTopInstalledCountries({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>
@@ -33,8 +31,6 @@ export function AppTopInstalledCountries({ title, subheader, list, ...other }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Item({ item, sx, ...other }) {
   const largeItem = (

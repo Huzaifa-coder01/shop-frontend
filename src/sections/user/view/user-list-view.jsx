@@ -43,8 +43,6 @@ import { UserTableRow } from '../user-table-row';
 import { UserTableToolbar } from '../user-table-toolbar';
 import { UserTableFiltersResult } from '../user-table-filters-result';
 
-// ----------------------------------------------------------------------
-
 const STATUS_OPTIONS = [{ value: 'all', label: 'All' }, ...USER_STATUS_OPTIONS];
 
 const TABLE_HEAD = [
@@ -55,8 +53,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status', width: 100 },
   { id: '', width: 88 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function UserListView() {
   const table = useTable();

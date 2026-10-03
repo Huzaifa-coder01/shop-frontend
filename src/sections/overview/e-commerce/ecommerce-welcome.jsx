@@ -5,8 +5,6 @@ import Typography from '@mui/material/Typography';
 import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceWelcome({ title, description, action, img, sx, ...other }) {
   const theme = useTheme();
 

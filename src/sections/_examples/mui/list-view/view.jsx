@@ -25,8 +25,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function ListView() {
   const [open, setOpen] = useState(true);
 

@@ -9,8 +9,6 @@ import { ComponentHero } from '../../component-hero';
 import { CopyToClipboard } from './copy-to-clipboard';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function UtilitiesView() {
   const DEMO = [
     { name: 'Text max line', component: <TextMaxLine /> },

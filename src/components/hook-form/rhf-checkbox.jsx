@@ -8,8 +8,6 @@ import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-// ----------------------------------------------------------------------
-
 export function RHFCheckbox({ name, helperText, label, slotProps, ...other }) {
   const { control } = useFormContext();
 
@@ -47,8 +45,6 @@ export function RHFCheckbox({ name, helperText, label, slotProps, ...other }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RHFMultiCheckbox({ name, label, options, slotProps, helperText, ...other }) {
   const { control } = useFormContext();

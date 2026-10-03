@@ -19,8 +19,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 import { ChatHeaderSkeleton } from './chat-skeleton';
 
-// ----------------------------------------------------------------------
-
 export function ChatHeaderDetail({ collapseNav, participants, loading }) {
   const popover = usePopover();
 

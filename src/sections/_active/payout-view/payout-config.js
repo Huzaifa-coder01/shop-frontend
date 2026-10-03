@@ -1,10 +1,3 @@
-// ----------------------------------------------------------------------
-// Read-only reporting module — Payout has no create/edit/delete, only a
-// "View / Export" action per batch, matching the SRS exclusion that
-// admins can never trigger a manual payout, only report on ones Stripe
-// already processed.
-// ----------------------------------------------------------------------
-
 export const STATUS_COLOR = {
   Paid: 'success',
   'In Transit': 'info',

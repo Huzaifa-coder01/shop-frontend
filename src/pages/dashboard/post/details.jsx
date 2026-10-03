@@ -7,8 +7,6 @@ import { useGetPost } from 'src/actions/blog';
 
 import { PostDetailsView } from 'src/sections/blog/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Post details | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

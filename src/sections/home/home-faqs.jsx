@@ -19,8 +19,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { FloatLine, FloatPlusIcon, FloatTriangleDownIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 const FAQs = [
   {
     question: 'How can I get the update?',
@@ -121,8 +119,6 @@ const FAQs = [
     ),
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function HomeFAQs({ sx, ...other }) {
   const [expanded, setExpanded] = useState(FAQs[0].question);
@@ -256,8 +252,6 @@ export function HomeFAQs({ sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function TopLines() {
   return (

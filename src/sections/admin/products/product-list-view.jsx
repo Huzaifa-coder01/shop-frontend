@@ -25,8 +25,6 @@ import { matchesSearch } from 'src/features/products/filter-utils';
 import { getProductStatus } from 'src/features/products/product-utils';
 import { useGetProductsQuery, useUpdateProductMutation, useDeleteProductsMutation, useDuplicateProductMutation, useBulkUpdateProductsMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const ALL = 'all';
 
 export function ProductListView() {
@@ -49,7 +47,6 @@ export function ProductListView() {
 
   const products = useMemo(() => (query.data ?? []).map((p) => ({ ...p, displayStatus: getProductStatus(p) })), [query.data]);
 
-  // Everything except the status tab, so tab counts reflect the other filters
   const baseFiltered = useMemo(
     () =>
       products.filter(

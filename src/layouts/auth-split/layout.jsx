@@ -7,8 +7,6 @@ import { Main, Content } from './main';
 import { HeaderBase } from '../core/header-base';
 import { LayoutSection } from '../core/layout-section';
 
-// ----------------------------------------------------------------------
-
 export function AuthSplitLayout({ sx, section, children }) {
   const mobileNavOpen = useBoolean();
 
@@ -17,9 +15,6 @@ export function AuthSplitLayout({ sx, section, children }) {
   return (
     <LayoutSection
       headerSection={
-        /** **************************************
-         * Header
-         *************************************** */
         <HeaderBase
           disableElevation
           layoutQuery={layoutQuery}
@@ -43,13 +38,7 @@ export function AuthSplitLayout({ sx, section, children }) {
           }}
         />
       }
-      /** **************************************
-       * Footer
-       *************************************** */
       footerSection={null}
-      /** **************************************
-       * Style
-       *************************************** */
       sx={sx}
       cssVars={{
         '--layout-auth-content-width': '420px',

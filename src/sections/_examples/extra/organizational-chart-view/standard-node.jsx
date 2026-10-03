@@ -9,8 +9,6 @@ import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function StandardNode({ name, avatarUrl, role, sx }) {
   const popover = usePopover();
 

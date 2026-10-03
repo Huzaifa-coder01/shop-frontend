@@ -19,8 +19,6 @@ import { useLayoutSection } from 'src/features/homepage/use-homepage';
 
 import { FOOTER_LINKS } from './nav-config';
 
-// ----------------------------------------------------------------------
-
 const SOCIALS = [
   { key: 'facebook', label: 'Facebook', icon: 'ri:facebook-fill' },
   { key: 'instagram', label: 'Instagram', icon: 'ri:instagram-line' },

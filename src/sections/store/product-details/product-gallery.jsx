@@ -9,12 +9,9 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { Media } from 'src/components/shop/common';
 
-// ----------------------------------------------------------------------
-
 function buildSlides(product) {
   if (product.images?.length) {
     const photos = product.images.map((src, index) => ({ key: `img-${index}`, src, alt: `${product.name} – image ${index + 1}` }));
-    // Add a close-up of the cover photo so shoppers can inspect the print
     return [...photos, { key: 'img-detail', src: product.images[0], alt: `${product.name} – fabric close-up`, zoom: 2, origin: '50% 38%' }];
   }
   const { artwork = {} } = product;

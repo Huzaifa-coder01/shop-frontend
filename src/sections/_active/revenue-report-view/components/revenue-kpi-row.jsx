@@ -5,8 +5,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import { fNumber } from 'src/utils/format-number';
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-
 export function RevenueKpiRow({ kpis }) {
   return (
     <Grid container spacing={{ xs: 2, md: 3 }}>

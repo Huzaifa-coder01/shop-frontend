@@ -2,8 +2,6 @@ import { z as zod } from 'zod';
 
 import { colorHex, SEASONS, SUIT_TYPES, FABRIC_TYPES, PRODUCT_STATUSES } from 'src/utils/constants';
 
-// ----------------------------------------------------------------------
-
 const lines = (text = '') =>
   text
     .split('\n')
@@ -71,7 +69,6 @@ export const EMPTY_PRODUCT = {
   status: 'Active',
 };
 
-/** Product entity -> form values */
 export const toFormValues = (product) => ({
   ...EMPTY_PRODUCT,
   ...product,
@@ -86,7 +83,6 @@ export const toFormValues = (product) => ({
 const defaultIncluded = (suitType, fabric) =>
   suitType === '3 Piece' ? [`Shirt: printed ${fabric}`, 'Dupatta', 'Trouser: dyed fabric'] : [`Shirt: printed ${fabric}`, 'Trouser: dyed fabric'];
 
-/** Form values -> product payload for the API */
 export const toPayload = (values, existing) => ({
   ...values,
   sku: values.sku.trim().toUpperCase(),

@@ -59,7 +59,6 @@ export const SampleTableRow = memo(({ row, serialNumber, isEditing, onEditRow, o
     </TableRow>
   );
 }, (prevProps, nextProps) => {
-  // Custom comparison function for memo
   return (
     prevProps.row._id === nextProps.row._id &&
     prevProps.row.name === nextProps.row.name &&

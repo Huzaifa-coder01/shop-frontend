@@ -1,5 +1,3 @@
-// Seed store settings (GET /settings).
-
 export const MOCK_SETTINGS = {
   store: {
     name: 'New Insaf Cloth House',

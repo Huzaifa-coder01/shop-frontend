@@ -15,8 +15,6 @@ import Typography from '@mui/material/Typography';
 
 import { FEE_TYPES, TRANSACTION_TYPES } from '../fee-configuration-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_FORM = {
   transactionType: '',
   feeType: 'percentage',

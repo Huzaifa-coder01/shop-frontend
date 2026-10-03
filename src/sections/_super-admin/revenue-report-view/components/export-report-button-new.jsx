@@ -2,8 +2,6 @@ import Button from '@mui/material/Button';
 import { toast } from 'sonner';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ExportSingleReportButton() {
   const handleExport = () => {
     toast.success(`Export coming soon`);

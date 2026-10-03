@@ -20,8 +20,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { REFERRAL_FILTER_FIELDS, REFERRAL_TABLE_HEAD } from './marketing-config';
 import { MARKETING_REFERRAL_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesReferralFilters(programme, filterState) {
   if (filterState.status !== 'all' && programme.status !== filterState.status) return false;
 
@@ -33,12 +31,6 @@ function matchesReferralFilters(programme, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Referral programme configuration. One programme per audience, each
-// setting what the referrer and the referee earn, which event pays the
-// reward out, and how far a single user can take it.
-// ----------------------------------------------------------------------
 
 export function MarketingReferralsListView() {
   const [programmes, setProgrammes] = useState(MARKETING_REFERRAL_DUMMY_DATA);

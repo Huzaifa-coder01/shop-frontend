@@ -4,12 +4,6 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 
-// ----------------------------------------------------------------------
-// Custom filter field (wired via createFilterField.custom) for a min/max
-// amount range — the generic filter-field factory has no built-in number
-// range type, so this plugs into FlexibleTableToolbar's CUSTOM slot.
-// ----------------------------------------------------------------------
-
 export function AmountRangeFilter({ value, onChange, size = 'small' }) {
   const handleChange = (key) => (event) => {
     const rawValue = event.target.value;

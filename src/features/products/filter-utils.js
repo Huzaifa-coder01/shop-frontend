@@ -2,8 +2,6 @@ import { PRICE_RANGES } from 'src/utils/constants';
 
 import { isOnSale, getEffectivePrice } from './product-utils';
 
-// ----------------------------------------------------------------------
-
 export const EMPTY_FILTERS = {
   seasons: [],
   suitTypes: [],
@@ -14,7 +12,6 @@ export const EMPTY_FILTERS = {
   flags: [],
 };
 
-// filter key -> URL query param
 export const FILTER_PARAMS = {
   seasons: 'season',
   suitTypes: 'suit',
@@ -80,7 +77,6 @@ export function sortProducts(products, sortBy = 'featured') {
 
 export const countActiveFilters = (filters) => Object.values(filters).reduce((sum, list) => sum + (list?.length ?? 0), 0);
 
-/** Picks products for a homepage rail / collection */
 export function selectProductsBySource(products, source, limit = 8) {
   const published = products.filter((p) => p.status === 'Active');
   const pools = {

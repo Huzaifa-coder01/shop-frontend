@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import CurrencyView from 'src/sections/_super-admin/currency-view/currency-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Currency - ${CONFIG.site.name}` };
 
 export default function Page() {

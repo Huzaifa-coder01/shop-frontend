@@ -14,8 +14,6 @@ import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function ScrollProgressView() {
   const pageProgress = useScrollProgress();
 

@@ -4,8 +4,6 @@ import Box from '@mui/material/Box';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export const ColorPreview = forwardRef(({ colors, limit = 3, sx, ...other }, ref) => {
   const colorsRange = colors.slice(0, limit);
 

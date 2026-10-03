@@ -11,12 +11,6 @@ import starLight from 'src/assets/icons/group-icons/star-light.png';
 import treeDark from 'src/assets/icons/group-icons/tree-dark.png';
 import treeLight from 'src/assets/icons/group-icons/tree-light.png';
 
-// ----------------------------------------------------------------------
-// Group emoji/icon picker options. Each icon ships as a "dark" variant
-// (for display on light/neutral backgrounds) and a "light" (white) variant
-// (for display on top of the chosen accent color, e.g. selected state,
-// table avatars).
-// ----------------------------------------------------------------------
 export const GROUP_ICON_OPTIONS = [
   { key: 'star', label: 'Star', dark: starDark, light: starLight },
   { key: 'house', label: 'House', dark: houseDark, light: houseLight },

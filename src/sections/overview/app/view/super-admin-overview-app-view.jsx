@@ -44,10 +44,6 @@ import { SupplyGrowthCard } from '../analytics/supply-growth-card';
 import { UnitEconomicsCard } from '../analytics/unit-economics-card';
 import { ATTACH_RATE, LOSS_TRENDS, SUPPLY_GROWTH, UNIT_ECONOMICS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-
 export function SuperAdminOverviewAppView() {
   const theme = useTheme();
 
@@ -55,8 +51,6 @@ export function SuperAdminOverviewAppView() {
 
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // Derived from the same store the Admins & Roles page writes to
-  // Cities & Zones is the source of truth for city numbers
   const allCities = getCities();
   const countryById = Object.fromEntries(getCountries().map((country) => [country.id, country]));
 
@@ -123,10 +117,6 @@ export function SuperAdminOverviewAppView() {
     legend: { show: true },
   });
 
-  // ----------------------------------------------------------------------
-  // Everything the configurable KPI row can show, keyed by widget. The row
-  // decides which of these are on display; this decides what they say.
-  // ----------------------------------------------------------------------
   const ltvCacRatio = UNIT_ECONOMICS.ltv / UNIT_ECONOMICS.cac;
   const previousLtvCac = UNIT_ECONOMICS.previousLtv / UNIT_ECONOMICS.previousCac;
 
@@ -140,7 +130,6 @@ export function SuperAdminOverviewAppView() {
     ltvCac: { display: `${ltvCacRatio.toFixed(1)}:1`, percent: trend(ltvCacRatio, previousLtvCac) },
     citiesLive: { total: cityComparison.filter((city) => city.status === 'Live').length },
     supply: { total: SUPPLY_GROWTH.current.listings, percent: trend(SUPPLY_GROWTH.current.listings, SUPPLY_GROWTH.previous.listings) },
-    // Falling refunds are good, so the trend is inverted to read green
     refundRate: {
       total: LOSS_TRENDS.current.refundRate,
       format: 'percent',
@@ -158,7 +147,6 @@ export function SuperAdminOverviewAppView() {
 
   return (
     <DashboardContent maxWidth="xl">
-      {/* Header */}
       <Stack
         direction={{ xs: 'column', md: 'row' }}
         justifyContent="space-between"
@@ -208,7 +196,6 @@ export function SuperAdminOverviewAppView() {
         </Stack>
       </Stack>
 
-      {/* Configurable KPI widgets — the executive picks what sits up here */}
       <Box sx={{ mb: 4 }}>
         <ExecutiveKpiRow values={kpiValues} />
       </Box>
@@ -301,7 +288,6 @@ export function SuperAdminOverviewAppView() {
           </Card>
         </Grid>
 
-        {/* Combo attach rate — the platform's core health metric */}
         <Grid xs={12} lg={6}>
           <AttachRateCard />
         </Grid>

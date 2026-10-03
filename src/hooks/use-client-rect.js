@@ -2,8 +2,6 @@ import { useRef, useMemo, useState, useEffect, useCallback, useLayoutEffect } fr
 
 import { useEventListener } from './use-event-listener';
 
-// ----------------------------------------------------------------------
-
 export function useClientRect(inputRef) {
   const initialRef = useRef(null);
 
@@ -39,7 +37,6 @@ export function useClientRect(inputRef) {
 
   return {
     elementRef,
-    //
     top: memoizedRectValue?.top ?? 0,
     right: memoizedRectValue?.right ?? 0,
     bottom: memoizedRectValue?.bottom ?? 0,
@@ -48,7 +45,6 @@ export function useClientRect(inputRef) {
     y: memoizedRectValue?.y ?? 0,
     width: memoizedRectValue?.width ?? 0,
     height: memoizedRectValue?.height ?? 0,
-    //
     scrollWidth: memoizedScrollValue?.scrollWidth ?? 0,
     scrollHeight: memoizedScrollValue?.scrollHeight ?? 0,
   };

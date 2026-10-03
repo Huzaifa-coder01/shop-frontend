@@ -12,8 +12,6 @@ import { formHelperTextClasses } from '@mui/material/FormHelperText';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function OrderTableToolbar({ filters, onResetPage, dateError }) {
   const popover = usePopover();
 

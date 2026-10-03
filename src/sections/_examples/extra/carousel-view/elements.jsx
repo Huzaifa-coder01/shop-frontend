@@ -3,8 +3,6 @@ import Button from '@mui/material/Button';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PlayButton({ sx, isPlaying, ...other }) {
   return (
     <Button
@@ -24,8 +22,6 @@ export function PlayButton({ sx, isPlaying, ...other }) {
     </Button>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function IndexLabel({ index, sx, ...other }) {
   return (

@@ -1,7 +1,5 @@
 import { ScaleControl, GeolocateControl, NavigationControl, FullscreenControl } from 'react-map-gl';
 
-// ----------------------------------------------------------------------
-
 export function MapControl({ hideScale, hideGeolocate, hideFullscreen, hideNavigation }) {
   return (
     <>

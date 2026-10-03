@@ -15,8 +15,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['default', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const SIZES = [24, 32, 40, 56];
@@ -24,8 +22,6 @@ const SIZES = [24, 32, 40, 56];
 const VARIANTS = ['circular', 'rounded', 'square'];
 
 const STATUS = ['online', 'alway', 'busy', 'offline'];
-
-// ----------------------------------------------------------------------
 
 export function AvatarView() {
   const theme = useTheme();

@@ -4,8 +4,6 @@ import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
 
-// ----------------------------------------------------------------------
-
 export function MenuTags({ tags, ...other }) {
   return (
     <Box {...other}>

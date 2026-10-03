@@ -18,8 +18,6 @@ import dayjs from 'dayjs';
 
 import { FEATURED_LISTING_TYPE_OPTIONS, FEATURED_SURFACE_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_SLOT = {
   slotName: '',
   surface: 'Home Featured',

@@ -16,8 +16,6 @@ import Typography from '@mui/material/Typography';
 
 import { DEPARTMENT_MAP } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-
 const MAX_VISIBLE_CHIPS = 8;
 
 export function AdminBulkRoleDialog({ open, admins, roles, onClose, onAssign }) {

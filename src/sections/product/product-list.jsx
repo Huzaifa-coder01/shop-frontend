@@ -4,8 +4,6 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { ProductItem } from './product-item';
 import { ProductItemSkeleton } from './product-skeleton';
 
-// ----------------------------------------------------------------------
-
 export function ProductList({ products, loading, ...other }) {
   const renderLoading = <ProductItemSkeleton />;
 

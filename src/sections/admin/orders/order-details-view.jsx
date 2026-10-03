@@ -28,8 +28,6 @@ import { useGetOrderQuery, useGetProductsQuery, useGetSettingsQuery, useUpdateOr
 
 import { OrderInvoice } from './order-invoice';
 
-// ----------------------------------------------------------------------
-
 function InfoCard({ title, icon, children, action }) {
   return (
     <Card sx={{ ...adminCardSx, p: 2.5 }}>
@@ -70,7 +68,6 @@ export function OrderDetailsView() {
   const [updateStatus, { isLoading: updating }] = useUpdateOrderStatusMutation();
   const [updatePayment] = useUpdateOrderPaymentMutation();
 
-  // Support "Print invoice" links from the order list
   useEffect(() => {
     if (order && searchParams.get('print') === '1') {
       const timer = setTimeout(() => window.print(), 400);

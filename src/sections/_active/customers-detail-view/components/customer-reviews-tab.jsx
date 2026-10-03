@@ -18,8 +18,6 @@ import { fDisplayDate } from 'src/utils/format-time';
 
 import { StatCard } from './stat-card';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   {
     id: 'booking',
@@ -41,8 +39,6 @@ const TABLE_HEAD = [
     width: 160,
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CustomerReviewsTab({ reviews = [] }) {
   const totalReviews = reviews.length;
@@ -75,7 +71,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
 
   return (
     <Stack spacing={3}>
-      {/* Review Statistics */}
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
           <StatCard
@@ -114,7 +109,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
         </Grid>
       </Grid>
 
-      {/* Reviews Table */}
       <Card>
         <CardHeader
           title="Customer Reviews"
@@ -131,7 +125,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
             <TableBody>
               {reviews.map((review) => (
                 <TableRow key={review._id} hover>
-                  {/* Booking */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     <Stack direction="row" spacing={1.5} alignItems="center">
                       <Box
@@ -158,7 +151,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
                     </Stack>
                   </TableCell>
 
-                  {/* Rating */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     <Stack direction="row" spacing={0.5} alignItems="center">
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -191,7 +183,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
                     </Stack>
                   </TableCell>
 
-                  {/* Comment */}
                   <TableCell sx={{ minWidth: 300 }}>
                     <Box
                       sx={{
@@ -204,7 +195,6 @@ export function CustomerReviewsTab({ reviews = [] }) {
                     </Box>
                   </TableCell>
 
-                  {/* Date */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     {review.date ? fDisplayDate(review.date) : 'N/A'}
                   </TableCell>

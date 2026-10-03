@@ -11,8 +11,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { itemClasses } from './classes';
 
-// ----------------------------------------------------------------------
-
 export const StyledItemWrap = styled(Box)(() => ({
   flexShrink: 0,
   display: 'flex',

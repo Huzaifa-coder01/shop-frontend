@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export const editorClasses = {
   root: 'nml__editor__root',
   toolbar: {

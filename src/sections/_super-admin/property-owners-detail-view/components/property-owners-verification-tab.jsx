@@ -13,8 +13,6 @@ import { Label } from 'src/components/label';
 
 import { VERIFICATION_STATUS_COLOR } from '../../property-owners-view/property-owners-config';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerVerificationTab({ owner }) {
   const verification = owner?.verification || {};
 
@@ -96,8 +94,6 @@ export function PropertyOwnerVerificationTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function DocumentRow({ document }) {
   return (
     <Stack direction="row" spacing={2} alignItems="center" sx={{ p: 2.5 }}>
@@ -143,8 +139,6 @@ DocumentRow.propTypes = {
   document: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function Info({ label, value }) {
   return (
     <Stack direction="row" justifyContent="space-between" spacing={2}>
@@ -173,8 +167,6 @@ Info.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

@@ -28,8 +28,6 @@ import { toast } from 'src/components/snackbar';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 function TwoFactorAuth() {
   const [enabled, setEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -110,9 +108,7 @@ function TwoFactorAuth() {
   );
 }
 
-// ----------------------------------------------------------------------
-
-const MAX_AVATAR_SIZE = 5242880; // 5MB
+const MAX_AVATAR_SIZE = 5242880;
 
 const ACCEPTED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/avif', 'image/gif'];
 

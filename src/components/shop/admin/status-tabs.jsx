@@ -5,9 +5,6 @@ import { Label } from 'src/components/label';
 
 import { STATUS_COLORS } from 'src/utils/constants';
 
-// ----------------------------------------------------------------------
-// options: [{ value, label, count }]
-
 export function StatusTabs({ value, onChange, options, ariaLabel = 'Filter by status' }) {
   return (
     <Tabs

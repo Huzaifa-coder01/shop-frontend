@@ -18,8 +18,6 @@ import { SearchNotFound } from 'src/components/search-not-found';
 import { usePopover } from '../custom-popover';
 import { getCountry, applyFilter } from './utils';
 
-// ----------------------------------------------------------------------
-
 export function CountryListPopover({ countryCode, onClickCountry }) {
   const popover = usePopover();
 

@@ -1,9 +1,3 @@
-// ----------------------------------------------------------------------
-// Review moderation queue and dispute-resolution mock data.
-// The audit log mirrors the shape expected by ActivityTimeline while
-// matching the new review moderation and support workflow requirements.
-// ----------------------------------------------------------------------
-
 function auditEvent({ action, actor, timestamp }) {
   return { action, actor, timestamp };
 }

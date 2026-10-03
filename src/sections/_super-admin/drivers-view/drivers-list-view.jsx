@@ -27,8 +27,6 @@ import { DriversTableRow } from './drivers-table-row';
 import { useGetSamplesQuery } from 'src/store/Reducer/sample-api';
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-
 export function DriversListView() {
   const [owners] = useState(CAR_OWNERS_DUMMY_DATA);
 
@@ -57,21 +55,10 @@ export function DriversListView() {
     enablePagination: false,
   });
 
-  // ----------------------------------------------------------------------
-  // FILTER DATA
-  // ----------------------------------------------------------------------
-
   const filteredOwners = useMemo(() => {
     let data = [...owners];
 
     const search = searchDisplayValue?.toLowerCase()?.trim();
-
-    // --------------------------------------------------------------
-    // SEARCH
-    //
-    // Matches the owner, any vehicle (plate / make / model) and
-    // any driver on the account.
-    // --------------------------------------------------------------
 
     if (search) {
       data = data.filter((owner) => {
@@ -98,46 +85,21 @@ export function DriversListView() {
       });
     }
 
-    // --------------------------------------------------------------
-    // OWNER STATUS
-    // --------------------------------------------------------------
-
     if (filters.state.status && filters.state.status !== 'all') {
       data = data.filter((owner) => owner.status === filters.state.status);
     }
-
-    // --------------------------------------------------------------
-    // OWNER TYPE
-    // --------------------------------------------------------------
 
     if (filters.state.ownerType && filters.state.ownerType !== 'all') {
       data = data.filter((owner) => owner.ownerType === filters.state.ownerType);
     }
 
-    // --------------------------------------------------------------
-    // VEHICLE STATUS
-    //
-    // An owner can hold several vehicles, so the owner is kept
-    // when at least one vehicle matches the selected status.
-    // --------------------------------------------------------------
-
     if (filters.state.vehicleStatus && filters.state.vehicleStatus !== 'all') {
       data = data.filter((owner) => (owner?.vehicles || []).some((vehicle) => vehicle?.status === filters.state.vehicleStatus));
     }
 
-    // --------------------------------------------------------------
-    // DRIVER STATUS
-    // --------------------------------------------------------------
-
     if (filters.state.driverStatus && filters.state.driverStatus !== 'all') {
       data = data.filter((owner) => (owner?.drivers || []).some((driver) => driver?.status === filters.state.driverStatus));
     }
-
-    // --------------------------------------------------------------
-    // COMPLIANCE STATUS
-    //
-    // Resolved live from each vehicle's expiry dates.
-    // --------------------------------------------------------------
 
     if (filters.state.complianceStatus && filters.state.complianceStatus !== 'all') {
       data = data.filter((owner) => {
@@ -151,17 +113,9 @@ export function DriversListView() {
       });
     }
 
-    // --------------------------------------------------------------
-    // ASSIGNMENT RULE
-    // --------------------------------------------------------------
-
     if (filters.state.assignmentMode && filters.state.assignmentMode !== 'all') {
       data = data.filter((owner) => owner?.assignment?.mode === filters.state.assignmentMode);
     }
-
-    // --------------------------------------------------------------
-    // CITY
-    // --------------------------------------------------------------
 
     if (filters.state.city && filters.state.city !== 'all') {
       data = data.filter((owner) => owner.city === filters.state.city);
@@ -169,10 +123,6 @@ export function DriversListView() {
 
     return data;
   }, [owners, filters.state, searchDisplayValue]);
-
-  // ----------------------------------------------------------------------
-  // SORT DATA
-  // ----------------------------------------------------------------------
 
   const sortedOwners = useMemo(() => {
     if (!ENABLE_SORTING || !table.orderBy) {
@@ -183,70 +133,32 @@ export function DriversListView() {
       const summary = getFleetSummary(owner);
 
       switch (column) {
-        // ----------------------------------------------------------
-        // OWNER
-        // ----------------------------------------------------------
-
         case 'owner':
           return owner?.name?.toLowerCase() || '';
-
-        // ----------------------------------------------------------
-        // FLEET SIZE
-        // ----------------------------------------------------------
 
         case 'fleetSize':
           return summary.totalVehicles;
 
-        // ----------------------------------------------------------
-        // DRIVERS
-        // ----------------------------------------------------------
-
         case 'drivers':
           return summary.totalDrivers;
-
-        // ----------------------------------------------------------
-        // APPROVAL QUEUE
-        // ----------------------------------------------------------
 
         case 'approvalQueue':
           return summary.pendingVehicles + summary.pendingDrivers;
 
-        // ----------------------------------------------------------
-        // COMPLIANCE
-        // ----------------------------------------------------------
-
         case 'compliance':
           return summary.expiredDocuments * 10 + summary.expiringDocuments;
-
-        // ----------------------------------------------------------
-        // PERFORMANCE
-        // ----------------------------------------------------------
 
         case 'performance':
           return owner?.performance?.averageRating || 0;
 
-        // ----------------------------------------------------------
-        // ASSIGNMENT
-        // ----------------------------------------------------------
-
         case 'assignmentMode':
           return owner?.assignment?.mode || '';
-
-        // ----------------------------------------------------------
-        // EARNINGS
-        // ----------------------------------------------------------
 
         case 'earnings':
           return owner?.earnings?.totalEarned || 0;
 
-        // ----------------------------------------------------------
-        // LAST ACTIVE
-        // ----------------------------------------------------------
-
         case 'lastActive':
           return owner?.lastActive ? new Date(owner.lastActive).getTime() : 0;
-
-        // ----------------------------------------------------------
 
         default:
           return owner?.[column] ?? '';
@@ -269,19 +181,11 @@ export function DriversListView() {
     });
   }, [filteredOwners, table.orderBy, table.order]);
 
-  // ----------------------------------------------------------------------
-  // PAGINATION
-  // ----------------------------------------------------------------------
-
   const paginatedOwners = useMemo(() => {
     const start = currentPage * itemsPerPage;
 
     return sortedOwners.slice(start, start + itemsPerPage);
   }, [sortedOwners, currentPage, itemsPerPage]);
-
-  // ----------------------------------------------------------------------
-  // STATUS COUNTS
-  // ----------------------------------------------------------------------
 
   const getStatusCount = useCallback(
     (status) => {
@@ -294,10 +198,6 @@ export function DriversListView() {
     [owners]
   );
 
-  // ----------------------------------------------------------------------
-  // STATUS TAB CONFIG
-  // ----------------------------------------------------------------------
-
   const statusFilterField = useMemo(
     () => ({
       key: 'status',
@@ -308,15 +208,7 @@ export function DriversListView() {
     []
   );
 
-  // ----------------------------------------------------------------------
-  // TOOLBAR FILTERS
-  // ----------------------------------------------------------------------
-
   const toolbarFilterFields = useMemo(() => CAR_OWNER_FILTER_FIELDS, []);
-
-  // ----------------------------------------------------------------------
-  // RENDER
-  // ----------------------------------------------------------------------
 
   return (
     <Box
@@ -329,9 +221,6 @@ export function DriversListView() {
         pt: 3,
       }}
     >
-      {/* ============================================================ */}
-      {/* BREADCRUMBS */}
-      {/* ============================================================ */}
 
       <CustomBreadcrumbs
         heading="Owners & Drivers"
@@ -352,10 +241,6 @@ export function DriversListView() {
         }}
       />
 
-      {/* ============================================================ */}
-      {/* FLEET OVERVIEW */}
-      {/* ============================================================ */}
-
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {DRIVER_KPIS.map((item) => (
           <Grid item key={item.title} xs={12} sm={6} md={3}>
@@ -364,20 +249,9 @@ export function DriversListView() {
         ))}
       </Grid>
 
-      {/* ============================================================ */}
-      {/* TABLE */}
-      {/* ============================================================ */}
-
       <Card>
-        {/* ---------------------------------------------------------- */}
-        {/* STATUS TABS */}
-        {/* ---------------------------------------------------------- */}
 
         <StatusTabsFilterWrapper filterField={statusFilterField} value={filters.state.status} onChange={handleFilterChange} getCount={getStatusCount} />
-
-        {/* ---------------------------------------------------------- */}
-        {/* TOOLBAR */}
-        {/* ---------------------------------------------------------- */}
 
         <FlexibleTableToolbar
           filterFields={toolbarFilterFields}
@@ -388,10 +262,6 @@ export function DriversListView() {
           onFilterChange={handleFilterChange}
           onSearchChange={handleSearchChange}
         />
-
-        {/* ---------------------------------------------------------- */}
-        {/* ACTIVE FILTERS */}
-        {/* ---------------------------------------------------------- */}
 
         {canReset && (
           <FlexibleTableFiltersResult
@@ -405,10 +275,6 @@ export function DriversListView() {
             }}
           />
         )}
-
-        {/* ---------------------------------------------------------- */}
-        {/* TABLE */}
-        {/* ---------------------------------------------------------- */}
 
         <Box
           sx={{
@@ -451,10 +317,6 @@ export function DriversListView() {
             </Table>
           </Scrollbar>
         </Box>
-
-        {/* ---------------------------------------------------------- */}
-        {/* PAGINATION */}
-        {/* ---------------------------------------------------------- */}
 
         <TablePaginationCustom
           page={currentPage}

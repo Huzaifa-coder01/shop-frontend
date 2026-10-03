@@ -7,8 +7,6 @@ import { useGetProduct } from 'src/actions/product';
 
 import { ProductShopDetailsView } from 'src/sections/product/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Product details - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -8,8 +8,6 @@ import { DesktopDateTimePicker } from '@mui/x-date-pickers/DesktopDateTimePicker
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function PickerDateTime() {
   const [value, setValue] = useState(dayjs(new Date()));
 

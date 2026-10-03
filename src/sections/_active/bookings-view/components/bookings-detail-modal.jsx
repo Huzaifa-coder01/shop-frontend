@@ -25,8 +25,6 @@ import { fDisplayDate, fDisplayDateTime } from 'src/utils/format-time';
 
 import { getBalanceLabel, getBookingStatusValue, getBookingTypeValue, getGroupByName, STATUS_COLOR } from '../bookings-config';
 
-// ----------------------------------------------------------------------
-
 function SectionCard({ title, children }) {
   return (
     <Box>
@@ -48,8 +46,6 @@ function WalletRow({ icon, label, provisioning }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function BookingsDetailModal({ card, open, onClose }) {
   const membersDialog = useBoolean();
@@ -151,9 +147,6 @@ export function BookingsDetailModal({ card, open, onClose }) {
                 Close Card
               </Button>
             )}
-            {/* <Button size="small" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:flag-bold" />} onClick={flagDialog.onTrue}>
-              Flag for Review
-            </Button> */}
           </Stack>
         </Box>
 

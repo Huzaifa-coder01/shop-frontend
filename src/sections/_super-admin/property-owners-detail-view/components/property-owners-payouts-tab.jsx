@@ -13,8 +13,6 @@ import { Label } from 'src/components/label';
 
 import { PAYOUT_STATUS_COLOR } from '../../property-owners-view/property-owners-config';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerPayoutsTab({ owner }) {
   const payouts = owner?.payouts || [];
   const payoutStatus = owner?.payout?.status || owner?.payoutStatus || 'not_configured';
@@ -131,8 +129,6 @@ export function PropertyOwnerPayoutsTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function Info({ label, value }) {
   return (
     <Stack direction="row" justifyContent="space-between" spacing={2}>
@@ -161,8 +157,6 @@ Info.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function Summary({ label, value }) {
   return (
@@ -198,8 +192,6 @@ Summary.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

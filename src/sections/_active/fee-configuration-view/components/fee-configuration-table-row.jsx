@@ -12,8 +12,6 @@ import { fCurrency, fPercent } from 'src/utils/format-number';
 
 import { FEE_TYPES, TRANSACTION_TYPES } from '../fee-configuration-config';
 
-// ----------------------------------------------------------------------
-
 export function FeeConfigurationTableRow({ row, onEdit }) {
   const transactionType = TRANSACTION_TYPES.find((type) => type.value === row.transactionType);
   const feeType = FEE_TYPES.find((type) => type.value === row.feeType);

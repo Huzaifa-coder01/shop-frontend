@@ -21,8 +21,6 @@ import { RefundsDisputesTab } from './components/refunds-disputes-tab';
 import { WithholdingsTab } from './components/withholdings-tab';
 import { getDisputes, getPayoutBatches, getRefundRequests } from './mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'escrow', label: 'Escrow Ledger', icon: 'solar:wallet-money-bold' },
   { value: 'commission', label: 'Commission', icon: 'solar:sale-bold' },
@@ -34,16 +32,9 @@ const TABS = [
   { value: 'export', label: 'Export', icon: 'solar:export-bold' },
 ];
 
-// ----------------------------------------------------------------------
-// Commission Master — the platform's finance console. Each tab owns one
-// slice of the money: revenue, escrow, rates, fees, payouts, refunds,
-// gateways, withheld funds and accounting exports.
-// ----------------------------------------------------------------------
-
 export default function CommissionMasterView() {
   const tabs = useTabs('escrow');
 
-  // Badges for the things waiting on a decision
   const pendingPayouts = getPayoutBatches().filter((batch) => batch.status === 'Awaiting approval').length;
   const pendingRefunds = getRefundRequests().filter((request) => request.status === 'Pending').length;
   const openDisputes = getDisputes().filter((dispute) => dispute.status === 'Open').length;

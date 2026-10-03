@@ -7,8 +7,6 @@ import { fNumber } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function AppCurrentDownload({ title, subheader, chart, renderFooter, ...other }) {
   const theme = useTheme();
 

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { ReportsView } from 'src/sections/admin/reports';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Reports | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

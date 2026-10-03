@@ -13,8 +13,6 @@ import { EmptyContent } from 'src/components/empty-content';
 import { MailNavItem } from './mail-nav-item';
 import { MailNavItemSkeleton } from './mail-skeleton';
 
-// ----------------------------------------------------------------------
-
 export function MailNav({
   empty,
   labels,

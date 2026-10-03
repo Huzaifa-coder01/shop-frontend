@@ -23,8 +23,6 @@ import { RECONCILIATION_FILTER_FIELDS, DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SO
 import { ReconciliationTableRow } from './reconciliation-table-row';
 import { RECONCILIATION_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(run, filterState) {
   if (filterState.status !== 'all' && run.status !== filterState.status) return false;
 
@@ -43,13 +41,6 @@ function matchesFilters(run, filterState) {
   return true;
 }
 
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over RECONCILIATION_DUMMY_DATA, mirroring
-// the Disputes/Compliance modules' pattern so this rewires to a real
-// reconciliation-api + useDataTable later without a rewrite. A completed
-// run is a record, so the only write is closing an open variance.
-// ----------------------------------------------------------------------
-
 export function ReconciliationListView() {
   const table = useTable({ defaultOrderBy: 'timestamp', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
   const filters = useSetState(DEFAULT_FILTERS);
@@ -58,7 +49,6 @@ export function ReconciliationListView() {
   const detailModal = useBoolean();
   const [selectedRun, setSelectedRun] = useState(null);
 
-  // Held locally so resolving a run updates the row straight away
   const [runs, setRuns] = useState(RECONCILIATION_DUMMY_DATA);
 
   useEffect(() => {

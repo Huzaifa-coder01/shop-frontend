@@ -1,5 +1,3 @@
-// Seed customers (GET /customers). Order stats are derived from orders by the service layer.
-
 const RAW_CUSTOMERS = [
   ['Ayesha Khan', '0300-1234567', 'Lahore', 'House 12, Street 4, DHA Phase 5'],
   ['Fatima Malik', '0321-9876543', 'Karachi', 'Flat 7B, Clifton Block 2'],

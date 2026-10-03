@@ -6,8 +6,6 @@ import { Map } from 'src/components/map';
 import { heatmapLayer } from './map-style';
 import { ControlPanel } from './control-panel';
 
-// ----------------------------------------------------------------------
-
 export function MapHeatmap({ ...other }) {
   const [allDays, useAllDays] = useState(true);
 
@@ -62,8 +60,6 @@ export function MapHeatmap({ ...other }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function filterFeaturesByDay(featureCollection, time) {
   const date = new Date(time);

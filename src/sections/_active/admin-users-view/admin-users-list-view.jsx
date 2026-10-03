@@ -25,8 +25,6 @@ import { ADMIN_USER_FILTER_FIELDS, DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTIN
 import { AdminUsersTableRow } from './admin-users-table-row';
 import { ADMIN_USERS_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(user, filterState) {
   if (filterState.role !== 'all' && user.role !== filterState.role) return false;
 
@@ -40,14 +38,6 @@ function matchesFilters(user, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate + local CRUD over ADMIN_USERS_DUMMY_DATA,
-// mirroring the Notifications module's pattern (it also owns/edits its
-// data locally rather than being read/act-only like Funds/Disputes).
-// No admin-users-api exists yet, so this rewires to a real one later
-// without a structural rewrite.
-// ----------------------------------------------------------------------
 
 export function AdminCustomersListView() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
@@ -234,16 +224,6 @@ export function AdminCustomersListView() {
                 <TableBody>
                   {!isLoading &&
                     paginatedData.map((row, index) => (
-                      //   <AdminUsersTableRow
-                      //     key={row.id}
-                      //     row={row}
-                      //     serialNumber={table.page * table.rowsPerPage + index + 1}
-                      //     onViewRow={() => handleViewRow(row)}
-                      //     onEditRow={() => handleEditRow(row)}
-                      //     onResetPasswordRow={() => handleResetPasswordRow(row)}
-                      //     onToggleSuspendRow={() => handleToggleSuspendRow(row)}
-                      //     onRemoveRow={() => handleRemoveRow(row)}
-                      //   />
                       <AdminUsersTableRow
                         key={row.id}
                         row={row}

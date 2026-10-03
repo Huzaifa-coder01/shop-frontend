@@ -6,8 +6,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Label } from 'src/components/label';
 
-// ----------------------------------------------------------------------
-
 export function ResultItem({ title, path, groupLabel, onClickItem }) {
   return (
     <ListItemButton

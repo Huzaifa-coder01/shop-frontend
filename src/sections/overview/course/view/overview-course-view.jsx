@@ -17,8 +17,6 @@ import { CourseHoursSpent } from '../course-hours-spent';
 import { CourseMyStrength } from '../course-my-strength';
 import { CourseWidgetSummary } from '../course-widget-summary';
 
-// ----------------------------------------------------------------------
-
 export function OverviewCourseView() {
   const theme = useTheme();
 

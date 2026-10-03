@@ -10,14 +10,11 @@ import CardContent from '@mui/material/CardContent';
 
 import { useEventListener } from 'src/hooks/use-event-listener';
 
-// ----------------------------------------------------------------------
-
 export function ScrollToViewTemplate({
   sx,
   data,
   slotProps,
 
-  // 0 ~ 1 => 0% => 100%
   offsetValue = 0.3,
 
   queryClassName = 'scroll__to__view',

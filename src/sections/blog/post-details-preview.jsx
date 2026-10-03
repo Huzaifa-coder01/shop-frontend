@@ -13,8 +13,6 @@ import { EmptyContent } from 'src/components/empty-content';
 
 import { PostDetailsHero } from './post-details-hero';
 
-// ----------------------------------------------------------------------
-
 export function PostDetailsPreview({
   open,
   title,

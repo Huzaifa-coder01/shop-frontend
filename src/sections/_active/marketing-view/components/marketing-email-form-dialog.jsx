@@ -20,8 +20,6 @@ import { fNumber } from 'src/utils/format-number';
 
 import { AUDIENCE_SEGMENT_OPTIONS, SEGMENT_REACH } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_CAMPAIGN = {
   name: '',
   subject: '',

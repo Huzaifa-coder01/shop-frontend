@@ -10,8 +10,6 @@ import { SortingSelectingTable } from './sorting-selecting';
 import { ScrollToViewTemplate } from '../../component-template';
 import { GroupingFixedHeaderTable } from './grouping-fixed-header';
 
-// ----------------------------------------------------------------------
-
 const blockProps = {
   p: 0,
   overflow: 'hidden',
@@ -54,8 +52,6 @@ const DEMO = [
     ),
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function TableView() {
   return (

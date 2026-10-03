@@ -9,12 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { ZONE_TYPES, ZONE_TYPE_MAP } from '../cities-config';
 
-// ----------------------------------------------------------------------
-// Schematic zone map. Polygons are percentage coordinates drawn as SVG
-// over a grid backdrop — no Mapbox token needed. Real GeoJSON would only
-// change this renderer.
-// ----------------------------------------------------------------------
-
 const GRID_BACKGROUND = `
   linear-gradient(rgba(145,158,171,0.15) 1px, transparent 1px),
   linear-gradient(90deg, rgba(145,158,171,0.15) 1px, transparent 1px)

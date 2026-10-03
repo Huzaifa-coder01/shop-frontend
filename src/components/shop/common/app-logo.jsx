@@ -7,8 +7,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { BRAND } from 'src/utils/constants';
 
-// ----------------------------------------------------------------------
-
 export function AppLogo({ href = '/', compact = false, inverted = false, size = 44, sx }) {
   return (
     <Link component={RouterLink} href={href} underline="none" aria-label={`${BRAND.name} home`} sx={{ display: 'inline-flex', flexShrink: 0, ...sx }}>

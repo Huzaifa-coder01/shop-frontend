@@ -4,8 +4,6 @@ import { useLocalStorage } from 'src/hooks/use-local-storage';
 
 import { CheckoutContext } from './checkout-context';
 
-// ----------------------------------------------------------------------
-
 const STORAGE_KEY = 'app-checkout';
 
 const TOTAL_STEPS = 3;
@@ -17,8 +15,6 @@ const initialState = {
   shipping: 0,
   billing: null,
 };
-
-// ----------------------------------------------------------------------
 
 export function CheckoutProvider({ children }) {
   const { state, setState, setField } = useLocalStorage(STORAGE_KEY, initialState);

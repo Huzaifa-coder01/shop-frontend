@@ -11,8 +11,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { UserCardList } from '../user-card-list';
 
-// ----------------------------------------------------------------------
-
 export function UserCardsView() {
   return (
     <DashboardContent>

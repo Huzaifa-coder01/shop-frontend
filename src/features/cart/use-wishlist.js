@@ -5,13 +5,10 @@ import { toast } from 'src/components/snackbar';
 
 import { toggleWishlist, selectWishlistIds } from 'src/store/slices/wishlist-slice';
 
-// ----------------------------------------------------------------------
-
 export function useWishlist() {
   const dispatch = useDispatch();
   const ids = useSelector(selectWishlistIds);
 
-  // Reads current state inside a thunk so the callback identity stays stable
   const toggle = useCallback(
     (product) =>
       dispatch((innerDispatch, getState) => {

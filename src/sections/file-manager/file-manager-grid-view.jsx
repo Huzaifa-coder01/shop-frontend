@@ -16,8 +16,6 @@ import { FileManagerShareDialog } from './file-manager-share-dialog';
 import { FileManagerActionSelected } from './file-manager-action-selected';
 import { FileManagerNewFolderDialog } from './file-manager-new-folder-dialog';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerGridView({ table, dataFiltered, onDeleteItem, onOpenConfirm }) {
   const { selected, onSelectRow: onSelectItem, onSelectAllRows: onSelectAllItems } = table;
 

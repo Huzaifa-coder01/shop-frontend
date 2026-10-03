@@ -8,8 +8,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 
-// ----------------------------------------------------------------------
-
 const formatNumber = (value) => new Intl.NumberFormat('en-US').format(value);
 
 const formatCurrency = (value) =>
@@ -41,14 +39,11 @@ const renderCell = (column, item) => {
   return format ? format(item[column.id]) : item[column.id];
 };
 
-// ----------------------------------------------------------------------
-
 export function AppPerformanceTable({ title, subtitle, data, type, nameLabel, action, columns = DEFAULT_COLUMNS }) {
   const label = nameLabel ?? (type === 'listing' ? 'Listing' : type === 'owner' ? 'Owner' : 'City');
 
   return (
     <Card sx={{ height: '100%' }}>
-      {/* `action` is the way through to the module this table summarises */}
       <Box sx={{ p: 3, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="h6">{title}</Typography>

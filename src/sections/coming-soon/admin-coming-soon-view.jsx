@@ -4,8 +4,6 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-// ----------------------------------------------------------------------
-
 export function AdminComingSoonView({ title, description }) {
   return (
     <Container maxWidth="md">

@@ -20,8 +20,6 @@ import { Label } from 'src/components/label';
 import { getEffectiveCityStatus } from '../../cities-view/cities-config';
 import { getReadiness } from '../../cities-view/mocks/mock-cities';
 
-// ----------------------------------------------------------------------
-
 export function CityChecklistTab({ city, country, canManage, onToggleItem, onLaunch }) {
   const items = city.checklist ?? [];
   const readiness = getReadiness(city);

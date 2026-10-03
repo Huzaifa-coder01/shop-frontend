@@ -3,8 +3,6 @@ import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
 import Grid from '@mui/material/Unstable_Grid2';
 
-// ----------------------------------------------------------------------
-
 export function ProductItemSkeleton({ sx, amount = 16, ...other }) {
   return [...Array(amount)].map((_, index) => (
     <Paper key={index} variant="outlined" sx={{ borderRadius: 2, ...sx }} {...other}>
@@ -26,8 +24,6 @@ export function ProductItemSkeleton({ sx, amount = 16, ...other }) {
     </Paper>
   ));
 }
-
-// ----------------------------------------------------------------------
 
 export function ProductDetailsSkeleton({ ...other }) {
   return (

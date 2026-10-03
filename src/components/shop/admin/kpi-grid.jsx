@@ -3,11 +3,6 @@ import Skeleton from '@mui/material/Skeleton';
 
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-// A responsive row of the template's AppKpiCard.
-// items: AppKpiCard `item` objects — use `display` for pre-formatted values (e.g. PKR).
-// columns: cards per row from the `md` breakpoint (3 by default).
-
 export function KpiGrid({ items, loading = false, columns = 3, sx }) {
   return (
     <Box

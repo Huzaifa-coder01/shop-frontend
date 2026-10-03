@@ -5,11 +5,6 @@ import { useGetProductsQuery } from 'src/store/Reducer/shop-api';
 
 import { EMPTY_FILTERS, FILTER_PARAMS, sortProducts, filterProducts, countActiveFilters } from './filter-utils';
 
-// ----------------------------------------------------------------------
-// Store listing state lives in the URL (?fabric=Lawn,Cotton&sort=newest&page=2)
-// so filtered views are shareable and survive back/forward navigation.
-// ----------------------------------------------------------------------
-
 const PAGE_SIZE = 12;
 
 const readList = (params, key) => (params.get(key) ? params.get(key).split(',').filter(Boolean) : []);

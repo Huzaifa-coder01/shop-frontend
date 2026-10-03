@@ -23,8 +23,6 @@ import { ProfileFriends } from '../profile-friends';
 import { ProfileGallery } from '../profile-gallery';
 import { ProfileFollowers } from '../profile-followers';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'profile', label: 'Profile', icon: <Iconify icon="solar:user-id-bold" width={24} /> },
   { value: 'followers', label: 'Followers', icon: <Iconify icon="solar:heart-bold" width={24} /> },
@@ -39,8 +37,6 @@ const TABS = [
     icon: <Iconify icon="solar:gallery-wide-bold" width={24} />,
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function UserProfileView() {
   const { user } = useMockedUser();

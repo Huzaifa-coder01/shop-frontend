@@ -12,8 +12,6 @@ import { useCheckoutContext } from './context';
 import { CheckoutSummary } from './checkout-summary';
 import { AddressItem, AddressNewForm } from '../address';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutBillingAddress() {
   const checkout = useCheckoutContext();
 

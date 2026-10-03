@@ -14,13 +14,9 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['default', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const PLACEMENTS = ['top', 'start', 'bottom', 'end'];
-
-// ----------------------------------------------------------------------
 
 export function CheckboxView() {
   const [checked, setChecked] = useState([true, false]);

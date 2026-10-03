@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { IconsView } from 'src/sections/_examples/foundation/icons-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Icons | Foundations - ${CONFIG.site.name}` };
 
 export default function Page() {

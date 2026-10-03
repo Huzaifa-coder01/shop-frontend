@@ -15,8 +15,6 @@ import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
 import { getTransactionVolumeData } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const RANGE_OPTIONS = [
   { value: 7, label: 'Last 7 days' },
   { value: 30, label: 'Last 30 days' },

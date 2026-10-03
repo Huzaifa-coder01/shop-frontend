@@ -28,8 +28,6 @@ import { CustomersTableRow } from './customer-table-row';
 import { useGetSamplesQuery } from 'src/store/Reducer/sample-api';
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-
 export function CustomersListView() {
   const [customers] = useState(USERS_DUMMY_DATA);
 
@@ -58,16 +56,11 @@ export function CustomersListView() {
     enablePagination: false,
   });
 
-  // ----------------------------------------------------------------------
-  // FILTER DATA
-  // ----------------------------------------------------------------------
-
   const filteredCustomers = useMemo(() => {
     let data = [...customers];
 
     const search = searchDisplayValue?.toLowerCase()?.trim();
 
-    // Search
     if (search) {
       data = data.filter((customer) => {
         return (
@@ -80,32 +73,24 @@ export function CustomersListView() {
       });
     }
 
-    // Status
     if (filters.state.status && filters.state.status !== 'all') {
       data = data.filter((customer) => customer.status === filters.state.status);
     }
 
-    // KYC Status
     if (filters.state.kycStatus && filters.state.kycStatus !== 'all') {
       data = data.filter((customer) => customer.kycStatus === filters.state.kycStatus);
     }
 
-    // Risk Level
     if (filters.state.riskLevel && filters.state.riskLevel !== 'all') {
       data = data.filter((customer) => customer.riskLevel === filters.state.riskLevel);
     }
 
-    // City
     if (filters.state.city && filters.state.city !== 'all') {
       data = data.filter((customer) => customer.city === filters.state.city);
     }
 
     return data;
   }, [customers, filters.state, searchDisplayValue]);
-
-  // ----------------------------------------------------------------------
-  // SORT DATA
-  // ----------------------------------------------------------------------
 
   const sortedCustomers = useMemo(() => {
     if (!ENABLE_SORTING || !table.orderBy) {
@@ -169,19 +154,11 @@ export function CustomersListView() {
     });
   }, [filteredCustomers, table.orderBy, table.order]);
 
-  // ----------------------------------------------------------------------
-  // PAGINATION
-  // ----------------------------------------------------------------------
-
   const paginatedCustomers = useMemo(() => {
     const start = currentPage * itemsPerPage;
 
     return sortedCustomers.slice(start, start + itemsPerPage);
   }, [sortedCustomers, currentPage, itemsPerPage]);
-
-  // ----------------------------------------------------------------------
-  // STATUS COUNTS
-  // ----------------------------------------------------------------------
 
   const getStatusCount = useCallback(
     (status) => {
@@ -194,10 +171,6 @@ export function CustomersListView() {
     [customers]
   );
 
-  // ----------------------------------------------------------------------
-  // STATUS TAB CONFIG
-  // ----------------------------------------------------------------------
-
   const statusFilterField = useMemo(
     () => ({
       key: 'status',
@@ -208,13 +181,7 @@ export function CustomersListView() {
     []
   );
 
-  // ----------------------------------------------------------------------
-  // TOOLBAR FILTERS
-  // ----------------------------------------------------------------------
-
   const toolbarFilterFields = useMemo(() => CUSTOMER_FILTER_FIELDS, []);
-
-  // ----------------------------------------------------------------------
 
   return (
     <Box
@@ -224,7 +191,6 @@ export function CustomersListView() {
         pt: 3,
       }}
     >
-      {/* Breadcrumbs */}
 
       <CustomBreadcrumbs
         heading="Backups"
@@ -245,10 +211,6 @@ export function CustomersListView() {
         }}
       />
 
-      {/* ---------------------------------------------------------------- */}
-      {/* SUMMARY CARDS */}
-      {/* ---------------------------------------------------------------- */}
-
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {CUSTOMER_KPIS.map((item) => (
           <Grid item key={item.title} xs={12} sm={6} md={3}>
@@ -257,16 +219,9 @@ export function CustomersListView() {
         ))}
       </Grid>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* TABLE */}
-      {/* ---------------------------------------------------------------- */}
-
       <Card>
-        {/* Status Tabs */}
 
         <StatusTabsFilterWrapper filterField={statusFilterField} value={filters.state.status} onChange={handleFilterChange} getCount={getStatusCount} />
-
-        {/* Toolbar */}
 
         <FlexibleTableToolbar
           filterFields={toolbarFilterFields}
@@ -277,8 +232,6 @@ export function CustomersListView() {
           onFilterChange={handleFilterChange}
           onSearchChange={handleSearchChange}
         />
-
-        {/* Active Filters */}
 
         {canReset && (
           <FlexibleTableFiltersResult
@@ -292,8 +245,6 @@ export function CustomersListView() {
             }}
           />
         )}
-
-        {/* Table */}
 
         <Box sx={{ position: 'relative' }}>
           <LinearProgress
@@ -332,8 +283,6 @@ export function CustomersListView() {
             </Table>
           </Scrollbar>
         </Box>
-
-        {/* Pagination */}
 
         <TablePaginationCustom
           page={currentPage}

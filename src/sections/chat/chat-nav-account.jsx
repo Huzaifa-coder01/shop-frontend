@@ -19,8 +19,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function ChatNavAccount() {
   const { user } = useMockedUser();
 

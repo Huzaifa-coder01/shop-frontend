@@ -8,11 +8,7 @@ import { Iconify } from 'src/components/iconify';
 
 import { BOOKING_FUNNEL } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const formatNumber = (value) => new Intl.NumberFormat('en-US').format(value);
-
-// ----------------------------------------------------------------------
 
 export function AppBookingFunnel() {
   return (

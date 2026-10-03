@@ -6,8 +6,6 @@ import Card from '@mui/material/Card';
 import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function StatCard({ title, value, icon, color = 'primary', sx, ...other }) {
   return (
     <Card sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 2, ...sx }} {...other}>

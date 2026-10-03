@@ -2,8 +2,6 @@ import { paths } from 'src/routes/paths';
 
 import packageJson from '../package.json';
 
-// ----------------------------------------------------------------------
-
 export const CONFIG = {
   site: {
     name: 'New Insaf Cloth House',
@@ -12,33 +10,18 @@ export const CONFIG = {
     basePath: import.meta.env.VITE_BASE_PATH ?? '',
     version: packageJson.version,
   },
-  /**
-   * Auth
-   * @method jwt | amplify | firebase | supabase | auth0
-   */
   auth: {
     method: 'jwt',
     skip: false,
     redirectPath: paths.dashboard.root,
   },
-  /**
-   * Shop (store + admin panel)
-   * @adminPermissions user.permission values allowed into /admin
-   * @mockLatency simulated network delay (ms) for the mock service layer.
-   */
   shop: {
     adminPermissions: ['shop-admin'],
     mockLatency: 250,
   },
-  /**
-   * Mapbox
-   */
   mapbox: {
     apiKey: import.meta.env.VITE_MAPBOX_API_KEY ?? '',
   },
-  /**
-   * Firebase
-   */
   firebase: {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY ?? '',
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ?? '',
@@ -48,25 +31,16 @@ export const CONFIG = {
     appId: import.meta.env.VITE_FIREBASE_APPID ?? '',
     measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID ?? '',
   },
-  /**
-   * Amplify
-   */
   amplify: {
     userPoolId: import.meta.env.VITE_AWS_AMPLIFY_USER_POOL_ID ?? '',
     userPoolWebClientId: import.meta.env.VITE_AWS_AMPLIFY_USER_POOL_WEB_CLIENT_ID ?? '',
     region: import.meta.env.VITE_AWS_AMPLIFY_REGION ?? '',
   },
-  /**
-   * Auth0
-   */
   auth0: {
     clientId: import.meta.env.VITE_AUTH0_CLIENT_ID ?? '',
     domain: import.meta.env.VITE_AUTH0_DOMAIN ?? '',
     callbackUrl: import.meta.env.VITE_AUTH0_CALLBACK_URL ?? '',
   },
-  /**
-   * Supabase
-   */
   supabase: {
     url: import.meta.env.VITE_SUPABASE_URL ?? '',
     key: import.meta.env.VITE_SUPABASE_ANON_KEY ?? '',

@@ -21,8 +21,6 @@ import { Form, Field } from 'src/components/hook-form';
 
 import { confirmSignUp, resendSignUpCode } from 'src/auth/context/amplify';
 
-// ----------------------------------------------------------------------
-
 export const VerifySchema = zod.object({
   code: zod
     .string()
@@ -33,8 +31,6 @@ export const VerifySchema = zod.object({
     .min(1, { message: 'Email is required!' })
     .email({ message: 'Email must be a valid email address!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function AmplifyVerifyView() {
   const router = useRouter();

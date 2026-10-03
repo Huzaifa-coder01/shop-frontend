@@ -8,8 +8,6 @@ import { fCurrency } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function BankingExpensesCategories({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

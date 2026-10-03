@@ -31,11 +31,6 @@ import { SERVICE_STATUS_MAP, SLO, canRetry, fMs, fUptime, getMaintenanceStatus, 
 import { ERROR_LOGS, SERVICES, UPTIME_SERIES, getAlerts, getJobs, getMaintenanceWindows } from './mocks/mock-system-health';
 import { getIncidents, getLoginAnomalies } from './mocks/mock-security';
 
-// ----------------------------------------------------------------------
-// Each section renders its own Grid container, so a section gets its own
-// heading and the page reads top to bottom rather than behind tabs.
-// ----------------------------------------------------------------------
-
 function Section({ title, description, children }) {
   return (
     <Box sx={{ mt: 5 }}>
@@ -53,13 +48,6 @@ function Section({ title, description, children }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
-// System Health — one dashboard covering the running platform and the
-// risk side of it: services, uptime, errors, queues, cache, storage,
-// releases, maintenance, push, suspicious logins, incidents, the fraud
-// engine and the blacklist.
-// ----------------------------------------------------------------------
 
 export default function SystemHealthView() {
   const [isLoading, setIsLoading] = useState(true);
@@ -88,7 +76,6 @@ export default function SystemHealthView() {
   const monthUptime = uptimeValues.reduce((sum, value) => sum + value, 0) / uptimeValues.length;
   const worstP95 = Math.max(...SERVICES.map((service) => service.p95Ms));
 
-  // Six cards: three for the machines, three for what needs a person
   const kpis = [
     { title: 'Platform status', display: overall, icon: overallMeta.icon, color: overallMeta.color },
     {
@@ -148,7 +135,6 @@ export default function SystemHealthView() {
         sx={{ mb: { xs: 3, md: 4 } }}
       />
 
-      {/* Two rows of three: the machines on top, what needs a person below */}
       <Grid container spacing={3}>
         {kpis.map((item) => (
           <Grid key={item.title} xs={12} sm={6} md={4}>

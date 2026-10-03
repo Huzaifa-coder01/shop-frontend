@@ -18,8 +18,6 @@ import { StyledRoot } from './styles';
 import { editorClasses } from './classes';
 import { CodeHighlightBlock } from './components/code-highlight-block';
 
-// ----------------------------------------------------------------------
-
 export const Editor = forwardRef(
   (
     {

@@ -7,8 +7,6 @@ import { Toolbar } from './toolbar';
 import { ContainerView } from './container';
 import { ControlPanel } from '../control-panel';
 
-// ----------------------------------------------------------------------
-
 export function AnimateBackground() {
   const [count, setCount] = useState(0);
 
@@ -34,8 +32,6 @@ export function AnimateBackground() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const VARIANT_KEYS = [
   { type: 'kenburns', values: ['kenburnsTop', 'kenburnsBottom', 'kenburnsLeft', 'kenburnsRight'] },

@@ -1,5 +1,3 @@
-// Seed collections (GET /collections). `productIds` is the curated product list.
-
 const IMG = '/assets/images/shop/products';
 
 export const MOCK_COLLECTIONS = [

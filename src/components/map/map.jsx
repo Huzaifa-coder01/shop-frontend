@@ -3,8 +3,6 @@ import { forwardRef } from 'react';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 export const Map = forwardRef(({ ...other }, ref) => (
   <MapGL
     ref={ref}

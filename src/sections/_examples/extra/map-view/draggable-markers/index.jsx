@@ -4,8 +4,6 @@ import { Map, MapMarker, MapControl } from 'src/components/map';
 
 import { ControlPanel } from './control-panel';
 
-// ----------------------------------------------------------------------
-
 export function MapDraggableMarkers({ ...other }) {
   const [marker, setMarker] = useState({ latitude: 40, longitude: -100 });
 

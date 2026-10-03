@@ -14,11 +14,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// Until a media API exists, images are resized in the browser and stored as
-// compressed data URLs. Swap `fileToDataUrl` for an upload call later.
-// ----------------------------------------------------------------------
-
 const MAX_DIMENSION = 900;
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 

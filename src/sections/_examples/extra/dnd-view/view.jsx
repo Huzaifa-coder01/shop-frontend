@@ -6,8 +6,6 @@ import { ComponentHero } from '../../component-hero';
 import { SortableContainer } from './sortable-container';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function DndView() {
   const DEMO = [
     { name: 'Grid', component: <SortableContainer swap /> },

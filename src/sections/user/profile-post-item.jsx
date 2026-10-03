@@ -25,8 +25,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function ProfilePostItem({ post }) {
   const { user } = useMockedUser();
 

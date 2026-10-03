@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { OCCUPANCY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function AppOccupancy() {
   return (
     <Card sx={{ height: '100%' }}>
@@ -56,8 +54,6 @@ export function AppOccupancy() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function UtilisationItem({ title, value, icon, color }) {
   return (

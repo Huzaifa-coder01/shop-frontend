@@ -21,8 +21,6 @@ import { useLazyGetOrderQuery } from 'src/store/Reducer/shop-api';
 
 import { OrderSummaryCard } from './order-summary-card';
 
-// ----------------------------------------------------------------------
-
 export function TrackOrderView() {
   const searchParams = useSearchParams();
   const [orderId, setOrderId] = useState(searchParams.get('order') ?? '');

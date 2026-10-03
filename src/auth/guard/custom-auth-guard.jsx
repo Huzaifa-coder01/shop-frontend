@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
 
 const ProtectedRoute = ({ children, requiredPermission }) => {
-
     const { user } = useSelector((state) => state.user);
 
     if (!user) {
@@ -16,7 +15,6 @@ const ProtectedRoute = ({ children, requiredPermission }) => {
         return <Navigate to="/404" replace />;
     }
 
-    // Render children or nested routes if all checks pass
     return children || <Outlet />;
 };
 

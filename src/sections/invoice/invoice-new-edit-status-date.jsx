@@ -5,8 +5,6 @@ import MenuItem from '@mui/material/MenuItem';
 
 import { Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceNewEditStatusDate() {
   const { watch } = useFormContext();
 

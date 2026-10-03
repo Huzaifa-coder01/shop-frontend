@@ -29,8 +29,6 @@ import { FileManagerShareDialog } from './file-manager-share-dialog';
 import { FileManagerFileDetails } from './file-manager-file-details';
 import { FileManagerNewFolderDialog } from './file-manager-new-folder-dialog';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerFolderItem({ sx, folder, selected, onSelect, onDelete, ...other }) {
   const { copy } = useCopyToClipboard();
 

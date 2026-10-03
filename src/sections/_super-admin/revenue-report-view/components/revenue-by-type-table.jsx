@@ -14,8 +14,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { TRANSACTION_TYPE_COLOR } from '../mocks/mock-data';
 import { REVENUE_BY_TYPE_HEAD } from '../revenue-report-config';
 
-// ----------------------------------------------------------------------
-
 export function RevenueByTypeTable({ title, subheader, rows, ...other }) {
   return (
     <Card {...other}>

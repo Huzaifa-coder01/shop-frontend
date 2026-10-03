@@ -21,8 +21,6 @@ import { TableHeadCustom } from 'src/components/table';
 import { STORAGE_WARNING_PCT, fCount, fGb, fPct, getUsageColor, getUsagePct, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { BANDWIDTH_SERIES, BANDWIDTH_SUMMARY, STORAGE_BUCKETS } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Bucket', minWidth: 220 },
   { id: 'region', label: 'Region', minWidth: 130 },
@@ -35,8 +33,6 @@ const TABLE_HEAD = [
 
 // Days until the bucket meets its quota at the current growth rate
 const daysToFull = (bucket) => (bucket.growthGbPerDay > 0 ? Math.round((bucket.quotaGb - bucket.usedGb) / bucket.growthGbPerDay) : null);
-
-// ----------------------------------------------------------------------
 
 export function StorageSection() {
   const theme = useTheme();

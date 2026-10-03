@@ -16,14 +16,6 @@ import { Iconify } from 'src/components/iconify';
 import { AppKpiCard } from '../app-kpi-card';
 import { AVAILABLE_KPI_WIDGETS, DEFAULT_KPI_KEYS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// The executive's own KPI row. They pick which widgets sit at the top;
-// the view supplies the numbers, this decides what is shown.
-//
-// Selection is kept in state here rather than pushed up, because nothing
-// else on the dashboard needs to know what is on display.
-// ----------------------------------------------------------------------
-
 export function ExecutiveKpiRow({ values, defaultKeys = DEFAULT_KPI_KEYS }) {
   const popover = usePopover();
 
@@ -33,7 +25,6 @@ export function ExecutiveKpiRow({ values, defaultKeys = DEFAULT_KPI_KEYS }) {
     setSelected((current) => (current.includes(key) ? current.filter((item) => item !== key) : [...current, key]));
   }, []);
 
-  // Render in the order the catalogue defines, not the order they were picked
   const shown = AVAILABLE_KPI_WIDGETS.filter((widget) => selected.includes(widget.key));
 
   return (
@@ -57,7 +48,6 @@ export function ExecutiveKpiRow({ values, defaultKeys = DEFAULT_KPI_KEYS }) {
 
           return (
             <Grid key={widget.key} xs={12} sm={6} md={4}>
-              {/* href/moduleLabel make the card itself the way into the module */}
               <AppKpiCard
                 item={{
                   ...value,

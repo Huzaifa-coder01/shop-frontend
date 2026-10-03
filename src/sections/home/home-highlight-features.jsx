@@ -20,8 +20,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeHighlightFeatures({ sx, ...other }) {
   const containerRoot = useClientRect();
 
@@ -76,8 +74,6 @@ export function HomeHighlightFeatures({ sx, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 const StyledRoot = styled(
   forwardRef((props, ref) => <Box ref={ref} component={m.div} {...props} />)
 )(({ theme }) => ({
@@ -113,8 +109,6 @@ const StyledContent = styled(
     paddingLeft: theme.spacing(0),
   },
 }));
-
-// ----------------------------------------------------------------------
 
 function ScrollContent({ containerRoot }) {
   const theme = useTheme();
@@ -218,8 +212,6 @@ function Item({ item, sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const ITEMS = [
   {

@@ -10,8 +10,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function AppTopAuthors({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>

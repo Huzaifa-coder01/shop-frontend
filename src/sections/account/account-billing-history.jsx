@@ -14,8 +14,6 @@ import { fCurrency } from 'src/utils/format-number';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function AccountBillingHistory({ invoices }) {
   const showMore = useBoolean();
 

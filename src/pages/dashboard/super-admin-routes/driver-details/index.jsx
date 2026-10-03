@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import DriversDetailView from 'src/sections/_active/drivers-detail-view/drivers-detail-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Car Owner & Driver Details - ${CONFIG.site.name}` };
 
 export default function Page() {

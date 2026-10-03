@@ -7,8 +7,6 @@ import { Carousel, useCarousel, CarouselProgressBar } from 'src/components/carou
 
 import { IndexLabel, PlayButton } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselAutoScroll({ data }) {
   const carousel = useCarousel(
     {

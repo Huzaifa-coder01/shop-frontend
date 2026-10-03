@@ -1,24 +1,9 @@
-// ----------------------------------------------------------------------
-// Executive analytics mock data.
-//
-// Everything here rolls up to the same closing month the finance module
-// reports — GMV 1,842,500 and commission 221,448 — so the dashboard and
-// Commission Master never disagree.
-// ----------------------------------------------------------------------
-
 import { paths } from 'src/routes/paths';
 
 const DAY = 24 * 60 * 60 * 1000;
 
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const daysFromNow = (value) => new Date(Date.now() + value * DAY).toISOString();
-
-// ----------------------------------------------------------------------
-// 3. CONFIGURABLE KPI WIDGETS
-//
-// The executive picks which of these sit at the top of the dashboard.
-// `key` matches what the view knows how to compute.
-// ----------------------------------------------------------------------
 
 export const AVAILABLE_KPI_WIDGETS = [
   { key: 'gmv', label: 'Platform GMV', icon: 'solar:wallet-money-bold', color: 'primary', href: paths.superAdminDashboard.commission, moduleLabel: 'Commission Master' },
@@ -27,8 +12,6 @@ export const AVAILABLE_KPI_WIDGETS = [
   { key: 'margin', label: 'Net Margin', icon: 'solar:chart-2-bold', color: 'error', href: paths.superAdminDashboard.commission, moduleLabel: 'Commission Master' },
   { key: 'attachRate', label: 'Combo Attach Rate', icon: 'solar:link-circle-bold', color: 'success', href: paths.superAdminDashboard.cities, moduleLabel: 'Cities & Zones' },
   { key: 'bookings', label: 'Bookings', icon: 'solar:calendar-bold', color: 'info', href: paths.superAdminDashboard.cities, moduleLabel: 'Cities & Zones' },
-  // Acquisition analytics have no module of their own yet, so this one
-  // deliberately leads nowhere rather than somewhere misleading.
   { key: 'ltvCac', label: 'LTV : CAC', icon: 'solar:users-group-rounded-bold', color: 'warning' },
   { key: 'citiesLive', label: 'Cities Live', icon: 'solar:city-bold', color: 'info', href: paths.superAdminDashboard.cities, moduleLabel: 'Cities & Zones' },
   { key: 'supply', label: 'Active Listings', icon: 'solar:home-2-bold', color: 'success'},
@@ -38,18 +21,12 @@ export const AVAILABLE_KPI_WIDGETS = [
 // What a new executive sees before they pick their own
 export const DEFAULT_KPI_KEYS = ['gmv', 'netRevenue', 'takeRate', 'margin', 'attachRate', 'ltvCac'];
 
-// ----------------------------------------------------------------------
-// 4. PROFIT & LOSS BY CITY, CATEGORY AND PERIOD
-// ----------------------------------------------------------------------
-
 export const PNL_PERIODS = [
   { value: 'month', label: 'This month' },
   { value: 'quarter', label: 'This quarter' },
   { value: 'year', label: 'Year to date' },
 ];
 
-// Revenue less direct costs, per city. The month column sums to the
-// 1,842,500 GMV and 221,448 commission the finance module closes on.
 export const PNL_BY_CITY = {
   month: [
     { id: 'CITY-LHE', name: 'Lahore', gmv: 486200, revenue: 62400, costs: 24800, marketing: 9400 },
@@ -101,13 +78,6 @@ export const PNL_BY_CATEGORY = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// 5. COMBO ATTACH RATE — the platform's core health metric
-//
-// The share of stay bookings that also took a car. Everything the
-// business is built on rests on this number moving.
-// ----------------------------------------------------------------------
-
 export const ATTACH_RATE = {
   current: 24.8,
   previous: 22.1,
@@ -123,10 +93,6 @@ export const ATTACH_RATE = {
     { name: 'Istanbul', rate: 16.2 },
   ],
 };
-
-// ----------------------------------------------------------------------
-// 6. CUSTOMER ACQUISITION COST AND LIFETIME VALUE
-// ----------------------------------------------------------------------
 
 export const UNIT_ECONOMICS = {
   cac: 28.4,
@@ -146,13 +112,6 @@ export const UNIT_ECONOMICS = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// 7. COHORT RETENTION AND REPEAT BOOKING
-//
-// Each row is the month a customer first booked; each column is how many
-// of them were still booking N months later.
-// ----------------------------------------------------------------------
-
 export const COHORT_RETENTION = {
   months: ['M0', 'M1', 'M2', 'M3', 'M4', 'M5'],
   cohorts: [
@@ -168,10 +127,6 @@ export const COHORT_RETENTION = {
   averageBookingsPerCustomer: 2.4,
 };
 
-// ----------------------------------------------------------------------
-// 8. SUPPLY GROWTH — owners, listings, vehicles, drivers
-// ----------------------------------------------------------------------
-
 export const SUPPLY_GROWTH = {
   categories: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
   series: [
@@ -183,10 +138,6 @@ export const SUPPLY_GROWTH = {
   current: { owners: 1412, listings: 6120, vehicles: 2340, drivers: 1128 },
   previous: { owners: 1268, listings: 5410, vehicles: 2080, drivers: 1012 },
 };
-
-// ----------------------------------------------------------------------
-// 9. CANCELLATION, REFUND AND DISPUTE TRENDS
-// ----------------------------------------------------------------------
 
 export const LOSS_TRENDS = {
   categories: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
@@ -206,10 +157,6 @@ export const LOSS_TRENDS = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// 10. FUNNEL AND CONVERSION ANALYTICS
-// ----------------------------------------------------------------------
-
 export const CONVERSION_FUNNEL = {
   steps: [
     { label: 'Search', count: 482600 },
@@ -220,10 +167,6 @@ export const CONVERSION_FUNNEL = {
   ],
   previousConversion: 5.4,
 };
-
-// ----------------------------------------------------------------------
-// 11, 12. SAVED VIEWS AND SCHEDULED REPORTS
-// ----------------------------------------------------------------------
 
 export const SAVED_REPORTS = [
   {
@@ -297,10 +240,6 @@ export const REPORT_DIMENSIONS = ['City', 'Country', 'Category', 'Channel', 'Own
 
 export const REPORT_METRICS = ['GMV', 'Net revenue', 'Commission', 'Take rate', 'Contribution', 'Attach rate', 'Bookings', 'CAC', 'LTV', 'Retention', 'Refund rate'];
 
-// ----------------------------------------------------------------------
-// 13. DATA EXPORT AND READ-ONLY ANALYTICS API
-// ----------------------------------------------------------------------
-
 export const DATA_ACCESS = {
   exports: [
     { id: 'DX-01', name: 'Full platform export', format: 'NDJSON', sizeGb: 512.4, lastRunAt: daysAgo(12) },
@@ -316,10 +255,6 @@ export const DATA_ACCESS = {
     consumers: ['Finance warehouse ETL', 'Board reporting sheet', 'Partner dashboard (Expedia)', 'Internal notebooks'],
   },
 };
-
-// ----------------------------------------------------------------------
-// 14. REGULATORY REPORTING PACK PER JURISDICTION
-// ----------------------------------------------------------------------
 
 export const REGULATORY_PACKS = [
   {

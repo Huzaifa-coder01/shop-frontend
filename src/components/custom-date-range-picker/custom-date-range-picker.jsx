@@ -11,8 +11,6 @@ import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// ----------------------------------------------------------------------
-
 export function CustomDateRangePicker({
   open,
   error,

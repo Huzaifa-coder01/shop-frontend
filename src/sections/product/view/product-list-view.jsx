@@ -41,8 +41,6 @@ import {
   RenderCellCreatedAt,
 } from '../product-table-row';
 
-// ----------------------------------------------------------------------
-
 const PUBLISH_OPTIONS = [
   { value: 'published', label: 'Published' },
   { value: 'draft', label: 'Draft' },
@@ -51,8 +49,6 @@ const PUBLISH_OPTIONS = [
 const HIDE_COLUMNS = { category: false };
 
 const HIDE_COLUMNS_TOGGLABLE = ['category', 'actions'];
-
-// ----------------------------------------------------------------------
 
 export function ProductListView() {
   const confirmRows = useBoolean();

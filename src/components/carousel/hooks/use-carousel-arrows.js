@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export const useCarouselArrows = (mainApi) => {
   const [disablePrev, setDisabledPrevBtn] = useState(true);
 

@@ -10,8 +10,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselProgress({ data }) {
   const carousel = useCarousel({
     dragFree: true,

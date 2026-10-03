@@ -15,8 +15,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const defaultValue = `
 
 <h4>This is Heading 4</h4>
@@ -33,8 +31,6 @@ const defaultValue = `
     return i
   }</code></pre>
 `;
-
-// ----------------------------------------------------------------------
 
 export function EditorView() {
   const [checked, setChecked] = useState(true);

@@ -26,8 +26,6 @@ import { ComponentHero } from '../../component-hero';
 import { navData as clientNavData } from './config-nav';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const StyledPaper = styled((props) => <Paper variant="outlined" {...props} />)(({ theme }) => ({
   ...theme.typography.body2,
   display: 'flex',
@@ -36,8 +34,6 @@ const StyledPaper = styled((props) => <Paper variant="outlined" {...props} />)((
   padding: theme.spacing(3),
   borderRadius: theme.shape.borderRadius * 2,
 }));
-
-// ----------------------------------------------------------------------
 
 export function MultiLanguageView() {
   const { t, onChangeLang, currentLang } = useTranslate();
@@ -244,8 +240,6 @@ export function MultiLanguageView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function NumberBlock({ data, type, title }) {
   const renderLabel = (value) => {

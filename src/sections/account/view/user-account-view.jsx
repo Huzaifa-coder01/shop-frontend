@@ -18,29 +18,16 @@ import { AccountSocialLinks } from '../account-social-links';
 import { AccountNotifications } from '../account-notifications';
 import { AccountChangePassword } from '../account-change-password';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'general', label: 'General', icon: <Iconify icon="solar:user-id-bold" width={24} /> },
-  // { value: 'billing', label: 'Billing', icon: <Iconify icon="solar:bill-list-bold" width={24} /> },
-  // {
-  //   value: 'notifications',
-  //   label: 'Notifications',
-  //   icon: <Iconify icon="solar:bell-bing-bold" width={24} />,
-  // },
-  // { value: 'social', label: 'Social links', icon: <Iconify icon="solar:share-bold" width={24} /> },
-  // { value: 'security', label: 'Security', icon: <Iconify icon="ic:round-vpn-key" width={24} /> },
   { value: 'changePassword', label: 'Change Password', icon: <Iconify icon="ic:round-vpn-key" width={24} /> },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AccountView() {
   const tabs = useTabs('general');
 
   const pathname = usePathname();
 
-  // This view is shared by the admin and super admin panels
   const dashboardRoot = pathname.startsWith(paths.superAdminDashboard.root)
     ? paths.superAdminDashboard.root
     : paths.adminDashboard.root;
@@ -56,12 +43,6 @@ export function AccountView() {
       </Tabs>
 
       {tabs.value === 'general' && <AccountGeneral />}
-
-      {/* {tabs.value === 'billing' && <AccountBilling plans={_userPlans} cards={_userPayment} invoices={_userInvoices} addressBook={_userAddressBook} />} */}
-
-      {/* {tabs.value === 'notifications' && <AccountNotifications />} */}
-
-      {/* {tabs.value === 'social' && <AccountSocialLinks socialLinks={_userAbout.socialLinks} />} */}
 
       {tabs.value === 'changePassword' && <AccountChangePassword />}
     </DashboardContent>

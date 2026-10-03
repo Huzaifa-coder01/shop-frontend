@@ -4,8 +4,6 @@ import { Map, MapControl } from 'src/components/map';
 
 import { ControlPanel } from './control-panel';
 
-// ----------------------------------------------------------------------
-
 export function MapInteraction({ ...other }) {
   const [settings, setSettings] = useState({
     minZoom: 0,

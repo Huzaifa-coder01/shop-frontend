@@ -16,8 +16,6 @@ import { DataGridBasic } from './data-grid-basic';
 import { DataGridCustom } from './data-grid-custom';
 import { ComponentHero } from '../../component-hero';
 
-// ----------------------------------------------------------------------
-
 const _dataGrid = [...Array(20)].map((_, index) => {
   const status =
     (index % 2 && 'online') || (index % 3 && 'alway') || (index % 4 && 'busy') || 'offline';
@@ -36,8 +34,6 @@ const _dataGrid = [...Array(20)].map((_, index) => {
     performance: _mock.number.percent(index),
   };
 });
-
-// ----------------------------------------------------------------------
 
 export function DataGridView() {
   return (

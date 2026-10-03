@@ -23,8 +23,6 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function PostItemHorizontal({ post }) {
   const theme = useTheme();
 

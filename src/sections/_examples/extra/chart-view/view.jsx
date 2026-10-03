@@ -23,8 +23,6 @@ import { ChartColumnMultiple } from './chart-column-multiple';
 import { ScrollToViewTemplate } from '../../component-template';
 import { ChartSemiCircleGauge } from './chart-semi-circle-gauge';
 
-// ----------------------------------------------------------------------
-
 const DEMO = [
   {
     name: 'Line',

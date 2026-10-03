@@ -23,8 +23,6 @@ import { AuditTrailTableRow } from './audit-trail-table-row';
 import { AUDIT_FILTER_FIELDS, DEFAULT_AUDIT_FILTERS, MODULE_LABEL, SEVERITY_OPTIONS } from '../admin-users-view/admin-users-config';
 import { getAdmins, getAuditTrail, getRoles } from '../admin-users-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(log, filterState, adminById) {
   if (filterState.admin !== 'all' && log.actorId !== filterState.admin) return false;
   if (filterState.module !== 'all' && log.module !== filterState.module) return false;
@@ -42,10 +40,6 @@ function matchesFilters(log, filterState, adminById) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Normalize the shared Admins & Roles audit trail to this view's row shape.
-// ----------------------------------------------------------------------
 
 export function AuditTrailListView() {
   const table = useTable({ defaultOrderBy: 'timestamp', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

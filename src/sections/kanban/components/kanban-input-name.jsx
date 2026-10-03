@@ -1,7 +1,5 @@
 import InputBase, { inputBaseClasses } from '@mui/material/InputBase';
 
-// ----------------------------------------------------------------------
-
 export function KanbanInputName({ sx, ...other }) {
   return (
     <InputBase

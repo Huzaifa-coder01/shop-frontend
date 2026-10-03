@@ -16,8 +16,6 @@ import { Iconify } from 'src/components/iconify';
 import { ProductReviewList } from './product-review-list';
 import { ProductReviewNewForm } from './product-review-new-form';
 
-// ----------------------------------------------------------------------
-
 export function ProductDetailsReview({ totalRatings, totalReviews, ratings = [], reviews = [] }) {
   const review = useBoolean();
 

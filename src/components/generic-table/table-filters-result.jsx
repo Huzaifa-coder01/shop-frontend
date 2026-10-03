@@ -5,22 +5,16 @@ import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-r
 import { formatDate } from 'src/utils/date-formatter';
 import { FILTER_FIELD_TYPES } from './table-filter-fields';
 
-/**
- * Format filter value for display in chips
- */
 const formatFilterValue = (field, value) => {
-    // Use custom formatter if provided
     if (field.formatter) {
         return field.formatter(value);
     }
 
     switch (field.type) {
         case FILTER_FIELD_TYPES.DATE:
-            // Single date - use displayFormat
             return value ? formatDate(value, field.displayFormat) : '';
 
         case FILTER_FIELD_TYPES.DATE_RANGE:
-            // Date range - format both dates
             if (!value?.startDate && !value?.endDate) return '';
 
             const startFormatted = value.startDate
@@ -45,9 +39,6 @@ const formatFilterValue = (field, value) => {
     }
 };
 
-/**
- * Flexible Table Filters Result Component
- */
 export const FlexibleTableFiltersResult = memo(({
     activeFilters = [],
     totalResults,

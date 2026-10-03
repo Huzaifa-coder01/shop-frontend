@@ -6,8 +6,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { TourNewEditForm } from '../tour-new-edit-form';
 
-// ----------------------------------------------------------------------
-
 export function TourCreateView() {
   return (
     <DashboardContent>

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { PayoutView } from 'src/sections/_active/payout-view/payout-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Payout - ${CONFIG.site.name}` };
 
 export default function Page() {

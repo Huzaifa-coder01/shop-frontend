@@ -11,8 +11,6 @@ import Box from '@mui/material/Box';
 import { Iconify } from '../iconify';
 import { lightboxClasses } from './classes';
 
-// ----------------------------------------------------------------------
-
 export function Lightbox({
   slides,
   disableZoom,
@@ -71,8 +69,6 @@ export function Lightbox({
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function getPlugins({
   disableZoom,
   disableVideo,
@@ -104,8 +100,6 @@ export function getPlugins({
 
   return plugins;
 }
-
-// ----------------------------------------------------------------------
 
 export function DisplayTotal({ totalItems, disableTotal }) {
   const { currentIndex } = useLightboxState();

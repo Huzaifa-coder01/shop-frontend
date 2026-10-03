@@ -1,17 +1,6 @@
-// ----------------------------------------------------------------------
-// THE REGISTER
-//
-// One row per item, whatever kind it is. Each adapter maps its source
-// record onto the shared shape the table and the detail modal read, and
-// keeps `raw` so the modal can show the type-specific detail without
-// every type needing its own column.
-// ----------------------------------------------------------------------
-
 import { COMMISSION_SCOPE_MAP, TAX_APPLIES_TO, fPct, fUsd, getRuleStatus } from '../commission-master-config';
 import { concludeExperiment, getExperiments, pauseExperiment, resumeExperiment, startExperiment } from './mock-experiments';
 import { getCommissionHistory, getCommissionRules, getFeeConfig } from './mock-finance';
-
-// ----------------------------------------------------------------------
 
 const row = (fields) => ({ scope: '—', value: '—', action: null, ...fields });
 
@@ -41,7 +30,6 @@ function ruleRows() {
   });
 }
 
-// --- 2. change history with effective dates ---
 function changeRows() {
   const now = Date.now();
 
@@ -66,7 +54,6 @@ function changeRows() {
   });
 }
 
-// --- 3. service fee, booking fee and tax configuration ---
 function feeRows() {
   const config = getFeeConfig();
 
@@ -131,7 +118,6 @@ function feeRows() {
   return [...fees, ...taxes];
 }
 
-// --- 4. dynamic commission experiments by segment or city ---
 function experimentRows() {
   return getExperiments().map((experiment) => {
     const running = experiment.status === 'Running';
@@ -166,12 +152,6 @@ function experimentRows() {
 export function getCommissionItems() {
   return [...ruleRows(), ...changeRows(), ...feeRows(), ...experimentRows()];
 }
-
-// ----------------------------------------------------------------------
-// One entry point for the row action, so neither the list nor the modal
-// needs to know which group a record came from. Editing a rule is handled
-// by the list itself, which owns the rule form.
-// ----------------------------------------------------------------------
 
 export function runCommissionAction(item, actor = 'Super Admin') {
   if (item.type !== 'Experiment') return null;

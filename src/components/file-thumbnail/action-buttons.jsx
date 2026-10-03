@@ -6,8 +6,6 @@ import { bgBlur, varAlpha } from 'src/theme/styles';
 
 import { Iconify } from '../iconify';
 
-// ----------------------------------------------------------------------
-
 export function DownloadButton({ sx, ...other }) {
   const theme = useTheme();
 
@@ -37,8 +35,6 @@ export function DownloadButton({ sx, ...other }) {
     </ButtonBase>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RemoveButton({ sx, ...other }) {
   return (

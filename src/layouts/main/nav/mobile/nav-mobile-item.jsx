@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { useNavItem } from 'src/components/nav-section/hooks';
 
-// ----------------------------------------------------------------------
-
 export const NavItem = forwardRef(
   ({ title, path, icon, open, active, hasChild, externalLink, ...other }, ref) => {
     const navItem = useNavItem({
@@ -45,8 +43,6 @@ export const NavItem = forwardRef(
     );
   }
 );
-
-// ----------------------------------------------------------------------
 
 const StyledNavItem = styled(ButtonBase, {
   shouldForwardProp: (prop) => prop !== 'active' && prop !== 'open',

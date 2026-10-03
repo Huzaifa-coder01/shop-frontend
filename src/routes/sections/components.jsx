@@ -5,18 +5,14 @@ import { MainLayout } from 'src/layouts/main';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-// ----------------------------------------------------------------------
-
 const IndexPage = lazy(() => import('src/pages/components'));
 
-// Foundation
 const GridPage = lazy(() => import('src/pages/components/foundation/grid'));
 const IconsPage = lazy(() => import('src/pages/components/foundation/icons'));
 const ColorsPage = lazy(() => import('src/pages/components/foundation/colors'));
 const ShadowsPage = lazy(() => import('src/pages/components/foundation/shadows'));
 const TypographyPage = lazy(() => import('src/pages/components/foundation/typography'));
 
-// MUI components
 const ChipPage = lazy(() => import('src/pages/components/mui/chip'));
 const ListPage = lazy(() => import('src/pages/components/mui/list'));
 const MenuPage = lazy(() => import('src/pages/components/mui/menu'));
@@ -47,7 +43,6 @@ const AutocompletePage = lazy(() => import('src/pages/components/mui/autocomplet
 const RadioButtonsPage = lazy(() => import('src/pages/components/mui/radio-button'));
 const TransferListPage = lazy(() => import('src/pages/components/mui/transfer-list'));
 
-// Extra components
 const MapPage = lazy(() => import('src/pages/components/extra/map'));
 const DndPage = lazy(() => import('src/pages/components/extra/dnd'));
 const ChartPage = lazy(() => import('src/pages/components/extra/chart'));
@@ -70,8 +65,6 @@ const MultiLanguagePage = lazy(() => import('src/pages/components/extra/multi-la
 const NavigationBarPage = lazy(() => import('src/pages/components/extra/navigation-bar'));
 const FormValidationPage = lazy(() => import('src/pages/components/extra/form-validation'));
 const ScrollProgressPage = lazy(() => import('src/pages/components/extra/scroll-progress'));
-
-// ----------------------------------------------------------------------
 
 export const componentsRoutes = [
   {

@@ -30,8 +30,6 @@ import {
 } from '../commission-master-config';
 import { canConclude, getHistoryForRule } from '../mocks/commission-register';
 
-// ----------------------------------------------------------------------
-
 function Section({ title, children }) {
   return (
     <Box>
@@ -57,12 +55,6 @@ function Fact({ label, value, color }) {
 }
 
 const fCount = (value) => new Intl.NumberFormat('en-US').format(value ?? 0);
-
-// ----------------------------------------------------------------------
-// The per-type detail. Every item shares the header; only this part
-// differs, which is why the list needs no extra columns and the module
-// needs no tabs.
-// ----------------------------------------------------------------------
 
 function TypeDetail({ item }) {
   const raw = item.raw || {};
@@ -179,7 +171,6 @@ function TypeDetail({ item }) {
       );
     }
 
-    // A worked example makes a fee concrete far faster than its rate does
     const config = raw.config || {};
     const sample = 1000;
     const serviceFee = Math.min((sample * (config.serviceFeePct || 0)) / 100, config.serviceFeeCap || Infinity);
@@ -317,8 +308,6 @@ function TypeDetail({ item }) {
 
   return null;
 }
-
-// ----------------------------------------------------------------------
 
 export function CommissionDetailModal({ item, open, onClose, onAction, onConclude }) {
   if (!item) return null;

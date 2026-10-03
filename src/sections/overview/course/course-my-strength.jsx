@@ -4,8 +4,6 @@ import Typography from '@mui/material/Typography';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function CourseMyStrength({ title, chart, ...other }) {
   const theme = useTheme();
 

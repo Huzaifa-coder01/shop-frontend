@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export function useNavItem({ currentUserId, conversation }) {
   const { messages, participants } = conversation;
 

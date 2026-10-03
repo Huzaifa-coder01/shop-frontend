@@ -12,8 +12,6 @@ import { AnnouncementBar } from './announcement-bar';
 import { FloatingActions } from './floating-actions';
 import { MobileBottomNav, MOBILE_BOTTOM_NAV_HEIGHT } from './mobile-bottom-nav';
 
-// ----------------------------------------------------------------------
-
 export function StoreLayout({ children }) {
   return (
     <Box
@@ -22,7 +20,6 @@ export function StoreLayout({ children }) {
         display: 'flex',
         flexDirection: 'column',
         bgcolor: 'background.default',
-        // room for the fixed mobile bottom navigation
         pb: { xs: `${MOBILE_BOTTOM_NAV_HEIGHT}px`, md: 0 },
       }}
     >

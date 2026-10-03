@@ -22,8 +22,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { InvoiceToolbar } from './invoice-toolbar';
 
-// ----------------------------------------------------------------------
-
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
   [`& .${tableCellClasses.root}`]: {
     textAlign: 'right',
@@ -32,8 +30,6 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
     paddingBottom: theme.spacing(1),
   },
 }));
-
-// ----------------------------------------------------------------------
 
 export function InvoiceDetails({ invoice }) {
   const [currentStatus, setCurrentStatus] = useState(invoice?.status);

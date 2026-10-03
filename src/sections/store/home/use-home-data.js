@@ -2,9 +2,6 @@ import { useMemo } from 'react';
 
 import { useGetBannersQuery, useGetProductsQuery, useGetCategoriesQuery, useGetCollectionsQuery } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-// Everything the home page sections need, loaded in parallel.
-
 export function useHomeData() {
   const products = useGetProductsQuery();
   const categories = useGetCategoriesQuery();

@@ -1,10 +1,6 @@
 import { MOCK_PRODUCTS } from './mock-products';
 import { MOCK_CUSTOMERS } from './mock-customers';
 
-// ----------------------------------------------------------------------
-// Seed orders (GET /orders), generated deterministically so dashboards are stable.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2026, 8, 15, 12);
 const ORDER_COUNT = 72;
@@ -58,7 +54,6 @@ const buildTimeline = (status, createdAt) => {
 const activeProducts = MOCK_PRODUCTS.filter((p) => p.status === 'Active');
 
 export const MOCK_ORDERS = Array.from({ length: ORDER_COUNT }, (_, index) => {
-  // Skew towards recent months so the sales chart trends upward
   const ageDays = Math.floor(random() ** 1.6 * 175);
   const createdAt = new Date(NOW - ageDays * DAY - Math.floor(random() * DAY)).toISOString();
   // Only customers who had already signed up can place this order

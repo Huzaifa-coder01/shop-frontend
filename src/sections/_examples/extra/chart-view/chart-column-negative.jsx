@@ -4,8 +4,6 @@ import { fPercent } from 'src/utils/format-number';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function ChartColumnNegative({ chart }) {
   const theme = useTheme();
 

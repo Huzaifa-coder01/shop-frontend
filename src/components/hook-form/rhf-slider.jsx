@@ -3,8 +3,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 import Slider from '@mui/material/Slider';
 import FormHelperText from '@mui/material/FormHelperText';
 
-// ----------------------------------------------------------------------
-
 export function RHFSlider({ name, helperText, ...other }) {
   const { control } = useFormContext();
 

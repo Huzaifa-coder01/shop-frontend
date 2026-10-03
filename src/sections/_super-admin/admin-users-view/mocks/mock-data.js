@@ -1,12 +1,5 @@
 import { buildMatrix } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-// Mock admin/internal users — the people who operate this dashboard
-// (as opposed to customers, owners and drivers).
-// Timestamps are relative to "now" so online status, temporary access
-// and the live feed always look current.
-// ----------------------------------------------------------------------
-
 const MINUTE = 60 * 1000;
 const minutesAgo = (minutes) => new Date(Date.now() - minutes * MINUTE).toISOString();
 const hoursAgo = (hours) => minutesAgo(hours * 60);
@@ -16,10 +9,6 @@ const daysFromNow = (days) => new Date(Date.now() + days * 24 * 60 * MINUTE).toI
 // The signed-in super admin — used as the actor for audit entries and
 // the checker in maker–checker when no match is found for the login email.
 export const CURRENT_ADMIN_ID = 'ADM-1001';
-
-// ----------------------------------------------------------------------
-// ROLES — custom roles built with the role builder
-// ----------------------------------------------------------------------
 
 export const ROLES_DUMMY_DATA = [
   {
@@ -117,10 +106,6 @@ export const ROLES_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// PERMISSION TEMPLATES — starting points for new roles and bulk assignment
-// ----------------------------------------------------------------------
-
 export const PERMISSION_TEMPLATES = [
   {
     id: 'TPL-READONLY',
@@ -171,16 +156,6 @@ export const PERMISSION_TEMPLATES = [
     }),
   },
 ];
-
-// ----------------------------------------------------------------------
-// ADMINS
-// ----------------------------------------------------------------------
-// overrides: per-admin exceptions to their role — true grants a
-// permission the role lacks, false revokes one it has.
-// approvalLimits: max single refund / payout the admin may approve (USD);
-// anything above goes to maker–checker.
-// accessExpiresAt: set for temporary access; null means permanent.
-// ----------------------------------------------------------------------
 
 const session = (id, device, browser, ip, location, startedMinutesAgo, lastSeenMinutesAgo = 0) => ({
   id,
@@ -338,7 +313,6 @@ export const ADMIN_USERS_DUMMY_DATA = [
     department: 'support',
     roleId: 'ROLE-SUP-AGT',
     status: 'Active',
-    // Refund creation revoked while on probation
     overrides: { 'refunds.create': false },
     approvalLimits: { refund: 0, payout: 0 },
     accessExpiresAt: daysFromNow(1),
@@ -460,13 +434,6 @@ export const ADMIN_USERS_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// MAKER–CHECKER QUEUE
-// ----------------------------------------------------------------------
-// `effect` is what gets applied to the admin record once a checker
-// approves — the change never lands on the maker's say-so alone.
-// ----------------------------------------------------------------------
-
 export const APPROVAL_REQUESTS = [
   {
     id: 'APR-3101',
@@ -544,10 +511,6 @@ export const APPROVAL_REQUESTS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// LIVE ACTIVITY
-// ----------------------------------------------------------------------
-
 export const ADMIN_ACTIVITY = [
   { id: 'ACT-5010', adminId: 'ADM-1005', type: 'action', message: 'Closed ticket TK-48213 — double charge on Lahore stay', timestamp: minutesAgo(1) },
   { id: 'ACT-5009', adminId: 'ADM-1002', type: 'approval', message: 'Approved refund REF-20931 · $1,240', timestamp: minutesAgo(3) },
@@ -561,7 +524,6 @@ export const ADMIN_ACTIVITY = [
   { id: 'ACT-5001', adminId: 'ADM-1013', type: 'logout', message: 'Signed out', timestamp: hoursAgo(3) },
 ];
 
-// Events the live feed draws from to simulate a real-time stream
 export const LIVE_ACTIVITY_POOL = [
   { adminId: 'ADM-1005', type: 'action', message: 'Closed a support ticket' },
   { adminId: 'ADM-1007', type: 'action', message: 'Replied to a customer about a delayed pickup' },
@@ -572,12 +534,6 @@ export const LIVE_ACTIVITY_POOL = [
   { adminId: 'ADM-1003', type: 'action', message: 'Flagged a payout for manual review' },
   { adminId: 'ADM-1001', type: 'view', message: 'Reviewed the maker–checker queue' },
 ];
-
-// ----------------------------------------------------------------------
-// ADMIN AUDIT TRAIL
-// ----------------------------------------------------------------------
-// actorId is who did it; subjectId (optional) is the admin it was done to.
-// ----------------------------------------------------------------------
 
 export const ADMIN_AUDIT_TRAIL = [
   {
@@ -783,14 +739,6 @@ export const ADMIN_AUDIT_TRAIL = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// PREVIOUS PERIOD
-// ----------------------------------------------------------------------
-// The same counters 30 days ago, so the KPI cards can show a real change.
-// Administrators went 12 -> 14, which matches the +16.7% on the
-// dashboard's Admin Users KPI.
-// ----------------------------------------------------------------------
-
 export const ADMINS_PREVIOUS_PERIOD = {
   administrators: 12,
   onlineNow: 6,
@@ -799,13 +747,6 @@ export const ADMINS_PREVIOUS_PERIOD = {
   temporaryAccess: 1,
   eventsLastHour: 8,
 };
-
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-// Lets the list page, detail page and dashboard see the same edits during
-// a session. Swap these functions for the admin-users API when it exists.
-// ----------------------------------------------------------------------
 
 let adminsStore = ADMIN_USERS_DUMMY_DATA;
 let rolesStore = ROLES_DUMMY_DATA;
@@ -856,7 +797,6 @@ export const pushActivity = (event) => {
 
 export const getAuditTrail = () => auditStore;
 
-// Readable, never-reused ids (requests are never deleted)
 export const submitApproval = ({ maker, type, target, reason, amount, effect }) => {
   const request = {
     id: `APR-${3100 + approvalsStore.length + 1}`,
@@ -880,8 +820,6 @@ export const submitApproval = ({ maker, type, target, reason, amount, effect }) 
 
 export const getCurrentAdmin = (email) => adminsStore.find((admin) => admin.email === email) ?? getAdminById(CURRENT_ADMIN_ID);
 
-// Every privileged change made in the UI goes through here, so it lands in
-// both the audit trail and the live activity feed.
 export const recordAdminAction = ({ actor, action, module, target, severity = 'Medium', subjectId, activityType = 'action' }) => {
   const timestamp = new Date().toISOString();
 

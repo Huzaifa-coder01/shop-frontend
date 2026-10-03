@@ -29,8 +29,6 @@ import { PostCommentForm } from '../post-comment-form';
 import { PostDetailsSkeleton } from '../post-skeleton';
 import { PostDetailsToolbar } from '../post-details-toolbar';
 
-// ----------------------------------------------------------------------
-
 export function PostDetailsView({ post, loading, error }) {
   const [publish, setPublish] = useState('');
 

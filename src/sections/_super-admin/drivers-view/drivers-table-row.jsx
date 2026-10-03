@@ -20,8 +20,6 @@ import { ASSIGNMENT_MODE_META, COMPLIANCE_STATUS_COLOR } from './drivers-config'
 
 import { getFleetSummary } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export const DriversTableRow = memo(({ row, serialNumber }) => {
   const router = useRouter();
 
@@ -70,7 +68,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         cursor: 'pointer',
       }}
     >
-      {/* Serial */}
 
       <TableCell
         sx={{
@@ -79,8 +76,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
       >
         {serialNumber}
       </TableCell>
-
-      {/* Owner / Driver */}
 
       <TableCell
         sx={{
@@ -116,8 +111,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Fleet */}
-
       <TableCell align="center">
         <Stack alignItems="center" spacing={0.5}>
           <Typography variant="subtitle2">{summary.totalVehicles}</Typography>
@@ -138,8 +131,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Drivers */}
-
       <TableCell align="center">
         <Stack alignItems="center" spacing={0.25}>
           <Typography variant="subtitle2">{summary.totalDrivers}</Typography>
@@ -156,8 +147,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Approval Queue */}
-
       <TableCell>
         <Stack spacing={0.5}>
           <Label variant="soft" color={approvalQueue > 0 ? 'warning' : 'success'}>
@@ -169,8 +158,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
           </Typography>
         </Stack>
       </TableCell>
-
-      {/* Compliance */}
 
       <TableCell>
         <Stack spacing={0.5}>
@@ -185,8 +172,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
           )}
         </Stack>
       </TableCell>
-
-      {/* Performance */}
 
       <TableCell>
         <Stack spacing={0.5}>
@@ -214,15 +199,11 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Assignment */}
-
       <TableCell>
         <Label variant="soft" color={assignmentMeta?.color || 'default'}>
           {assignmentMeta?.label || 'Not set'}
         </Label>
       </TableCell>
-
-      {/* Earnings */}
 
       <TableCell
         sx={{
@@ -251,8 +232,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Last Active */}
-
       <TableCell
         sx={{
           whiteSpace: 'nowrap',
@@ -260,8 +239,6 @@ export const DriversTableRow = memo(({ row, serialNumber }) => {
       >
         {row?.lastActive ? fToNow(row.lastActive) : 'N/A'}
       </TableCell>
-
-      {/* Actions */}
 
       <TableCell onClick={(event) => event.stopPropagation()}>
         <GenericTableRowActions actions={actions} />

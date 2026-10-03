@@ -16,8 +16,6 @@ import { fDisplayDate } from 'src/utils/format-time';
 
 import { FEATURED_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 export const MarketingFeaturedTableRow = memo(({ row, serialNumber, isFirstInSurface, isLastInSurface, onEditRow, onMoveUp, onMoveDown, onClearRow, onDeleteRow }) => {
   const isAssigned = Boolean(row.listingName);
 
@@ -70,8 +68,6 @@ export const MarketingFeaturedTableRow = memo(({ row, serialNumber, isFirstInSur
         )}
       </TableCell>
 
-      {/* Placement control: the arrows swap this slot with its neighbour
-            on the same surface, which is how the running order is changed. */}
       <TableCell align="center">
         <Stack direction="row" spacing={0.5} alignItems="center" justifyContent="center">
           <Tooltip title="Move up">

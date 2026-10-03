@@ -16,8 +16,6 @@ import { AnimateBackground } from './background';
 import { ComponentHero } from '../../component-hero';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'inview', label: 'In View', component: <AnimateInview /> },
   { value: 'scroll', label: 'Scroll', component: <AnimateScroll /> },
@@ -25,8 +23,6 @@ const TABS = [
   { value: 'background', label: 'Background', component: <AnimateBackground /> },
   { value: 'other', label: 'Other', component: <AnimateOther /> },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AnimateView() {
   const tabs = useTabs('inview');

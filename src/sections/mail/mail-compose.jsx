@@ -18,11 +18,7 @@ import { varAlpha } from 'src/theme/styles';
 import { Editor } from 'src/components/editor';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const POSITION = 20;
-
-// ----------------------------------------------------------------------
 
 export function MailCompose({ onCloseCompose }) {
   const smUp = useResponsive('up', 'sm');

@@ -2,11 +2,6 @@ import Box from '@mui/material/Box';
 
 import { FabricArt } from './fabric-art';
 
-// ----------------------------------------------------------------------
-// Image with an aspect-ratio box. Falls back to generated fabric artwork.
-// `hoverSrc` cross-fades on parent hover (parent needs the `media-hover` class).
-// ----------------------------------------------------------------------
-
 export function Media({ src, hoverSrc, alt, artwork, ratio = '3 / 4', loading = 'lazy', sx, children, ...other }) {
   return (
     <Box sx={{ position: 'relative', aspectRatio: ratio, overflow: 'hidden', bgcolor: 'background.neutral', ...sx }} {...other}>
@@ -41,7 +36,6 @@ export function Media({ src, hoverSrc, alt, artwork, ratio = '3 / 4', loading = 
   );
 }
 
-/** Convenience wrapper for products */
 export function ProductMedia({ product, ratio, sx, children, ...other }) {
   return (
     <Media

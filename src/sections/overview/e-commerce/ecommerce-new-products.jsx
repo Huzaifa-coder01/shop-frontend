@@ -12,8 +12,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Image } from 'src/components/image';
 import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceNewProducts({ list, sx, ...other }) {
   const carousel = useCarousel({ loop: true }, [Autoplay({ playOnInit: true, delay: 8000 })]);
 
@@ -34,8 +32,6 @@ export function EcommerceNewProducts({ list, sx, ...other }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function CarouselItem({ item, ...other }) {
   const theme = useTheme();

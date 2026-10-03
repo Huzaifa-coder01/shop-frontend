@@ -29,8 +29,6 @@ import { ProductFilters } from '../product-filters';
 import { useCheckoutContext } from '../../checkout/context';
 import { ProductFiltersResult } from '../product-filters-result';
 
-// ----------------------------------------------------------------------
-
 export function ProductShopView({ products, loading }) {
   const checkout = useCheckoutContext();
 
@@ -142,7 +140,6 @@ function applyFilter({ inputData, filters, sortBy }) {
 
   const max = priceRange[1];
 
-  // Sort by
   if (sortBy === 'featured') {
     inputData = orderBy(inputData, ['totalSold'], ['desc']);
   }
@@ -159,7 +156,6 @@ function applyFilter({ inputData, filters, sortBy }) {
     inputData = orderBy(inputData, ['price'], ['asc']);
   }
 
-  // filters
   if (gender.length) {
     inputData = inputData.filter((product) => product.gender.some((i) => gender.includes(i)));
   }

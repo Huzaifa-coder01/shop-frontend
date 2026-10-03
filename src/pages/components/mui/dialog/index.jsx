@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { DialogView } from 'src/sections/_examples/mui/dialog-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Dialog | MUI - ${CONFIG.site.name}` };
 
 export default function Page() {

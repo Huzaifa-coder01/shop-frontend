@@ -1,16 +1,3 @@
-// ----------------------------------------------------------------------
-// Payout batches — per the SRS glossary's "Financial Report": an
-// exportable summary of payouts, interchange, and fee data for a
-// selected period, used by Finance for accounting/reconciliation.
-//
-// Each row is a Stripe payout that already happened — Spiltz can only
-// report on these, never trigger one manually (SRS exclusion: "No
-// admin-initiated manual bank payouts — refunds must go through the
-// Stripe Refund API only"). `netPayout` is what actually lands in
-// Spiltz's bank account: the platform's own collection-fee revenue for
-// the period, minus what Stripe took in interchange + processing.
-// ----------------------------------------------------------------------
-
 import dayjs from 'dayjs';
 
 // Anchor "today" the same way Revenue Reports does, so periods land on
@@ -97,11 +84,6 @@ export const MOCK_PAYOUTS = [
   }),
 ];
 
-// ----------------------------------------------------------------------
-// Date range helpers — mirror the Revenue Reports module's shape so the
-// two "Fees & Revenue" reporting screens behave consistently.
-// ----------------------------------------------------------------------
-
 export function getPeriodRange(rangeDays) {
   const end = PAYOUT_TODAY.endOf('day');
   const start = PAYOUT_TODAY.subtract(rangeDays - 1, 'day').startOf('day');
@@ -117,10 +99,6 @@ export function filterByDateRange(payouts, start, end) {
     return paidMs >= startMs && paidMs <= endMs;
   });
 }
-
-// ----------------------------------------------------------------------
-// KPI aggregation over a filtered batch list.
-// ----------------------------------------------------------------------
 
 export function computeKpis(payouts) {
   const paidPayouts = payouts.filter((payout) => payout.status === 'Paid');

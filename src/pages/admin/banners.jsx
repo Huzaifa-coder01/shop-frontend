@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { BannersView } from 'src/sections/admin/banners';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Banners | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

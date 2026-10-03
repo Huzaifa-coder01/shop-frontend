@@ -10,8 +10,6 @@ import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 import { FloatingActionButton } from './floating-action-button';
 
-// ----------------------------------------------------------------------
-
 export function ButtonView() {
   const DEMO = [
     { name: 'Contained', component: <ButtonVariants variant="contained" /> },

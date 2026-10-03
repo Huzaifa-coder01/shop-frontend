@@ -24,10 +24,6 @@ import { PropertyOwnerApprovalQueueTab } from './components/property-owners-appr
 import { PropertyOwnerHistoryTab } from './components/property-owners-history-tab';
 import { PropertyOwnerCalendarTab } from './components/property-owners-calendar-tab';
 
-// ----------------------------------------------------------------------
-// TABS
-// ----------------------------------------------------------------------
-
 const TABS = [
   {
     value: 'overview',
@@ -72,8 +68,6 @@ const TABS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 const PropertyOwnerDetailView = () => {
   const { id } = useParams();
 
@@ -82,10 +76,6 @@ const PropertyOwnerDetailView = () => {
   const owner = getPropertyOwnerById(id);
 
   const [status, setStatus] = useState(owner?.status);
-
-  // --------------------------------------------------------------------
-  // NOT FOUND
-  // --------------------------------------------------------------------
 
   if (!owner) {
     return (
@@ -133,10 +123,6 @@ const PropertyOwnerDetailView = () => {
     );
   }
 
-  // --------------------------------------------------------------------
-  // RENDER
-  // --------------------------------------------------------------------
-
   return (
     <Box
       sx={{
@@ -150,9 +136,6 @@ const PropertyOwnerDetailView = () => {
         flexDirection: 'column',
       }}
     >
-      {/* ============================================================ */}
-      {/* BREADCRUMBS */}
-      {/* ============================================================ */}
 
       <CustomBreadcrumbs
         heading="Property Owner Details"
@@ -177,15 +160,7 @@ const PropertyOwnerDetailView = () => {
         }}
       />
 
-      {/* ============================================================ */}
-      {/* OWNER HEADER */}
-      {/* ============================================================ */}
-
       <PropertyOwnerDetailHeader owner={owner} status={status} onChangeStatus={setStatus} />
-
-      {/* ============================================================ */}
-      {/* TABS */}
-      {/* ============================================================ */}
 
       <Card
         sx={{

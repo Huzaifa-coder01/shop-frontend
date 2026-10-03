@@ -26,8 +26,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { INCIDENT_SEVERITY_COLOR, INCIDENT_STATUS_COLOR, fDuration, isIncidentOpen, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { getIncidents, resolveIncident } from '../mocks/mock-security';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'expand', label: '', width: 56 },
   { id: 'severity', label: 'Severity', minWidth: 100 },
@@ -39,8 +37,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status', minWidth: 130 },
   { id: 'actions', label: '', align: 'right', minWidth: 120 },
 ];
-
-// ----------------------------------------------------------------------
 
 function IncidentRow({ incident, onResolve }) {
   const expanded = useBoolean();
@@ -141,8 +137,6 @@ function IncidentRow({ incident, onResolve }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function IncidentLogSection() {
   const [revision, setRevision] = useState(0);

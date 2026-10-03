@@ -18,8 +18,6 @@ import { OWNER_STATUS_COLOR, PAYOUT_STATUS_COLOR, QUALITY_SCORE_COLOR, VERIFICAT
 
 import { PropertyOwnerStatusDialog } from './property-owners-status-dialog';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
   const statusDialog = useBoolean();
 
@@ -62,7 +60,6 @@ export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
       }}
     >
       <Stack direction="row" flexWrap="wrap" alignItems="center" rowGap={2.5} columnGap={3}>
-        {/* Avatar */}
 
         <Avatar
           alt={owner?.name}
@@ -76,8 +73,6 @@ export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
         >
           {owner?.name?.charAt(0)}
         </Avatar>
-
-        {/* Owner Information */}
 
         <Stack
           spacing={1}
@@ -129,8 +124,6 @@ export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
           </Stack>
         </Stack>
 
-        {/* Joined */}
-
         <Divider
           orientation="vertical"
           flexItem
@@ -149,8 +142,6 @@ export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
 
           <Stat label="Last Active" value={owner?.lastActive ? fToNow(owner.lastActive) : 'N/A'} />
         </Stack>
-
-        {/* Earnings */}
 
         <Divider
           orientation="vertical"
@@ -210,8 +201,6 @@ export function PropertyOwnerDetailHeader({ owner, status, onChangeStatus }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function InfoItem({ icon, value }) {
   return (
     <Stack
@@ -234,8 +223,6 @@ InfoItem.propTypes = {
   icon: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function Stat({ label, value }) {
   return (
@@ -266,15 +253,11 @@ Stat.propTypes = {
   value: PropTypes.node,
 };
 
-// ----------------------------------------------------------------------
-
 function formatStatus(value) {
   if (!value) return 'N/A';
 
   return value.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
-
-// ----------------------------------------------------------------------
 
 PropertyOwnerDetailHeader.propTypes = {
   owner: PropTypes.object,

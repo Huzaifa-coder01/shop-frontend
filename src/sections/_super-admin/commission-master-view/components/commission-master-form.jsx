@@ -17,8 +17,6 @@ import { getCities } from 'src/sections/_super-admin/cities-view/mocks/mock-citi
 
 import { CATEGORY_OPTIONS, COMMISSION_SCOPES, COMMISSION_TYPES } from '../commission-master-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_FORM = {
   scopeType: '',
   targetId: '',
@@ -33,11 +31,6 @@ const EMPTY_FORM = {
 };
 
 const toDateInput = (value) => (value ? new Date(value).toISOString().slice(0, 10) : '');
-
-// ----------------------------------------------------------------------
-// A rule needs a scope, a target for anything but global, and a date it
-// takes effect — that date is what the change history records.
-// ----------------------------------------------------------------------
 
 export function CommissionRuleFormDialog({ open, mode = 'add', initialValues, onClose, onSave, onExited }) {
   const [values, setValues] = useState(EMPTY_FORM);

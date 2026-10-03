@@ -4,8 +4,6 @@ import Button from '@mui/material/Button';
 
 import { fCurrency } from 'src/utils/format-number';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceCurrentBalance({
   sx,
   title,

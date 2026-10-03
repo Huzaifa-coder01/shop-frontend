@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 import { CONFIG } from 'src/config-global';
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function ComponentHero({ children, sx, ...other }) {
   const theme = useTheme();
 

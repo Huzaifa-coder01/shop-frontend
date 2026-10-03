@@ -15,7 +15,6 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { Iconify } from 'src/components/iconify';
 import { FILTER_FIELD_TYPES } from './table-filter-fields';
 
-// Filter Field Component (same as before, but add search handler)
 const FilterField = memo(({ field, value, onChange, onSearchChange }) => {
   switch (field.type) {
     case FILTER_FIELD_TYPES.SEARCH:
@@ -133,18 +132,14 @@ FilterField.propTypes = {
   onSearchChange: PropTypes.func,
 };
 
-/**
- * Flexible Table Toolbar with dynamic filter fields
- */
 export const FlexibleTableToolbar = memo(
   ({
     filterFields = [],
     filterValues = {},
     onFilterChange,
-    onSearchChange, // ✅ New prop for custom search handler
+    onSearchChange,
     slots = {},
   }) => {
-    // Separate search from other filters
     const searchField = filterFields.find((f) => f.type === FILTER_FIELD_TYPES.SEARCH);
     const otherFields = filterFields.filter((f) => f.type !== FILTER_FIELD_TYPES.SEARCH);
 
@@ -157,7 +152,6 @@ export const FlexibleTableToolbar = memo(
 
     return (
       <Stack spacing={2} sx={{ p: 2.5 }}>
-        {/* First Row: Search + inline filter (if only one) + Custom Slots */}
         {(searchField || inlineField || slots.beforeFilters || slots.afterFilters) && (
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ xs: 'stretch', md: 'center' }}>
             {slots.beforeFilters}
@@ -168,7 +162,7 @@ export const FlexibleTableToolbar = memo(
                   field={searchField}
                   value={filterValues[searchField.key]}
                   onChange={onFilterChange}
-                  onSearchChange={onSearchChange} // ✅ Pass custom search handler
+                  onSearchChange={onSearchChange}
                 />
               </Box>
             )}
@@ -189,7 +183,6 @@ export const FlexibleTableToolbar = memo(
           </Stack>
         )}
 
-        {/* Second Row: Additional Filters (only when more than one) */}
         {stackedFields.length > 0 && (
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }} flexWrap="wrap">
             {stackedFields.map((field) => (

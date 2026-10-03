@@ -14,16 +14,12 @@ import { Iconify } from 'src/components/iconify';
 
 import { REVENUE_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const formatCurrency = (value) =>
   new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value);
-
-// ----------------------------------------------------------------------
 
 export function AppRevenueChart() {
   const theme = useTheme();
@@ -66,7 +62,6 @@ export function AppRevenueChart() {
           </Tabs>
         </Stack>
 
-        {/* Legend */}
         <Stack direction="row" spacing={3} sx={{ mt: 3 }}>
           <Legend label="Gross Revenue" color={theme.vars.palette.primary.main} />
 
@@ -75,7 +70,6 @@ export function AppRevenueChart() {
           <Legend label="Net Revenue" color={theme.vars.palette.success.main} />
         </Stack>
 
-        {/* Chart */}
         <Box
           sx={{
             mt: 4,
@@ -174,7 +168,6 @@ export function AppRevenueChart() {
           })}
         </Box>
 
-        {/* Summary */}
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 2 }}>
           <RevenueSummary label="Gross Revenue" value={data.reduce((sum, item) => sum + (Number(item.gross) || 0), 0)} />
 
@@ -186,8 +179,6 @@ export function AppRevenueChart() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Legend({ label, color }) {
   return (
@@ -207,8 +198,6 @@ function Legend({ label, color }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RevenueSummary({ label, value }) {
   return (

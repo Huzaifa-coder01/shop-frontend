@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 
 import { varAlpha, bgGradient } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function BankingInviteFriends({ price, title, imgUrl, description, sx, ...other }) {
   const theme = useTheme();
 

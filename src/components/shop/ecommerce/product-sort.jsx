@@ -3,8 +3,6 @@ import TextField from '@mui/material/TextField';
 
 import { SORT_OPTIONS } from 'src/utils/constants';
 
-// ----------------------------------------------------------------------
-
 export function ProductSort({ value, onChange, sx }) {
   return (
     <TextField

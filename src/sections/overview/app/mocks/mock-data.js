@@ -1,9 +1,5 @@
 import { paths } from 'src/routes/paths';
 
-// ----------------------------------------------------------------------
-// DASHBOARD KPI DATA
-// ----------------------------------------------------------------------
-
 export const DASHBOARD_KPIS = [
   {
     title: 'Bookings',
@@ -38,14 +34,6 @@ export const DASHBOARD_KPIS = [
     format: 'number',
   },
 ];
-
-// ----------------------------------------------------------------------
-// REVENUE DATA
-// ----------------------------------------------------------------------
-// gross = total booking value
-// commission = platform commission
-// net = gross - commission
-// ----------------------------------------------------------------------
 
 export const REVENUE_DATA = {
   day: [
@@ -223,10 +211,6 @@ export const REVENUE_DATA = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// REVENUE BY STREAM
-// ----------------------------------------------------------------------
-
 export const REVENUE_STREAM_DATA = {
   property: 168450,
   vehicle: 116200,
@@ -237,10 +221,6 @@ export const REVENUE_STREAM_DATA = {
   propertyAverageBookingValue: 232.67,
   vehicleAverageBookingValue: 207.5,
 };
-
-// ----------------------------------------------------------------------
-// OCCUPANCY & UTILISATION
-// ----------------------------------------------------------------------
 
 export const OCCUPANCY_DATA = {
   propertyOccupancy: 78,
@@ -256,10 +236,6 @@ export const OCCUPANCY_DATA = {
   availableVehicles: 80,
   unavailableVehicles: 80,
 };
-
-// ----------------------------------------------------------------------
-// BOOKING FUNNEL
-// ----------------------------------------------------------------------
 
 export const BOOKING_FUNNEL = [
   {
@@ -283,10 +259,6 @@ export const BOOKING_FUNNEL = [
     icon: 'solar:card-bold',
   },
 ];
-
-// ----------------------------------------------------------------------
-// TOP PERFORMING LISTINGS
-// ----------------------------------------------------------------------
 
 export const TOP_LISTINGS = [
   {
@@ -341,10 +313,6 @@ export const TOP_LISTINGS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// TOP PERFORMING OWNERS
-// ----------------------------------------------------------------------
-
 export const TOP_OWNERS = [
   {
     id: 1,
@@ -382,10 +350,6 @@ export const TOP_OWNERS = [
     listings: 12,
   },
 ];
-
-// ----------------------------------------------------------------------
-// TOP PERFORMING CITIES
-// ----------------------------------------------------------------------
 
 export const TOP_CITIES = [
   {
@@ -425,10 +389,6 @@ export const TOP_CITIES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// CANCELLATION & REFUND MONITORING
-// ----------------------------------------------------------------------
-
 export const CANCELLATION_REFUND_DATA = {
   cancellationRate: 7.8,
   cancellationTarget: 8,
@@ -449,10 +409,6 @@ export const CANCELLATION_REFUND_DATA = {
   cancellationChange: -1.4,
   refundChange: -0.8,
 };
-
-// ----------------------------------------------------------------------
-// USER GROWTH BY ROLE
-// ----------------------------------------------------------------------
 
 export const USER_GROWTH_DATA = {
   categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
@@ -475,10 +431,6 @@ export const USER_GROWTH_DATA = {
     },
   ],
 };
-
-// ----------------------------------------------------------------------
-// LIVE OPERATIONS
-// ----------------------------------------------------------------------
 
 export const ACTIVE_OPERATIONS = {
   activeDrivers: 86,
@@ -615,10 +567,6 @@ export const ACTIVE_OPERATIONS = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// PAYMENT STATUS
-// ----------------------------------------------------------------------
-
 export const PAYMENT_STATUS_DATA = {
   series: [
     {
@@ -639,10 +587,6 @@ export const PAYMENT_STATUS_DATA = {
   pendingRatePercent: 21,
   paidRatePercent: 68,
 };
-
-// ----------------------------------------------------------------------
-// ALERTS & ACTION ITEMS
-// ----------------------------------------------------------------------
 
 export const ALERTS_DATA = [
   {
@@ -670,10 +614,6 @@ export const ALERTS_DATA = [
     icon: 'solar:shield-check-bold',
   },
 ];
-
-// ----------------------------------------------------------------------
-// RECENT ACTIVITY
-// ----------------------------------------------------------------------
 
 export const RECENT_ACTIVITY = [
   {
@@ -710,11 +650,6 @@ export const RECENT_ACTIVITY = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// SUPER ADMIN DASHBOARD
-// ----------------------------------------------------------------------
-
-// Keeps relative timestamps fresh whenever the mock is loaded
 const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60 * 1000).toISOString();
 
 export const SUPER_ADMIN_KPIS = [
@@ -751,13 +686,6 @@ export const SUPER_ADMIN_KPIS = [
     format: 'percent',
   },
 ];
-
-// ----------------------------------------------------------------------
-// CITY PERFORMANCE
-// ----------------------------------------------------------------------
-// attachRate = % of stay bookings that also book a car
-// commission = gmv x the city's commission rate
-// ----------------------------------------------------------------------
 
 export const CITY_PERFORMANCE = [
   {
@@ -810,10 +738,6 @@ export const CITY_PERFORMANCE = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// GMV BY VERTICAL
-// ----------------------------------------------------------------------
-
 export const GMV_BY_VERTICAL = {
   series: [
     { label: 'Stays', value: 1012400 },
@@ -821,12 +745,6 @@ export const GMV_BY_VERTICAL = {
     { label: 'Combo', value: 331800 },
   ],
 };
-
-// ----------------------------------------------------------------------
-// SYSTEM HEALTH
-// ----------------------------------------------------------------------
-// count = open incidents for that service
-// ----------------------------------------------------------------------
 
 export const SYSTEM_HEALTH = [
   {
@@ -875,10 +793,6 @@ export const SYSTEM_HEALTH = [
     path: paths.superAdminDashboard.notifications,
   },
 ];
-
-// ----------------------------------------------------------------------
-// COMMISSION MASTER
-// ----------------------------------------------------------------------
 
 export const COMMISSION_MASTER = [
   {
@@ -937,10 +851,6 @@ export const COMMISSION_MASTER = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// PLATFORM EVENTS
-// ----------------------------------------------------------------------
-
 export const PLATFORM_EVENTS = [
   {
     _id: 'evt-1',
@@ -979,10 +889,6 @@ export const PLATFORM_EVENTS = [
     timestamp: minutesAgo(60 * 30),
   },
 ];
-
-// ----------------------------------------------------------------------
-// MASTER AUDIT TRAIL
-// ----------------------------------------------------------------------
 
 export const MASTER_AUDIT_TRAIL = [
   {

@@ -7,8 +7,6 @@ import CardHeader from '@mui/material/CardHeader';
 import { fNumber, fPercent } from 'src/utils/format-number';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// ----------------------------------------------------------------------
-
 function StatBlock({ label, value, color }) {
   return (
     <Box sx={{ py: 2, width: 1, textAlign: 'center' }}>

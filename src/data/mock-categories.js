@@ -1,5 +1,3 @@
-// Seed categories (GET /categories). `slug` is the public store route.
-
 const IMG = '/assets/images/shop/products';
 
 export const MOCK_CATEGORIES = [
@@ -91,5 +89,4 @@ export const MOCK_CATEGORIES = [
     description: 'Designer inspired',
     artwork: { base: '#DCD0EA', accent: '#4E2A6B', motif: 'floral' },
   },
-  // `group` + `filterValue` decide which products a tile links to (e.g. Fabric = Lawn)
 ].map((category, index) => ({ enabled: true, order: index + 1, filterValue: category.name, ...category }));

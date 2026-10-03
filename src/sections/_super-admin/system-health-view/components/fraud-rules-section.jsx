@@ -22,8 +22,6 @@ import { TableHeadCustom } from 'src/components/table';
 import { FRAUD_ACTION_COLOR, FRAUD_KIND_COLOR, fCount, getPrecision, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { RISK_DISTRIBUTION, RISK_THRESHOLDS, getFraudRules, toggleFraudRule } from '../mocks/mock-security';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Rule', minWidth: 280 },
   { id: 'kind', label: 'Kind', minWidth: 140 },
@@ -34,8 +32,6 @@ const TABLE_HEAD = [
   { id: 'precision', label: 'Precision', align: 'right', minWidth: 110 },
   { id: 'enabled', label: 'On', align: 'center', minWidth: 90 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function FraudRulesSection() {
   const theme = useTheme();
@@ -57,7 +53,6 @@ export function FraudRulesSection() {
     setRevision((value) => value + 1);
   }, []);
 
-  // Below review, between review and block, then blocked outright
   const riskOptions = useChart({
     colors: [theme.palette.success.main, theme.palette.warning.main, theme.palette.error.main],
     chart: { type: 'bar' },
@@ -68,7 +63,6 @@ export function FraudRulesSection() {
     tooltip: { y: { formatter: (value) => `${fCount(value)} transactions` } },
   });
 
-  // One colour per band rather than per bar, so the thresholds read at a glance
   const bandColors = RISK_DISTRIBUTION.categories.map((label) => {
     const lower = Number(label.split('–')[0]);
     if (lower >= RISK_THRESHOLDS.block) return theme.palette.error.main;

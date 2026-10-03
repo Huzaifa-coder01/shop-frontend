@@ -4,12 +4,6 @@ import { dialogActionsClasses } from '@mui/material/DialogActions';
 
 import { stylesMode } from '../../styles';
 
-// ----------------------------------------------------------------------
-
-/**
- * Icons
- */
-/* https://icon-sets.iconify.design/eva/chevron-down-fill */
 export const PickerSwitchIcon = (props) => (
   <SvgIcon {...props}>
     <path
@@ -19,7 +13,6 @@ export const PickerSwitchIcon = (props) => (
   </SvgIcon>
 );
 
-/* https://icon-sets.iconify.design/eva/arrow-ios-back-fill */
 export const PickerLeftIcon = (props) => (
   <SvgIcon {...props}>
     <path
@@ -29,7 +22,6 @@ export const PickerLeftIcon = (props) => (
   </SvgIcon>
 );
 
-/* https://icon-sets.iconify.design/eva/arrow-ios-forward-fill */
 export const PickerRightIcon = (props) => (
   <SvgIcon {...props}>
     <path
@@ -39,7 +31,6 @@ export const PickerRightIcon = (props) => (
   </SvgIcon>
 );
 
-/* https://icon-sets.iconify.design/solar/calendar-mark-bold-duotone */
 export const PickerCalendarIcon = (props) => (
   <SvgIcon {...props}>
     <path
@@ -55,7 +46,6 @@ export const PickerCalendarIcon = (props) => (
   </SvgIcon>
 );
 
-/* https://icon-sets.iconify.design/solar/clock-circle-outline */
 export const PickerClockIcon = (props) => (
   <SvgIcon {...props}>
     <path
@@ -82,86 +72,50 @@ const defaultProps = {
 };
 
 const MuiDatePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiDateTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiStaticDatePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiDesktopDatePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiDesktopDateTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiMobileDatePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiMobileDateTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.date },
 };
 
 const MuiTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.time },
 };
 
 const MuiMobileTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.time },
 };
 
 const MuiStaticTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.time },
 };
 
 const MuiDesktopTimePicker = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   defaultProps: { slots: defaultProps.time },
 };
 
 const MuiPickersLayout = {
-  /** **************************************
-   * STYLE
-   *************************************** */
   styleOverrides: {
     root: ({ theme }) => ({
       [`& .${dialogActionsClasses.root}`]: {
@@ -178,9 +132,6 @@ const MuiPickersLayout = {
 };
 
 const MuiPickersPopper = {
-  /** **************************************
-   * DEFAULT PROPS
-   *************************************** */
   styleOverrides: {
     paper: ({ theme }) => ({
       boxShadow: theme.customShadows.dropdown,
@@ -189,12 +140,9 @@ const MuiPickersPopper = {
   },
 };
 
-// ----------------------------------------------------------------------
-
 export const datePicker = {
   MuiPickersPopper,
   MuiPickersLayout,
-  // Date
   MuiDatePicker,
   MuiDateTimePicker,
   MuiStaticDatePicker,
@@ -202,7 +150,6 @@ export const datePicker = {
   MuiDesktopDateTimePicker,
   MuiMobileDatePicker,
   MuiMobileDateTimePicker,
-  // Time
   MuiTimePicker,
   MuiMobileTimePicker,
   MuiStaticTimePicker,

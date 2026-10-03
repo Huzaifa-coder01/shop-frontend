@@ -5,8 +5,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function MailHeader({ onOpenNav, onOpenMail, sx, ...other }) {
   return (
     <Stack direction="row" alignItems="center" sx={{ py: 1, mb: 1, ...sx }} {...other}>

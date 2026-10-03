@@ -29,14 +29,6 @@ function SectionCard({ title, children }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// Modal is read-focused: only Edit is exposed here (which opens the quick
-// form, where Status can also be changed to Suspend/Reactivate). No
-// Reset Password or Remove actions live in this modal — those either
-// don't exist in the UI yet or are handled elsewhere. Super Admin gets no
-// action buttons at all — view-only everywhere.
-// ----------------------------------------------------------------------
-
 export function AdminUserDetailModal({ user, open, onClose, onEdit }) {
   if (!user) return null;
 

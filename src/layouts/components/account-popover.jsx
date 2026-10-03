@@ -15,8 +15,6 @@ import { useMockedUser } from 'src/auth/hooks';
 import { AccountButton } from './account-button';
 import { SignOutButton } from './sign-out-button';
 
-// ----------------------------------------------------------------------
-
 export function AccountPopover({ data = [], sx, ...other }) {
   const router = useRouter();
 

@@ -1,7 +1,5 @@
 import { AnimateCountUp } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function AnimateCountUpNumber() {
   return (
     <>

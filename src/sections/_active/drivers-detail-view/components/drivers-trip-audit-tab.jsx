@@ -20,21 +20,12 @@ import { fDisplayDateTime, fDisplayTime } from 'src/utils/format-time';
 
 import { OTP_EVENT_COLOR, TRIP_STATUS_COLOR } from '../../drivers-view/drivers-config';
 
-// ----------------------------------------------------------------------
-// TRIP AUDIT DOT COLOURS
-//
-// The shared timeline colours actions by keyword, so the vocabulary
-// used by trip events is mapped here.
-// ----------------------------------------------------------------------
-
 const TRIP_DOT_COLORS = [
   { match: /failed|dispute|late/i, color: 'error' },
   { match: /cancelled/i, color: 'warning' },
   { match: /requested|assigned/i, color: 'info' },
   { match: /accepted|verified|completed|arrived|paid/i, color: 'success' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function DriversTripAuditTab({ owner }) {
   const trips = useMemo(() => owner?.trips || [], [owner]);
@@ -45,9 +36,6 @@ export function DriversTripAuditTab({ owner }) {
 
   return (
     <Grid container spacing={3}>
-      {/* ============================================================ */}
-      {/* TRIP LIST */}
-      {/* ============================================================ */}
 
       <Grid xs={12} md={4}>
         <Card sx={{ height: '100%' }}>
@@ -110,10 +98,6 @@ export function DriversTripAuditTab({ owner }) {
         </Card>
       </Grid>
 
-      {/* ============================================================ */}
-      {/* TRIP DETAIL */}
-      {/* ============================================================ */}
-
       <Grid xs={12} md={8}>
         {selectedTrip ? (
           <Stack spacing={3}>
@@ -151,10 +135,6 @@ export function DriversTripAuditTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// ROUTE REPLAY
-// ----------------------------------------------------------------------
-
 function RouteReplayCard({ trip }) {
   const route = useMemo(() => trip?.route || [], [trip]);
 
@@ -164,7 +144,6 @@ function RouteReplayCard({ trip }) {
 
   const timerRef = useRef(null);
 
-  // Reset the replay whenever a different trip is selected.
   useEffect(() => {
     setStep(0);
     setPlaying(false);
@@ -246,7 +225,6 @@ function RouteReplayCard({ trip }) {
       />
 
       <Box sx={{ p: 3, pt: 0 }}>
-        {/* PLOT */}
 
         <Box
           sx={{
@@ -287,7 +265,6 @@ function RouteReplayCard({ trip }) {
                   height: 1,
                 }}
               >
-                {/* Full route */}
 
                 <polyline
                   points={points.map((point) => `${point.x},${point.y}`).join(' ')}
@@ -298,8 +275,6 @@ function RouteReplayCard({ trip }) {
                   vectorEffect="non-scaling-stroke"
                   style={{ color: 'var(--palette-grey-500)', opacity: 0.5 }}
                 />
-
-                {/* Travelled portion */}
 
                 {travelled.length > 1 && (
                   <polyline
@@ -313,22 +288,14 @@ function RouteReplayCard({ trip }) {
                 )}
               </Box>
 
-              {/* Pickup */}
-
               <RoutePin position={points[0]} color="success" icon="solar:map-point-bold" label="Pickup" />
 
-              {/* Drop-off */}
-
               <RoutePin position={points[points.length - 1]} color="error" icon="solar:flag-bold" label="Drop-off" />
-
-              {/* Current position */}
 
               {currentPoint && <RoutePin position={currentPoint} color="primary" icon="solar:bus-bold" label={currentLeg?.at ? fDisplayTime(currentLeg.at) : ''} pulsing />}
             </>
           )}
         </Box>
-
-        {/* CONTROLS */}
 
         {route.length > 0 && (
           <Stack direction="row" spacing={2} alignItems="center" sx={{ mt: 2 }}>
@@ -380,8 +347,6 @@ function RouteReplayCard({ trip }) {
 RouteReplayCard.propTypes = {
   trip: PropTypes.object.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function RoutePin({ position, color, icon, label, pulsing }) {
   if (!position) {
@@ -446,10 +411,6 @@ RoutePin.propTypes = {
   pulsing: PropTypes.bool,
 };
 
-// ----------------------------------------------------------------------
-// TIMINGS
-// ----------------------------------------------------------------------
-
 function TimingsCard({ trip }) {
   const acceptanceSeconds = diffSeconds(trip.requestedAt, trip.acceptedAt);
 
@@ -500,8 +461,6 @@ TimingsCard.propTypes = {
   trip: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function TimingItem({ label, value, caption }) {
   return (
     <Box>
@@ -535,10 +494,6 @@ TimingItem.propTypes = {
   value: PropTypes.node,
   caption: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
-// OTP EVENTS
-// ----------------------------------------------------------------------
 
 function OtpEventsCard({ trip }) {
   const events = trip?.otpEvents || [];
@@ -613,8 +568,6 @@ function OtpEventsCard({ trip }) {
 OtpEventsCard.propTypes = {
   trip: PropTypes.object.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function diffSeconds(from, to) {
   if (!from || !to) {

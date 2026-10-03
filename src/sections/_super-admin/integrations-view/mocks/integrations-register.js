@@ -1,16 +1,3 @@
-// ----------------------------------------------------------------------
-// THE REGISTER
-//
-// One row per integration, whatever kind it is. Each adapter maps its
-// source record onto the shared shape the table and the detail modal
-// read, and keeps `raw` so the modal can show the type-specific detail
-// without every type needing its own column.
-//
-// Gateways come from Commission Master; credentials, webhooks and rate
-// limits from System Health. Acting on a row writes back to whichever
-// module owns the record, so the panel never contradicts itself.
-// ----------------------------------------------------------------------
-
 import { isKeyOverdue } from 'src/sections/_super-admin/commission-master-view/commission-master-config';
 import { getGateways, saveGateways } from 'src/sections/_super-admin/commission-master-view/mocks/mock-finance';
 import { getCredentialStatus, isReplayable } from 'src/sections/_super-admin/system-health-view/system-health-config';
@@ -28,11 +15,8 @@ import {
 import { getDaysSince } from '../integrations-config';
 import { getApiClients, getDevices, getEncryptionKeys, retireEncryptionKey, rotateEncryptionKey, setClientStatus, setDeviceStatus } from './mock-integrations';
 
-// ----------------------------------------------------------------------
-
 const row = (fields) => ({ provider: '—', owner: '—', rotatedAt: null, rotationDays: null, action: null, ...fields });
 
-// --- 1. gateway accounts ---
 function gatewayRows() {
   return getGateways().map((gateway) => {
     const overdue = isKeyOverdue(gateway);
@@ -55,7 +39,6 @@ function gatewayRows() {
   });
 }
 
-// --- 2. third-party credentials ---
 function credentialRows() {
   return getCredentials().map((credential) => {
     const status = getCredentialStatus(credential);
@@ -78,7 +61,6 @@ function credentialRows() {
   });
 }
 
-// --- 3. webhooks ---
 function webhookRows() {
   const deliveries = getDeliveries();
 
@@ -106,7 +88,6 @@ function webhookRows() {
   });
 }
 
-// --- 4. rate limits ---
 function rateLimitRows() {
   return getRateLimits().map((rule) =>
     row({
@@ -124,7 +105,6 @@ function rateLimitRows() {
   );
 }
 
-// --- 5. API clients and registered devices ---
 function clientRows() {
   const softwareClients = getApiClients().map((client) =>
     row({
@@ -162,7 +142,6 @@ function clientRows() {
   return [...softwareClients, ...hardwareDevices];
 }
 
-// --- 6. encryption keys ---
 function encryptionKeyRows() {
   return getEncryptionKeys().map((key) => {
     const age = getDaysSince(key.rotatedAt);
@@ -189,11 +168,6 @@ function encryptionKeyRows() {
 export function getIntegrations() {
   return [...gatewayRows(), ...credentialRows(), ...webhookRows(), ...rateLimitRows(), ...clientRows(), ...encryptionKeyRows()];
 }
-
-// ----------------------------------------------------------------------
-// One entry point per verb, so the list and the modal never need to know
-// which module owns which record.
-// ----------------------------------------------------------------------
 
 export function runIntegrationAction(item) {
   if (item.type === 'Gateway') {

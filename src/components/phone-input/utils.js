@@ -2,8 +2,6 @@ import { parsePhoneNumber } from 'react-phone-number-input';
 
 import { countries } from 'src/assets/data/countries';
 
-// ----------------------------------------------------------------------
-
 export function getCountryCode(inputValue, countryCode) {
   if (inputValue) {
     const phoneNumber = parsePhoneNumber(inputValue);
@@ -15,8 +13,6 @@ export function getCountryCode(inputValue, countryCode) {
 
   return countryCode ?? 'US';
 }
-
-// ----------------------------------------------------------------------
 
 export function getCountry(countryCode) {
   const option = countries.filter((country) => country.code === countryCode)[0];

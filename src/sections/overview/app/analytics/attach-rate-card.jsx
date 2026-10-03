@@ -15,12 +15,6 @@ import { Label } from 'src/components/label';
 import { AppModuleLink } from '../app-module-link';
 import { ATTACH_RATE } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// Combo attach rate — the share of stay bookings that also took a car.
-// The whole proposition rests on this number, so it gets its own card
-// with the target drawn on it rather than being one line in a table.
-// ----------------------------------------------------------------------
-
 export function AttachRateCard({ sx, ...other }) {
   const theme = useTheme();
 

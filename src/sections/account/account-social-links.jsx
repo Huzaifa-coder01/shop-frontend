@@ -8,8 +8,6 @@ import { toast } from 'src/components/snackbar';
 import { SocialIcon } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export function AccountSocialLinks({ socialLinks }) {
   const defaultValues = {
     facebook: socialLinks.facebook || '',

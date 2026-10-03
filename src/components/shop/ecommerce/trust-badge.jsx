@@ -4,8 +4,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function TrustBadge({ icon, title, text, direction = 'column', sx }) {
   const row = direction === 'row';
   return (

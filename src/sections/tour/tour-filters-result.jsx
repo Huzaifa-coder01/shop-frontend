@@ -7,8 +7,6 @@ import { fDateRangeShortLabel } from 'src/utils/format-time';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function TourFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveServices = useCallback(
     (inputValue) => {

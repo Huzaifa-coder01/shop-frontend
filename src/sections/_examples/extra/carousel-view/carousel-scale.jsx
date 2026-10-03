@@ -5,8 +5,6 @@ import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carous
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselScale({ data }) {
   const carousel = useCarousel({
     loop: true,

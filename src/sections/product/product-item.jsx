@@ -17,8 +17,6 @@ import { ColorPreview } from 'src/components/color-utils';
 
 import { useCheckoutContext } from '../checkout/context';
 
-// ----------------------------------------------------------------------
-
 export function ProductItem({ product }) {
   const checkout = useCheckoutContext();
 

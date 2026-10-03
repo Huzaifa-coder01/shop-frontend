@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { TourListView } from 'src/sections/tour/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Tour list | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

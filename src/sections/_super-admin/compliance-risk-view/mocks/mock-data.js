@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock suspicious-activity flags. `auditLog` mirrors the shape
-// ActivityTimeline expects (see src/components/activity-timeline).
-// ----------------------------------------------------------------------
-
 function auditEvent({ action, actor, timestamp }) {
   return { action, actor, timestamp };
 }

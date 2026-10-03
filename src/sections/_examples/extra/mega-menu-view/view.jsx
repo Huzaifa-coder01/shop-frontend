@@ -8,8 +8,6 @@ import { ComponentHero } from '../../component-hero';
 import { DemoMegaMenuHorizontal } from './horizontal';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function MegaMenuView() {
   return (
     <>

@@ -55,11 +55,6 @@ export function GroupMembersDialog({ group, open, onClose }) {
         </Scrollbar>
       </DialogContent>
 
-      {/* <DialogActions>
-        <Button variant="outlined" onClick={onClose}>
-          Close
-        </Button>
-      </DialogActions> */}
     </Dialog>
   );
 }

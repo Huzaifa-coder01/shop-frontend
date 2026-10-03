@@ -25,8 +25,6 @@ import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, NOTIFICATION_FILTER_FIE
 import { NotificationsTableRow } from './notifications-table-row';
 import { NOTIFICATION_TEMPLATES_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(template, filterState) {
   if (filterState.status !== 'all' && template.status !== filterState.status) return false;
 
@@ -42,14 +40,6 @@ function matchesFilters(template, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate + local CRUD over NOTIFICATION_TEMPLATES_
-// DUMMY_DATA, mirroring the Funds/Disputes/Compliance modules' pattern so
-// this rewires to a real comms-templates-api + useDataTable later without
-// a rewrite. Unlike those read/act-only modules, this one owns its data
-// in state since templates are actually created/edited here.
-// ----------------------------------------------------------------------
 
 export function NotificationsListView() {
   const table = useTable({ defaultOrderBy: 'updatedAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

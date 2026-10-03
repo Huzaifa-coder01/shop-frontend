@@ -2,8 +2,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-
 export function PayoutKpiRow({ kpis }) {
   const failedRate = kpis.payoutCount ? (kpis.failedCount / kpis.payoutCount) * 100 : 0;
 

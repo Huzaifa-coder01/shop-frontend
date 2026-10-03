@@ -10,10 +10,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { Media, GoldDivider } from '../common';
 
-// ----------------------------------------------------------------------
-// Tall editorial banner for a collection (used on the home page & listings).
-// ----------------------------------------------------------------------
-
 export function CollectionCard({ collection, eyebrow, title, description, href, ctaLabel = 'Shop Collection', chips = [], minHeight = { xs: 340, md: 380 }, sx }) {
   return (
     <Box sx={{ position: 'relative', height: 1, minHeight, borderRadius: 2, overflow: 'hidden', ...sx }}>

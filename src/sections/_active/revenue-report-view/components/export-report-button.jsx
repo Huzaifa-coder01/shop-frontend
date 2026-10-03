@@ -7,8 +7,6 @@ import MenuList from '@mui/material/MenuList';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function ExportReportButton() {
   const popover = usePopover();
 

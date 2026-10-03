@@ -34,8 +34,6 @@ import { CityQuickForm } from './components/city-quick-form';
 import { CountryQuickForm } from './components/country-quick-form';
 import { CHECKLIST_TEMPLATE, getCities, getCountries, getReadiness, saveCities, saveCountries, CITIES_PREVIOUS_PERIOD } from './mocks/mock-cities';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_COMMISSION = { stays: null, cars: null, combo: null, serviceFeePct: 4, bookingFee: 2, cancellationFeePct: 10 };
 
 const EMPTY_PERFORMANCE = { gmv: 0, bookings: 0, attachRate: 0, commission: 0, activeDrivers: 0, activeListings: 0 };
@@ -53,12 +51,6 @@ function matchesFilters(city, country, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Cities & Zones. State lives here and is mirrored into the mock store so
-// the detail page and dashboard stay in step. No cities API exists yet —
-// the store functions are the seam to swap for real calls.
-// ----------------------------------------------------------------------
 
 export function CitiesListView() {
   const router = useRouter();
@@ -91,8 +83,6 @@ export function CitiesListView() {
   }, [countries]);
 
   const countryById = useMemo(() => Object.fromEntries(countries.map((country) => [country.id, country])), [countries]);
-
-  // ---------------- filters ----------------
 
   const handleFilterChange = useCallback(
     (key, value) => {
@@ -160,8 +150,6 @@ export function CitiesListView() {
     return list;
   }, [filters.state, toolbarFilterFields]);
 
-  // ---------------- stats ----------------
-
   const liveCities = useMemo(() => cities.filter((city) => getEffectiveCityStatus(city, countryById[city.countryId]) === 'Live'), [cities, countryById]);
 
   const plannedCount = useMemo(() => cities.filter((city) => city.status === 'Planned').length, [cities]);
@@ -169,8 +157,6 @@ export function CitiesListView() {
   const zoneCount = useMemo(() => cities.reduce((sum, city) => sum + (city.zones?.length ?? 0), 0), [cities]);
 
   const liveCountries = countries.filter((country) => country.status === 'Live').length;
-
-  // ---------------- city actions ----------------
 
   const handleViewRow = useCallback((city) => router.push(paths.superAdminDashboard.cityDetails(city.id)), [router]);
 
@@ -276,8 +262,6 @@ export function CitiesListView() {
     });
   }, []);
 
-  // ---------------- country actions ----------------
-
   const handleAddCountry = useCallback(() => {
     setEditingCountry(null);
     countryForm.onTrue();
@@ -327,8 +311,6 @@ export function CitiesListView() {
     },
     [cities]
   );
-
-  // ---------------- render ----------------
 
   const TABS = [
     { value: 'cities', label: 'Cities', icon: 'solar:city-bold' },

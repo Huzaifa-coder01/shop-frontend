@@ -16,8 +16,6 @@ import { ComingSoonIllustration } from 'src/assets/illustrations';
 
 import { SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ComingSoonView() {
   const countdown = useCountdownDate(new Date('08/08/2025 21:30'));
 

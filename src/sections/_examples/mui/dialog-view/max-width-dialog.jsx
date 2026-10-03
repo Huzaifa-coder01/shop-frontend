@@ -16,8 +16,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// ----------------------------------------------------------------------
-
 export function MaxWidthDialog() {
   const dialog = useBoolean();
 

@@ -17,8 +17,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeAdvertisement({ sx, ...other }) {
   const theme = useTheme();
 

@@ -13,12 +13,6 @@ import { Chart, useChart } from 'src/components/chart';
 import { AppModuleLink } from '../app-module-link';
 import { LOSS_TRENDS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// Cancellations, refunds and disputes as a share of bookings. All three
-// falling is the healthy direction, so the deltas are coloured the other
-// way round to the revenue cards.
-// ----------------------------------------------------------------------
-
 const METRICS = [
   { key: 'cancellationRate', label: 'Cancellations', color: 'warning' },
   { key: 'refundRate', label: 'Refunds', color: 'info' },
@@ -59,7 +53,6 @@ export function LossTrendsCard({ sx, ...other }) {
 
               <Typography variant="h5">{current}%</Typography>
 
-              {/* Falling is good here, so a negative change is the green one */}
               <Typography variant="caption" color={change <= 0 ? 'success.main' : 'error.main'}>
                 {change > 0 ? '+' : ''}
                 {change.toFixed(1)} pts

@@ -23,8 +23,6 @@ import { FeatureFlagsTableRow } from './feature-flags-table-row';
 import { setRollout } from './mocks/mock-data';
 import { getSettings, runSettingAction } from './mocks/settings-register';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(item, filterState) {
   if (filterState.type !== 'all' && item.type !== filterState.type) return false;
 
@@ -38,12 +36,6 @@ function matchesFilters(item, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Feature Flags is one register over several groups of settings, so the
-// list re-reads `getSettings()` after every change rather than holding
-// its own copy — a toggle, a kill or a publish lands everywhere at once.
-// ----------------------------------------------------------------------
 
 export function FeatureFlagsListView() {
   const table = useTable({ defaultOrderBy: 'name', defaultOrder: 'asc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

@@ -1,9 +1,3 @@
-// ----------------------------------------------------------------------
-// Homepage CMS seed (GET /homepage).
-// `placement: 'layout'` sections live in the store chrome (announcement, footer)
-// and are not reorderable; `placement: 'body'` sections render on the home page in `order`.
-// ----------------------------------------------------------------------
-
 const BODY_SECTIONS = [
   {
     id: 'hero',
@@ -18,7 +12,6 @@ const BODY_SECTIONS = [
       secondaryCtaText: 'Explore All Fabrics',
       secondaryCtaLink: '/products',
       image: '/assets/images/shop/hero/hero-white-dupatta.jpg',
-      // Supporting photos shown beside the main hero image
       gallery: ['/assets/images/shop/products/pink-lawn-3pc-1.jpg', '/assets/images/shop/products/green-reshmi-3pc.jpg'],
     },
   },

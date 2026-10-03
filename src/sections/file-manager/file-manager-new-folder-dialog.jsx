@@ -11,8 +11,6 @@ import DialogContent from '@mui/material/DialogContent';
 import { Upload } from 'src/components/upload';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerNewFolderDialog({
   open,
   onClose,

@@ -14,8 +14,6 @@ import { NavLi } from '../../nav-section';
 import { megaMenuClasses } from '../classes';
 import { NavContent } from '../components/nav-content';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data, render, slotProps, cssVars, enabledRootRedirect }) {
   const theme = useTheme();
 
@@ -83,21 +81,17 @@ export function NavList({ data, render, slotProps, cssVars, enabledRootRedirect 
     <NavItem
       ref={navItemRef}
       render={render}
-      // slots
       path={data.path}
       icon={data.icon}
       info={data.info}
       title={data.title}
-      // state
       active={active}
       disabled={data.disabled}
       hasChild={!!data.children}
       open={data.children && !!openMenu}
       externalLink={isExternalLink(data.path)}
       enabledRootRedirect={enabledRootRedirect}
-      // styles
       slotProps={slotProps?.rootItem}
-      // actions
       onMouseEnter={handleOpenMenu}
       onMouseLeave={handleCloseMenu}
     />
@@ -125,12 +119,10 @@ export function NavList({ data, render, slotProps, cssVars, enabledRootRedirect 
               onMouseEnter: handleOpenMenu,
               onMouseLeave: handleCloseMenu,
               sx: {
-                /* Reset */
                 boxShadow: 'none',
                 overflow: 'unset',
                 backdropFilter: 'none',
                 background: 'transparent',
-                /**/
                 ...(openMenu && { pointerEvents: 'auto' }),
                 ...slotProps?.paper,
               },

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { MultiLanguageView } from 'src/sections/_examples/extra/multi-language-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Multi language | Components - ${CONFIG.site.name}` };
 
 export default function Page() {

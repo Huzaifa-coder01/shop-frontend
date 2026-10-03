@@ -2,9 +2,6 @@ import { memo } from 'react';
 import PropTypes from 'prop-types';
 import StatusTabsFilter from 'src/components/filters/status-tabs-filter';
 
-/**
- * Wrapper for Status Tabs Filter - conditionally rendered
- */
 export const StatusTabsFilterWrapper = memo(({
     filterField,
     value,

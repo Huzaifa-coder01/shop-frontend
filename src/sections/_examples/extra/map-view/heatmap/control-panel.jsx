@@ -7,8 +7,6 @@ import { fDate } from 'src/utils/format-time';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 export function ControlPanel({
   startTime,
   endTime,

@@ -3,11 +3,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['inherit', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
-
-// ----------------------------------------------------------------------
 
 export function ProgressCircular({ progress }) {
   return (

@@ -3,8 +3,6 @@ import { getAuth, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider } 
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 const firebaseApp = CONFIG.firebase.apiKey
   ? getApps().length
     ? getApps()[0]

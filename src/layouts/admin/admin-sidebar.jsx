@@ -21,8 +21,6 @@ import { AppLogo } from 'src/components/shop/common';
 
 import { ADMIN_NAV } from './nav-config';
 
-// ----------------------------------------------------------------------
-
 export const ADMIN_SIDEBAR_WIDTH = 272;
 
 const isActive = (pathname, item) => (item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`));

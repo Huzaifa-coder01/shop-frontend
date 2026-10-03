@@ -11,8 +11,6 @@ import { NavSectionVertical } from 'src/components/nav-section';
 
 import { NavUpgrade } from '../components/nav-upgrade';
 
-// ----------------------------------------------------------------------
-
 export function NavMobile({ data, open, onClose, slots, sx, ...other }) {
   const pathname = usePathname();
 
@@ -44,7 +42,6 @@ export function NavMobile({ data, open, onClose, slots, sx, ...other }) {
 
       <Scrollbar fillContent>
         <NavSectionVertical data={data} sx={{ px: 2, pb: 1, flex: '1 1 auto' }} {...other} />
-        {/* <NavUpgrade /> */}
       </Scrollbar>
 
       {slots?.bottomArea}

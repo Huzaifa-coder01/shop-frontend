@@ -19,8 +19,6 @@ import { ZONE_TYPES, fPct, fUsd, getDriverCoverage, getZoneCounts, trend } from 
 import { ZoneMap } from '../../cities-view/components/zone-map';
 import { getReadiness } from '../../cities-view/mocks/mock-cities';
 
-// ----------------------------------------------------------------------
-
 function Row({ icon, label, value }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
@@ -35,8 +33,6 @@ function Row({ icon, label, value }) {
 }
 
 Row.propTypes = { icon: PropTypes.string, label: PropTypes.string, value: PropTypes.node };
-
-// ----------------------------------------------------------------------
 
 export function CityOverviewTab({ city, country, onOpenChecklist, onOpenZones }) {
   const readiness = getReadiness(city);

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { ProductDetailsView } from 'src/sections/store/product-details';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Product - ${CONFIG.site.name}` };
 
 export default function Page() {

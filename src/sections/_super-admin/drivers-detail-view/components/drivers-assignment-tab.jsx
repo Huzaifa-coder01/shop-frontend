@@ -22,11 +22,7 @@ import { ASSIGNMENT_MODE_META } from '../../drivers-view/drivers-config';
 
 import { ASSIGNMENT_RULE } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const MODES = [ASSIGNMENT_RULE.MANUAL, ASSIGNMENT_RULE.NEAREST, ASSIGNMENT_RULE.ROUND_ROBIN];
-
-// ----------------------------------------------------------------------
 
 export function DriversAssignmentTab({ owner }) {
   const [assignment, setAssignment] = useState(
@@ -53,9 +49,6 @@ export function DriversAssignmentTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* MODE SELECTION */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader title="Driver Assignment Rule" subheader="Choose how trip requests are handed to the drivers on this account" />
@@ -124,17 +117,12 @@ export function DriversAssignmentTab({ owner }) {
         </Grid>
       </Card>
 
-      {/* ============================================================ */}
-      {/* RULE SETTINGS */}
-      {/* ============================================================ */}
-
       <Grid container spacing={3}>
         <Grid xs={12} md={7}>
           <Card sx={{ height: '100%' }}>
             <CardHeader title={`${activeMeta?.label} Settings`} subheader="Tune how the rule behaves for this owner / driver account" />
 
             <Stack spacing={3} sx={{ p: 3 }}>
-              {/* SEARCH RADIUS — nearest only */}
 
               {assignment.mode === ASSIGNMENT_RULE.NEAREST && (
                 <Box>
@@ -157,8 +145,6 @@ export function DriversAssignmentTab({ owner }) {
                 </Box>
               )}
 
-              {/* ROUND ROBIN RESET */}
-
               {assignment.mode === ASSIGNMENT_RULE.ROUND_ROBIN && (
                 <TextField
                   select
@@ -175,8 +161,6 @@ export function DriversAssignmentTab({ owner }) {
                   ))}
                 </TextField>
               )}
-
-              {/* MANUAL NOTE */}
 
               {assignment.mode === ASSIGNMENT_RULE.MANUAL && (
                 <Stack
@@ -253,8 +237,6 @@ export function DriversAssignmentTab({ owner }) {
           </Card>
         </Grid>
 
-        {/* SUMMARY */}
-
         <Grid xs={12} md={5}>
           <Card sx={{ height: '100%' }}>
             <CardHeader title="Current Configuration" subheader="What dispatch will do with the next trip request" />
@@ -302,8 +284,6 @@ export function DriversAssignmentTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function ToggleRow({ label, description, checked, onChange }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
@@ -331,8 +311,6 @@ ToggleRow.propTypes = {
   checked: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function SummaryRow({ label, value }) {
   return (

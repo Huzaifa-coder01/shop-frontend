@@ -12,8 +12,6 @@ import { hideScrollY } from 'src/theme/styles';
 
 import { muiNav, extraNav, foundationNav } from './config-nav';
 
-// ----------------------------------------------------------------------
-
 export function ComponentNav() {
   const theme = useTheme();
 

@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function KanbanDetailsCommentInput() {
   const { user } = useMockedUser();
 

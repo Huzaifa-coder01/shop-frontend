@@ -28,8 +28,6 @@ import { Field, Form } from 'src/components/hook-form';
 import { Iconify } from 'src/components/iconify';
 import { toast } from 'src/components/snackbar';
 
-// ----------------------------------------------------------------------
-
 const DEFAULT_COVER_URL = `${CONFIG.site.basePath}/assets/images/faqs/hero.jpg`;
 
 const INITIAL_ARTICLES = [
@@ -74,8 +72,6 @@ const CREATE_DEFAULT_VALUES = {
   description: '',
   coverUrl: '',
 };
-
-// ----------------------------------------------------------------------
 
 function AddArticleDialog({ open, onClose, onSubmit }) {
   const methods = useForm({
@@ -129,8 +125,6 @@ function AddArticleDialog({ open, onClose, onSubmit }) {
     </Dialog>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function ArticleEditor({ article, onBack, onSave, onDelete }) {
   const methods = useForm({
@@ -216,8 +210,6 @@ function ArticleEditor({ article, onBack, onSave, onDelete }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function HelpCenterView() {
   const addDialog = useBoolean();

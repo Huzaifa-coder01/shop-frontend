@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { NotificationsListView } from 'src/sections/_active/notifications-view/notifications-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Notifications - ${CONFIG.site.name}` };
 
 export default function Page() {

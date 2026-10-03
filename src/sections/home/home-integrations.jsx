@@ -12,8 +12,6 @@ import { varScale, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { FloatLine, FloatDotIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeIntegrations({ sx, ...other }) {
   const renderLines = (
     <>

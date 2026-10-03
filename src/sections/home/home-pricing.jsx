@@ -23,8 +23,6 @@ import { varFade, varScale, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { FloatLine, FloatXIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomePricing({ sx, ...other }) {
   const theme = useTheme();
 
@@ -261,8 +259,6 @@ function PlanCard({ plan, sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const PLANS = [...Array(3)].map((_, index) => ({
   license: ['Standard', 'Plus', 'Extended'][index],

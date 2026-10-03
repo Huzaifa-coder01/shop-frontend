@@ -29,8 +29,6 @@ import {
 import { toast } from 'src/components/snackbar';
 import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const NewProductSchema = zod.object({
   name: zod.string().min(1, { message: 'Name is required!' }),
   description: schemaHelper.editor({ message: { required_error: 'Description is required!' } }),
@@ -43,7 +41,6 @@ export const NewProductSchema = zod.object({
   tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
   gender: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
   price: zod.number().min(1, { message: 'Price should not be $0.00' }),
-  // Not required
   category: zod.string(),
   priceSale: zod.number(),
   subDescription: zod.string(),
@@ -51,8 +48,6 @@ export const NewProductSchema = zod.object({
   saleLabel: zod.object({ enabled: zod.boolean(), content: zod.string() }),
   newLabel: zod.object({ enabled: zod.boolean(), content: zod.string() }),
 });
-
-// ----------------------------------------------------------------------
 
 export function ProductNewEditForm({ currentProduct }) {
   const router = useRouter();
@@ -65,7 +60,6 @@ export function ProductNewEditForm({ currentProduct }) {
       description: currentProduct?.description || '',
       subDescription: currentProduct?.subDescription || '',
       images: currentProduct?.images || [],
-      //
       code: currentProduct?.code || '',
       sku: currentProduct?.sku || '',
       price: currentProduct?.price || 0,

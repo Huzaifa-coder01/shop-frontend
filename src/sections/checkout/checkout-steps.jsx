@@ -8,8 +8,6 @@ import MuiStepConnector, { stepConnectorClasses } from '@mui/material/StepConnec
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const StepConnector = styled(MuiStepConnector)(({ theme }) => ({
   top: 10,
   left: 'calc(-50% + 20px)',
@@ -22,8 +20,6 @@ const StepConnector = styled(MuiStepConnector)(({ theme }) => ({
     [`& .${stepConnectorClasses.line}`]: { borderColor: theme.vars.palette.primary.main },
   },
 }));
-
-// ----------------------------------------------------------------------
 
 export function CheckoutSteps({ steps, activeStep, sx, ...other }) {
   return (

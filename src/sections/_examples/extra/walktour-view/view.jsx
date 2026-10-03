@@ -37,8 +37,6 @@ import { EcommerceCurrentBalance } from 'src/sections/overview/e-commerce/ecomme
 
 import { ComponentHero } from '../../component-hero';
 
-// ----------------------------------------------------------------------
-
 export function WalktourView() {
   const theme = useTheme();
 

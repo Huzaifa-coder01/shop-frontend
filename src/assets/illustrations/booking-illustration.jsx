@@ -3,8 +3,6 @@ import { memo } from 'react';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
-
 function BookingIllustration({ sx, ...other }) {
   const theme = useTheme();
 

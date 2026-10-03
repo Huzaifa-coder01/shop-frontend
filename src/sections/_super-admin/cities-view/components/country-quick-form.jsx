@@ -11,8 +11,6 @@ import DialogTitle from '@mui/material/DialogTitle';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_COUNTRY = { name: '', code: '', currency: '', defaultVatRate: 0, regulator: '', notes: '' };
 
 export function CountryQuickForm({ open, currentCountry, existingCodes = [], onClose, onSave }) {

@@ -11,8 +11,6 @@ import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
 import { TRANSACTION_TYPE_COLOR } from '../mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function RevenueOverTimeChart({ title, subheader, data, ...other }) {
   const theme = useTheme();
 

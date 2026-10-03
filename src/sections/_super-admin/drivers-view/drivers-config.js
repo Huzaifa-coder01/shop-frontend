@@ -1,16 +1,8 @@
-// ----------------------------------------------------------------------
-// TABLE CONFIGURATION
-// ----------------------------------------------------------------------
-
 export const DEFAULT_DENSE = false;
 
 export const ENABLE_SORTING = true;
 
 export const SHOW_DENSE_TOGGLE = true;
-
-// ----------------------------------------------------------------------
-// DEFAULT FILTERS
-// ----------------------------------------------------------------------
 
 export const DEFAULT_FILTERS = {
   search: '',
@@ -22,10 +14,6 @@ export const DEFAULT_FILTERS = {
   assignmentMode: 'all',
   city: 'all',
 };
-
-// ----------------------------------------------------------------------
-// CAR OWNER STATUS
-// ----------------------------------------------------------------------
 
 export const CAR_OWNER_STATUS_OPTIONS = [
   {
@@ -50,10 +38,6 @@ export const CAR_OWNER_STATUS_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// OWNER TYPE
-// ----------------------------------------------------------------------
-
 export const OWNER_TYPE_OPTIONS = [
   {
     value: 'all',
@@ -68,10 +52,6 @@ export const OWNER_TYPE_OPTIONS = [
     label: 'Individual Owner',
   },
 ];
-
-// ----------------------------------------------------------------------
-// VEHICLE STATUS
-// ----------------------------------------------------------------------
 
 export const VEHICLE_STATUS_OPTIONS = [
   {
@@ -104,10 +84,6 @@ export const VEHICLE_STATUS_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// DRIVER STATUS
-// ----------------------------------------------------------------------
-
 export const DRIVER_STATUS_OPTIONS = [
   {
     value: 'all',
@@ -130,10 +106,6 @@ export const DRIVER_STATUS_OPTIONS = [
     label: 'Rejected',
   },
 ];
-
-// ----------------------------------------------------------------------
-// COMPLIANCE STATUS
-// ----------------------------------------------------------------------
 
 export const COMPLIANCE_STATUS_OPTIONS = [
   {
@@ -158,10 +130,6 @@ export const COMPLIANCE_STATUS_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// ASSIGNMENT MODE
-// ----------------------------------------------------------------------
-
 export const ASSIGNMENT_MODE_OPTIONS = [
   {
     value: 'all',
@@ -180,10 +148,6 @@ export const ASSIGNMENT_MODE_OPTIONS = [
     label: 'Round Robin',
   },
 ];
-
-// ----------------------------------------------------------------------
-// VEHICLE CATEGORY
-// ----------------------------------------------------------------------
 
 export const VEHICLE_CATEGORY_OPTIONS = [
   {
@@ -208,10 +172,6 @@ export const VEHICLE_CATEGORY_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// CITY OPTIONS
-// ----------------------------------------------------------------------
-
 export const CITY_OPTIONS = [
   {
     value: 'all',
@@ -234,10 +194,6 @@ export const CITY_OPTIONS = [
     label: 'Leeds',
   },
 ];
-
-// ----------------------------------------------------------------------
-// FILTER FIELDS
-// ----------------------------------------------------------------------
 
 export const CAR_OWNER_FILTER_FIELDS = [
   {
@@ -277,10 +233,6 @@ export const CAR_OWNER_FILTER_FIELDS = [
     options: CITY_OPTIONS,
   },
 ];
-
-// ----------------------------------------------------------------------
-// TABLE HEAD
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   {
@@ -341,19 +293,11 @@ export const TABLE_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// CAR OWNER STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const CAR_OWNER_STATUS_COLOR = {
   active: 'success',
   suspended: 'warning',
   blocked: 'error',
 };
-
-// ----------------------------------------------------------------------
-// VEHICLE STATUS COLORS
-// ----------------------------------------------------------------------
 
 export const VEHICLE_STATUS_COLOR = {
   active: 'success',
@@ -364,10 +308,6 @@ export const VEHICLE_STATUS_COLOR = {
   off_market: 'default',
 };
 
-// ----------------------------------------------------------------------
-// DRIVER STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const DRIVER_STATUS_COLOR = {
   active: 'success',
   pending: 'warning',
@@ -375,19 +315,11 @@ export const DRIVER_STATUS_COLOR = {
   rejected: 'error',
 };
 
-// ----------------------------------------------------------------------
-// DRIVER ONLINE STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const DRIVER_ONLINE_STATUS_COLOR = {
   online: 'success',
   on_trip: 'info',
   offline: 'default',
 };
-
-// ----------------------------------------------------------------------
-// DOCUMENT STATUS COLORS
-// ----------------------------------------------------------------------
 
 export const DOCUMENT_STATUS_COLOR = {
   verified: 'success',
@@ -396,20 +328,12 @@ export const DOCUMENT_STATUS_COLOR = {
   expired: 'error',
 };
 
-// ----------------------------------------------------------------------
-// COMPLIANCE STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const COMPLIANCE_STATUS_COLOR = {
   valid: 'success',
   expiring_soon: 'warning',
   expired: 'error',
   missing: 'default',
 };
-
-// ----------------------------------------------------------------------
-// MAINTENANCE STATUS COLORS
-// ----------------------------------------------------------------------
 
 export const MAINTENANCE_STATUS_COLOR = {
   operational: 'success',
@@ -418,19 +342,11 @@ export const MAINTENANCE_STATUS_COLOR = {
   grounded: 'error',
 };
 
-// ----------------------------------------------------------------------
-// PRICING REVIEW COLORS
-// ----------------------------------------------------------------------
-
 export const PRICING_REVIEW_STATUS_COLOR = {
   approved: 'success',
   pending: 'warning',
   flagged: 'error',
 };
-
-// ----------------------------------------------------------------------
-// INCIDENT COLORS
-// ----------------------------------------------------------------------
 
 export const INCIDENT_TYPE_COLOR = {
   accident: 'error',
@@ -453,20 +369,12 @@ export const INCIDENT_STATUS_COLOR = {
   closed: 'default',
 };
 
-// ----------------------------------------------------------------------
-// TRIP STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const TRIP_STATUS_COLOR = {
   completed: 'success',
   ongoing: 'info',
   cancelled: 'warning',
   disputed: 'error',
 };
-
-// ----------------------------------------------------------------------
-// OTP EVENT COLORS
-// ----------------------------------------------------------------------
 
 export const OTP_EVENT_COLOR = {
   generated: 'info',
@@ -475,10 +383,6 @@ export const OTP_EVENT_COLOR = {
   resent: 'warning',
   failed: 'error',
 };
-
-// ----------------------------------------------------------------------
-// ASSIGNMENT MODE ICONS
-// ----------------------------------------------------------------------
 
 export const ASSIGNMENT_MODE_META = {
   manual: {
@@ -500,10 +404,6 @@ export const ASSIGNMENT_MODE_META = {
     color: 'warning',
   },
 };
-
-// ----------------------------------------------------------------------
-// BULK ACTIONS
-// ----------------------------------------------------------------------
 
 export const BULK_ACTIONS = [
   {

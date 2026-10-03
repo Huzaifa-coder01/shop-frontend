@@ -22,8 +22,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { Form, Field } from 'src/components/hook-form';
 import { ColorPicker } from 'src/components/color-utils';
 
-// ----------------------------------------------------------------------
-
 export const EventSchema = zod.object({
   title: zod
     .string()
@@ -33,14 +31,11 @@ export const EventSchema = zod.object({
     .string()
     .min(1, { message: 'Description is required!' })
     .min(50, { message: 'Description must be at least 50 characters' }),
-  // Not required
   color: zod.string(),
   allDay: zod.boolean(),
   start: zod.union([zod.string(), zod.number()]),
   end: zod.union([zod.string(), zod.number()]),
 });
-
-// ----------------------------------------------------------------------
 
 export function CalendarForm({ currentEvent, colorOptions, onClose }) {
   const methods = useForm({

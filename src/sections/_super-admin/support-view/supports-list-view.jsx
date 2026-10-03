@@ -18,7 +18,6 @@ import { TableEmptyRows, TableHeadCustom, TableNoData, TablePaginationCustom } f
 import { useDeleteWalletMutation, useGetWalletsQuery } from 'src/store/Reducer/wallets-api';
 import { applySorting } from 'src/utils/table-utils';
 
-// Import flexible table system
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 import { FlexibleTableFiltersResult } from 'src/components/generic-table/table-filters-result';
 import { FlexibleTableToolbar } from 'src/components/generic-table/table-toolbar';
@@ -30,8 +29,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { DUMMYDATA } from './mocks/mock-data';
 import { SupportTableRow } from './support-table-row';
 import { SupportDetailModal } from './components/support-detail-modal';
-
-// ----------------------------------------------------------------------
 
 export const STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -55,8 +52,6 @@ const TABLE_HEAD = [
   { id: 'actions', label: 'Actions', width: 120, align: 'center' },
 ];
 
-// ----------------------------------------------------------------------
-
 const WALLET_FILTER_FIELDS = [
   createFilterField.status({
     options: STATUS_OPTIONS,
@@ -68,15 +63,11 @@ const WALLET_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 const DEFAULT_FILTERS = WALLET_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
 
-// ----------------------------------------------------------------------
-
-// Memoized Table Content Component
 const TableContent = memo(({ isLoading, isFetching, rows, currentPage, itemsPerPage, onDeleteRow, onViewRow, table }) => (
   <TableBody>
     {!isLoading &&
@@ -98,8 +89,6 @@ const TableContent = memo(({ isLoading, isFetching, rows, currentPage, itemsPerP
 ));
 
 TableContent.displayName = 'TableContent';
-
-// ----------------------------------------------------------------------
 
 export function SupportListView() {
   const detailModal = useBoolean();

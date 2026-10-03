@@ -16,8 +16,6 @@ import { TourDetailsContent } from '../tour-details-content';
 import { TourDetailsBookers } from '../tour-details-bookers';
 import { TourDetailsToolbar } from '../tour-details-toolbar';
 
-// ----------------------------------------------------------------------
-
 export function TourDetailsView({ tour }) {
   const [publish, setPublish] = useState(tour?.publish);
 

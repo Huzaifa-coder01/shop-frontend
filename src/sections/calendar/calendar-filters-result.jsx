@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function CalendarFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveColor = useCallback(
     (inputValue) => {

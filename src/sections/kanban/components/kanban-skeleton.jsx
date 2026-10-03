@@ -1,8 +1,6 @@
 import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
 
-// ----------------------------------------------------------------------
-
 export function KanbanColumnSkeleton({ amount = 3, sx, ...other }) {
   return [...Array(amount)].map((_, index) => (
     <Paper

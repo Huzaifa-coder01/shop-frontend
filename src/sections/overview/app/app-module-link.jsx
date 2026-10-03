@@ -7,16 +7,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// Every card on the dashboard is a summary of something that lives in a
-// module. This is the way through to it, so a number on the dashboard is
-// never a dead end.
-//
-// Pass `label` to name the destination — "Commission Master", "Cities &
-// Zones" — rather than a generic "view more", so the reader knows where
-// they are about to land.
-// ----------------------------------------------------------------------
-
 export function AppModuleLink({ href, label, tooltip, size = 'small', ...other }) {
   if (!href) return null;
 
@@ -30,7 +20,6 @@ export function AppModuleLink({ href, label, tooltip, size = 'small', ...other }
 }
 
 AppModuleLink.propTypes = {
-  // Where the card's data actually lives
   href: PropTypes.string,
   // The module's own name, so the destination is obvious before clicking
   label: PropTypes.string.isRequired,

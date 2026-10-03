@@ -10,8 +10,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { TOP_LISTINGS } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function AppExport() {
   const exportData = useMemo(
     () =>

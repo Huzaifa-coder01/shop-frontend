@@ -1,19 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// ----------------------------------------------------------------------
-// Cart keeps only references (productId, color, quantity). Prices and names are
-// always read from the live catalogue so admin price changes apply immediately.
-// ----------------------------------------------------------------------
-
 const MAX_QUANTITY = 10;
 
 const lineKey = (productId, color) => `${productId}::${color ?? ''}`;
 
 const initialState = {
-  items: [], // [{ key, productId, color, quantity, addedAt }]
-  coupon: null, // validated coupon snapshot; re-validated by the order service at checkout
+  items: [],
+  coupon: null,
   shippingMethod: 'standard',
-  drawerOpen: false, // UI only — excluded from persistence
+  drawerOpen: false,
 };
 
 const cartSlice = createSlice({

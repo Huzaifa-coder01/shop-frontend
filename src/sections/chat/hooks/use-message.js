@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export function useMessage({ message, participants, currentUserId }) {
   const sender = participants.find((participant) => participant.id === message.senderId);
 

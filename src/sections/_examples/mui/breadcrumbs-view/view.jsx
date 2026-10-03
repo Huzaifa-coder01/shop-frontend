@@ -13,8 +13,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function BreadcrumbsView() {
   const DEMO = [
     {

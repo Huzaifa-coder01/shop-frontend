@@ -2,8 +2,6 @@ import { memo } from 'react';
 
 import Box from '@mui/material/Box';
 
-// ----------------------------------------------------------------------
-
 function AvatarShape({ sx, ...other }) {
   return (
     <Box

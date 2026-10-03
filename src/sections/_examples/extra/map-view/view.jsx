@@ -20,8 +20,6 @@ import { MapGeoJSONAnimation } from './map-geo-json-animation';
 import { ScrollToViewTemplate } from '../../component-template';
 import { MapHighlightByFilter } from './map-highlight-by-filter';
 
-// ----------------------------------------------------------------------
-
 const StyledContainer = styled('div')(({ theme }) => ({
   zIndex: 0,
   height: 480,
@@ -127,8 +125,6 @@ const DEMO = [
     ),
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function MapView() {
   return (

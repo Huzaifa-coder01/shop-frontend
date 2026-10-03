@@ -6,8 +6,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { InvoiceNewEditForm } from '../invoice-new-edit-form';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceCreateView() {
   return (
     <DashboardContent>

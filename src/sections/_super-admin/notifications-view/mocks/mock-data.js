@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock comms templates — push notification / in-app announcement content
-// with {{placeholder}} variables, per the SRS glossary's "Comms Template".
-// ----------------------------------------------------------------------
-
 export const NOTIFICATION_TEMPLATES_DUMMY_DATA = [
   {
     id: 'TPL-1001',

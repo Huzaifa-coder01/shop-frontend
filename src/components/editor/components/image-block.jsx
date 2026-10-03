@@ -9,8 +9,6 @@ import Typography from '@mui/material/Typography';
 import { editorClasses } from '../classes';
 import { ToolbarItem } from './toolbar-item';
 
-// ----------------------------------------------------------------------
-
 export function ImageBlock({ editor }) {
   const [url, setUrl] = useState('');
 

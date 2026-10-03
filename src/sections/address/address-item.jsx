@@ -5,8 +5,6 @@ import Typography from '@mui/material/Typography';
 
 import { Label } from 'src/components/label';
 
-// ----------------------------------------------------------------------
-
 export function AddressItem({ address, action, sx, ...other }) {
   return (
     <Paper

@@ -21,8 +21,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { Chart, useChart } from 'src/components/chart';
 import { GROUP_ICON_MAP } from 'src/sections/_active/groups-view/group-icon-options';
 
-// ----------------------------------------------------------------------
-
 export function AppTopGroups({ title, subheader, list, ...other }) {
   const theme = useTheme();
   const router = useRouter();
@@ -39,7 +37,6 @@ export function AppTopGroups({ title, subheader, list, ...other }) {
       <CardHeader
         title={title}
         subheader={subheader}
-        // action={<Chart type="line" series={[{ data: summary.createdTrend }]} options={sparklineOptions} width={100} height={40} sx={{ display: { xs: 'none', sm: 'block' } }} />}
         sx={{ mb: 1 }}
       />
 

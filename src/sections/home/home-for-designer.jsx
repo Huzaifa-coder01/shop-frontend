@@ -15,8 +15,6 @@ import { varFade, AnimateBorder, MotionViewport } from 'src/components/animate';
 
 import { SectionTitle } from './components/section-title';
 
-// ----------------------------------------------------------------------
-
 export function HomeForDesigner({ sx, ...other }) {
   const theme = useTheme();
 

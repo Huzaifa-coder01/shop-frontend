@@ -15,8 +15,6 @@ import { fNumber, fPercent } from 'src/utils/format-number';
 
 import { BANNER_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 export const MarketingBannerTableRow = memo(({ row, serialNumber, onEditRow, onToggleRow, onDeleteRow }) => {
   const ctr = row.impressions ? (row.clicks / row.impressions) * 100 : 0;
 

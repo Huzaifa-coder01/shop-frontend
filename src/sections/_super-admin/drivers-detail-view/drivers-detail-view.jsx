@@ -28,10 +28,6 @@ import { DriversPerformanceTab } from './components/drivers-performance-tab';
 import { DriversTripAuditTab } from './components/drivers-trip-audit-tab';
 import { DriversIncidentsTab } from './components/drivers-incidents-tab';
 
-// ----------------------------------------------------------------------
-// TABS
-// ----------------------------------------------------------------------
-
 const TABS = [
   {
     value: 'overview',
@@ -100,8 +96,6 @@ const TABS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 const DriversDetailView = () => {
   const { id } = useParams();
 
@@ -110,10 +104,6 @@ const DriversDetailView = () => {
   const owner = getCarOwnerById(id);
 
   const [status, setStatus] = useState(owner?.status);
-
-  // --------------------------------------------------------------------
-  // NOT FOUND
-  // --------------------------------------------------------------------
 
   if (!owner) {
     return (
@@ -161,10 +151,6 @@ const DriversDetailView = () => {
     );
   }
 
-  // --------------------------------------------------------------------
-  // RENDER
-  // --------------------------------------------------------------------
-
   return (
     <Box
       sx={{
@@ -178,9 +164,6 @@ const DriversDetailView = () => {
         flexDirection: 'column',
       }}
     >
-      {/* ============================================================ */}
-      {/* BREADCRUMBS */}
-      {/* ============================================================ */}
 
       <CustomBreadcrumbs
         heading="Owner / Driver Details"
@@ -205,15 +188,7 @@ const DriversDetailView = () => {
         }}
       />
 
-      {/* ============================================================ */}
-      {/* OWNER HEADER */}
-      {/* ============================================================ */}
-
       <DriversDetailHeader owner={owner} status={status} onChangeStatus={setStatus} />
-
-      {/* ============================================================ */}
-      {/* TABS */}
-      {/* ============================================================ */}
 
       <Card
         sx={{

@@ -27,8 +27,6 @@ import { PropertyOwnersTableRow } from './property-owners-table-row';
 import { useGetSamplesQuery } from 'src/store/Reducer/sample-api';
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnersListView() {
   const [owners] = useState(PROPERTY_OWNERS_DUMMY_DATA);
 
@@ -57,18 +55,10 @@ export function PropertyOwnersListView() {
     enablePagination: false,
   });
 
-  // ----------------------------------------------------------------------
-  // FILTER DATA
-  // ----------------------------------------------------------------------
-
   const filteredOwners = useMemo(() => {
     let data = [...owners];
 
     const search = searchDisplayValue?.toLowerCase()?.trim();
-
-    // --------------------------------------------------------------
-    // SEARCH
-    // --------------------------------------------------------------
 
     if (search) {
       data = data.filter((owner) => {
@@ -88,45 +78,21 @@ export function PropertyOwnersListView() {
       });
     }
 
-    // --------------------------------------------------------------
-    // OWNER STATUS
-    // --------------------------------------------------------------
-
     if (filters.state.status && filters.state.status !== 'all') {
       data = data.filter((owner) => owner.status === filters.state.status);
     }
-
-    // --------------------------------------------------------------
-    // VERIFICATION STATUS
-    // --------------------------------------------------------------
 
     if (filters.state.verificationStatus && filters.state.verificationStatus !== 'all') {
       data = data.filter((owner) => owner?.verification?.status === filters.state.verificationStatus);
     }
 
-    // --------------------------------------------------------------
-    // PAYOUT STATUS
-    // --------------------------------------------------------------
-
     if (filters.state.payoutStatus && filters.state.payoutStatus !== 'all') {
       data = data.filter((owner) => owner?.payout?.status === filters.state.payoutStatus);
     }
 
-    // --------------------------------------------------------------
-    // PROPERTY STATUS
-    //
-    // An owner can have multiple properties.
-    // Therefore, the owner is included if at least one
-    // property matches the selected status.
-    // --------------------------------------------------------------
-
     if (filters.state.propertyStatus && filters.state.propertyStatus !== 'all') {
       data = data.filter((owner) => (owner?.properties || []).some((property) => property?.status === filters.state.propertyStatus));
     }
-
-    // --------------------------------------------------------------
-    // QUALITY SCORE
-    // --------------------------------------------------------------
 
     if (filters.state.qualityScore && filters.state.qualityScore !== 'all') {
       data = data.filter((owner) =>
@@ -153,10 +119,6 @@ export function PropertyOwnersListView() {
       );
     }
 
-    // --------------------------------------------------------------
-    // CITY
-    // --------------------------------------------------------------
-
     if (filters.state.city && filters.state.city !== 'all') {
       data = data.filter((owner) => {
         if (owner.city === filters.state.city) {
@@ -169,10 +131,6 @@ export function PropertyOwnersListView() {
 
     return data;
   }, [owners, filters.state, searchDisplayValue]);
-
-  // ----------------------------------------------------------------------
-  // SORT DATA
-  // ----------------------------------------------------------------------
 
   const sortedOwners = useMemo(() => {
     if (!ENABLE_SORTING || !table.orderBy) {
@@ -193,63 +151,29 @@ export function PropertyOwnersListView() {
 
     const getSortValue = (owner, column) => {
       switch (column) {
-        // ----------------------------------------------------------
-        // OWNER
-        // ----------------------------------------------------------
-
         case 'owner':
           return owner?.name?.toLowerCase() || '';
-
-        // ----------------------------------------------------------
-        // PROPERTIES
-        // ----------------------------------------------------------
 
         case 'properties':
           return owner?.properties?.length || 0;
 
-        // ----------------------------------------------------------
-        // PERFORMANCE
-        // ----------------------------------------------------------
-
         case 'performance':
           return owner?.performance?.averageRating || 0;
-
-        // ----------------------------------------------------------
-        // VERIFICATION
-        // ----------------------------------------------------------
 
         case 'verificationStatus':
           return owner?.verification?.status || '';
 
-        // ----------------------------------------------------------
-        // PAYOUT
-        // ----------------------------------------------------------
-
         case 'payoutStatus':
           return owner?.payout?.status || '';
-
-        // ----------------------------------------------------------
-        // QUALITY
-        // ----------------------------------------------------------
 
         case 'qualityScore':
           return getAverageQualityScore(owner);
 
-        // ----------------------------------------------------------
-        // EARNINGS
-        // ----------------------------------------------------------
-
         case 'earnings':
           return owner?.payout?.totalEarned || 0;
 
-        // ----------------------------------------------------------
-        // LAST ACTIVE
-        // ----------------------------------------------------------
-
         case 'lastActive':
           return owner?.lastActive ? new Date(owner.lastActive).getTime() : 0;
-
-        // ----------------------------------------------------------
 
         default:
           return owner?.[column] ?? '';
@@ -272,19 +196,11 @@ export function PropertyOwnersListView() {
     });
   }, [filteredOwners, table.orderBy, table.order]);
 
-  // ----------------------------------------------------------------------
-  // PAGINATION
-  // ----------------------------------------------------------------------
-
   const paginatedOwners = useMemo(() => {
     const start = currentPage * itemsPerPage;
 
     return sortedOwners.slice(start, start + itemsPerPage);
   }, [sortedOwners, currentPage, itemsPerPage]);
-
-  // ----------------------------------------------------------------------
-  // STATUS COUNTS
-  // ----------------------------------------------------------------------
 
   const getStatusCount = useCallback(
     (status) => {
@@ -297,10 +213,6 @@ export function PropertyOwnersListView() {
     [owners]
   );
 
-  // ----------------------------------------------------------------------
-  // STATUS TAB CONFIG
-  // ----------------------------------------------------------------------
-
   const statusFilterField = useMemo(
     () => ({
       key: 'status',
@@ -311,15 +223,7 @@ export function PropertyOwnersListView() {
     []
   );
 
-  // ----------------------------------------------------------------------
-  // TOOLBAR FILTERS
-  // ----------------------------------------------------------------------
-
   const toolbarFilterFields = useMemo(() => PROPERTY_OWNER_FILTER_FIELDS, []);
-
-  // ----------------------------------------------------------------------
-  // SUMMARY DATA
-  // ----------------------------------------------------------------------
 
   const summaryData = useMemo(() => {
     const properties = owners.flatMap((owner) => owner?.properties || []);
@@ -359,10 +263,6 @@ export function PropertyOwnersListView() {
     };
   }, [owners]);
 
-  // ----------------------------------------------------------------------
-  // RENDER
-  // ----------------------------------------------------------------------
-
   return (
     <Box
       sx={{
@@ -374,9 +274,6 @@ export function PropertyOwnersListView() {
         pt: 3,
       }}
     >
-      {/* ============================================================ */}
-      {/* BREADCRUMBS */}
-      {/* ============================================================ */}
 
       <CustomBreadcrumbs
         heading="Property Owners"
@@ -397,10 +294,6 @@ export function PropertyOwnersListView() {
         }}
       />
 
-      {/* ============================================================ */}
-      {/* CARDS */}
-      {/* ============================================================ */}
-
       <Grid container spacing={2} sx={{ mb: 3 }}>
         {PROPERTY_OWNER_KPIS.map((item) => (
           <Grid item key={item.title} xs={12} sm={6} md={3}>
@@ -409,20 +302,9 @@ export function PropertyOwnersListView() {
         ))}
       </Grid>
 
-      {/* ============================================================ */}
-      {/* TABLE */}
-      {/* ============================================================ */}
-
       <Card>
-        {/* ---------------------------------------------------------- */}
-        {/* STATUS TABS */}
-        {/* ---------------------------------------------------------- */}
 
         <StatusTabsFilterWrapper filterField={statusFilterField} value={filters.state.status} onChange={handleFilterChange} getCount={getStatusCount} />
-
-        {/* ---------------------------------------------------------- */}
-        {/* TOOLBAR */}
-        {/* ---------------------------------------------------------- */}
 
         <FlexibleTableToolbar
           filterFields={toolbarFilterFields}
@@ -433,10 +315,6 @@ export function PropertyOwnersListView() {
           onFilterChange={handleFilterChange}
           onSearchChange={handleSearchChange}
         />
-
-        {/* ---------------------------------------------------------- */}
-        {/* ACTIVE FILTERS */}
-        {/* ---------------------------------------------------------- */}
 
         {canReset && (
           <FlexibleTableFiltersResult
@@ -450,10 +328,6 @@ export function PropertyOwnersListView() {
             }}
           />
         )}
-
-        {/* ---------------------------------------------------------- */}
-        {/* TABLE */}
-        {/* ---------------------------------------------------------- */}
 
         <Box
           sx={{
@@ -497,10 +371,6 @@ export function PropertyOwnersListView() {
           </Scrollbar>
         </Box>
 
-        {/* ---------------------------------------------------------- */}
-        {/* PAGINATION */}
-        {/* ---------------------------------------------------------- */}
-
         <TablePaginationCustom
           page={currentPage}
           dense={table.dense}
@@ -514,10 +384,6 @@ export function PropertyOwnersListView() {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
-// SUMMARY CARD
-// ----------------------------------------------------------------------
 
 function SummaryCard({ title, value, subtitle }) {
   return (

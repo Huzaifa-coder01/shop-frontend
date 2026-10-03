@@ -19,8 +19,6 @@ import { Iconify } from 'src/components/iconify';
 import { AddressListDialog } from '../address';
 import { PaymentCardListDialog } from '../payment/payment-card-list-dialog';
 
-// ----------------------------------------------------------------------
-
 export function AccountBillingPlan({ cardList, addressBook, plans }) {
   const openAddress = useBoolean();
 

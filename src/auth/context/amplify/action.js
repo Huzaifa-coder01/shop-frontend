@@ -8,8 +8,6 @@ import {
   confirmResetPassword as _confirmResetPassword,
 } from 'aws-amplify/auth';
 
-// ----------------------------------------------------------------------
-
 export async function signInWithPassword({ username, password }) {
   try {
     await _signIn({ username, password });
@@ -18,8 +16,6 @@ export async function signInWithPassword({ username, password }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signUp({ username, password, firstName, lastName }) {
   try {
@@ -46,8 +42,6 @@ export async function signUp({ username, password, firstName, lastName }) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function confirmSignUp({ username, confirmationCode }) {
   try {
     await _confirmSignUp({ username, confirmationCode });
@@ -56,8 +50,6 @@ export async function confirmSignUp({ username, confirmationCode }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function resendSignUpCode({ username }) {
   try {
@@ -68,8 +60,6 @@ export async function resendSignUpCode({ username }) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function resetPassword({ username }) {
   try {
     await _resetPassword({ username });
@@ -79,8 +69,6 @@ export async function resetPassword({ username }) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function updatePassword({ username, confirmationCode, newPassword }) {
   try {
     await _confirmResetPassword({ username, confirmationCode, newPassword });
@@ -89,8 +77,6 @@ export async function updatePassword({ username, confirmationCode, newPassword }
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signOut() {
   try {

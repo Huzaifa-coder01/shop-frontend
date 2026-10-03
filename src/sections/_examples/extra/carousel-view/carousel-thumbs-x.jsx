@@ -11,8 +11,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselThumbsX({ data }) {
   const carousel = useCarousel({
     thumbs: {

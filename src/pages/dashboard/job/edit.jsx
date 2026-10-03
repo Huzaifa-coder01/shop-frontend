@@ -7,8 +7,6 @@ import { CONFIG } from 'src/config-global';
 
 import { JobEditView } from 'src/sections/job/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Job edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

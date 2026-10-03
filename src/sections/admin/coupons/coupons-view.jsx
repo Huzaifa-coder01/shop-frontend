@@ -31,8 +31,6 @@ import { KpiGrid, DataTable, RowActions, useConfirm, TableToolbar, AdminPageHead
 import { getCouponState } from 'src/features/cart/pricing';
 import { useGetCouponsQuery, useGetCouponSummaryQuery, useCreateCouponMutation, useDeleteCouponMutation, useUpdateCouponMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const optionalNumber = zod.preprocess((v) => (v === '' || v === 0 || v == null || Number.isNaN(v) ? null : Number(v)), zod.number().min(0).nullable());
 
 const CouponSchema = zod

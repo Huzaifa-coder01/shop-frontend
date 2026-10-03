@@ -20,8 +20,6 @@ import { useTabs } from 'src/hooks/use-tabs';
 
 import { EMAIL_MERGE_TAGS, EMAIL_TEMPLATE_CATEGORY_OPTIONS, EMAIL_TEMPLATE_STATUS_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_TEMPLATE = {
   name: '',
   category: 'Promotional',
@@ -31,8 +29,6 @@ const EMPTY_TEMPLATE = {
   status: 'Draft',
 };
 
-// Substitutes every merge tag with its sample value so the preview shows
-// what a recipient actually gets rather than the raw placeholders.
 function renderPreview(text) {
   return EMAIL_MERGE_TAGS.reduce((result, { tag, sample }) => result.split(tag).join(sample), text || '');
 }
@@ -42,8 +38,6 @@ export function MarketingEmailTemplateEditor({ open, mode = 'add', initialValues
   const [error, setError] = useState('');
   const tabs = useTabs('edit');
 
-  // Tracks the caret so an inserted merge tag lands where the admin left
-  // off rather than always at the end of the body.
   const bodyRef = useRef(null);
 
   useEffect(() => {
@@ -66,7 +60,6 @@ export function MarketingEmailTemplateEditor({ open, mode = 'add', initialValues
 
     setValues((prev) => ({ ...prev, body: nextBody }));
 
-    // Restore focus just past the tag once React has written the new value.
     requestAnimationFrame(() => {
       if (!input) return;
       input.focus();

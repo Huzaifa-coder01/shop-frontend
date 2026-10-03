@@ -15,8 +15,6 @@ import { imageClasses } from 'src/components/image';
 
 import { kanbanClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export const StyledItemWrap = styled(ListItem)(() => ({
   '@keyframes fadeIn': { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
   transform:

@@ -9,16 +9,12 @@ import { Iconify } from 'src/components/iconify';
 
 import { REVENUE_STREAM_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const formatCurrency = (value) =>
   new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value);
-
-// ----------------------------------------------------------------------
 
 export function AppRevenueStream() {
   const total = REVENUE_STREAM_DATA.property + REVENUE_STREAM_DATA.vehicle;
@@ -55,8 +51,6 @@ export function AppRevenueStream() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RevenueStreamItem({ title, value, percent, icon, color }) {
   return (

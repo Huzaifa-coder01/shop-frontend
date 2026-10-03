@@ -10,11 +10,6 @@ import { SplashScreen } from 'src/components/loading-screen';
 import { GuestGuard } from 'src/auth/guard';
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
-/** **************************************
- * Jwt
- *************************************** */
 const Jwt = {
   SignUpPage: lazy(() => import('src/pages/auth/jwt/sign-up')),
   ForgetPasswordPage: lazy(() => import('src/pages/auth/jwt/forget-password')),
@@ -73,9 +68,6 @@ const authJwt = {
   ],
 };
 
-/** **************************************
- * Amplify
- *************************************** */
 const Amplify = {
   SignInPage: lazy(() => import('src/pages/auth/amplify/sign-in')),
   SignUpPage: lazy(() => import('src/pages/auth/amplify/sign-up')),
@@ -134,9 +126,6 @@ const authAmplify = {
   ],
 };
 
-/** **************************************
- * Firebase
- *************************************** */
 const Firebase = {
   SignInPage: lazy(() => import('src/pages/auth/firebase/sign-in')),
   SignUpPage: lazy(() => import('src/pages/auth/firebase/sign-up')),
@@ -186,9 +175,6 @@ const authFirebase = {
   ],
 };
 
-/** **************************************
- * Auth0
- *************************************** */
 const Auth0 = {
   SignInPage: lazy(() => import('src/pages/auth/auth0/sign-in')),
   CallbackPage: lazy(() => import('src/pages/auth/auth0/callback')),
@@ -218,9 +204,6 @@ const authAuth0 = {
   ],
 };
 
-/** **************************************
- * Supabase
- *************************************** */
 const Supabase = {
   SignInPage: lazy(() => import('src/pages/auth/supabase/sign-in')),
   SignUpPage: lazy(() => import('src/pages/auth/supabase/sign-up')),
@@ -278,8 +261,6 @@ const authSupabase = {
     },
   ],
 };
-
-// ----------------------------------------------------------------------
 
 export const authRoutes = [
   {

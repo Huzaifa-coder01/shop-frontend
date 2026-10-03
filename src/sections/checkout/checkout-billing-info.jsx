@@ -6,8 +6,6 @@ import CardHeader from '@mui/material/CardHeader';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutBillingInfo({ billing, onBackStep }) {
   return (
     <Card sx={{ mb: 3 }}>

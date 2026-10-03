@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 
 import { Map, MapControl } from 'src/components/map';
 
-// ----------------------------------------------------------------------
-
 export function MapGeoJSONAnimation({ ...other }) {
   const theme = useTheme();
 
@@ -42,8 +40,6 @@ export function MapGeoJSONAnimation({ ...other }) {
     </Map>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function pointOnCircle({ center, angle, radius }) {
   return {

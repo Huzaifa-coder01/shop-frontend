@@ -13,8 +13,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function TourDetailsBookers({ bookers }) {
   const [approved, setApproved] = useState([]);
 

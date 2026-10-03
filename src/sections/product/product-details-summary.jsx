@@ -23,8 +23,6 @@ import { ColorPicker } from 'src/components/color-utils';
 
 import { IncrementerButton } from './components/incrementer-button';
 
-// ----------------------------------------------------------------------
-
 export function ProductDetailsSummary({
   items,
   product,

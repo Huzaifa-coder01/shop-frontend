@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from '../iconify';
 
-// ----------------------------------------------------------------------
-
 export const ColorPicker = forwardRef(
   ({ colors, selected, onSelectColor, limit = 'auto', sx, slotProps, ...other }, ref) => {
     const singleSelect = typeof selected === 'string';

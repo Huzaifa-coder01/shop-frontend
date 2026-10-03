@@ -16,8 +16,6 @@ import { Iconify } from '../../iconify';
 import { NavUl, NavLi } from '../../nav-section';
 import { NavSubList } from '../components/nav-sub-list';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data, render, cssVars, slotProps }) {
   const pathname = usePathname();
 
@@ -45,20 +43,16 @@ export function NavList({ data, render, cssVars, slotProps }) {
   const renderNavItem = (
     <NavItem
       render={render}
-      // slots
       path={data.path}
       icon={data.icon}
       info={data.info}
       title={data.title}
-      // state
       active={active}
       disabled={data.disabled}
       hasChild={!!data.children}
       open={data.children && !!openMenu}
       externalLink={isExternalLink(data.path)}
-      // styles
       slotProps={slotProps?.rootItem}
-      // actions
       onClick={handleOpenMenu}
     />
   );

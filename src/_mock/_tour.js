@@ -1,8 +1,6 @@
 import { _mock } from './_mock';
 import { _tags } from './assets';
 
-// ----------------------------------------------------------------------
-
 export const TOUR_DETAILS_TABS = [
   { label: 'Tour content', value: 'content' },
   { label: 'Booker', value: 'bookers' },

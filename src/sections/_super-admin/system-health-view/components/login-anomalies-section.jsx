@@ -23,8 +23,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { ANOMALY_SEVERITY_COLOR, ANOMALY_STATUS_COLOR, ANOMALY_TYPE_ICON, fCount, isImpossibleTravel, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { getLoginAnomalies, resolveAnomaly } from '../mocks/mock-security';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'type', label: 'Signal', minWidth: 200 },
   { id: 'account', label: 'Account', minWidth: 220 },
@@ -35,8 +33,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status', minWidth: 140 },
   { id: 'actions', label: '', align: 'right', minWidth: 200 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function LoginAnomaliesSection() {
   const [revision, setRevision] = useState(0);

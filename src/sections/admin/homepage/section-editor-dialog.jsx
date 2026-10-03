@@ -28,8 +28,6 @@ import { HOMEPAGE_SECTION_TYPES } from 'src/features/homepage/section-types';
 
 import { SECTION_FIELDS } from './section-fields';
 
-// ----------------------------------------------------------------------
-
 const LINK_OPTIONS = [...new Set([...STORE_NAV.map((n) => n.href), '/cart', '/wishlist', '/track-order'])];
 
 const TRUST_ICONS = [
@@ -73,7 +71,6 @@ function buildSchema(fields) {
   return zod.object(shape);
 }
 
-// section.content <-> form values
 const toForm = (section, fields) => {
   const values = { title: section.title };
   fields.forEach((f) => {

@@ -29,8 +29,6 @@ import { CityOverviewTab } from './components/city-overview-tab';
 import { CitySeasonalTab } from './components/city-seasonal-tab';
 import { CityZonesTab } from './components/city-zones-tab';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'overview', label: 'Overview', icon: 'solar:city-bold' },
   { value: 'zones', label: 'Zones & Coverage', icon: 'solar:map-point-bold' },
@@ -39,11 +37,6 @@ const TABS = [
   { value: 'admins', label: 'Administrators', icon: 'solar:shield-user-bold' },
   { value: 'checklist', label: 'Launch Checklist', icon: 'solar:checklist-minimalistic-bold' },
 ];
-
-// ----------------------------------------------------------------------
-// City detail page. Reads and writes the same mock store as the list page
-// so both stay in step during a session.
-// ----------------------------------------------------------------------
 
 const CityDetailView = () => {
   const { id } = useParams();
@@ -78,8 +71,6 @@ const CityDetailView = () => {
     },
     [id]
   );
-
-  // ---------------- city ----------------
 
   const handleSaveCity = useCallback(
     (data) => {
@@ -131,8 +122,6 @@ const CityDetailView = () => {
     });
   }, [city, apply]);
 
-  // ---------------- zones ----------------
-
   const handleSaveZone = useCallback(
     (data, { isEdit, currentZone }) => {
       const zones = city.zones ?? [];
@@ -177,8 +166,6 @@ const CityDetailView = () => {
     [city, apply]
   );
 
-  // ---------------- commission & tax ----------------
-
   const handleSaveCommission = useCallback(
     (data) => {
       apply({ commission: data });
@@ -194,8 +181,6 @@ const CityDetailView = () => {
     },
     [apply]
   );
-
-  // ---------------- seasonal rules ----------------
 
   const handleSaveRule = useCallback(
     (data, { isEdit, currentRule }) => {
@@ -220,8 +205,6 @@ const CityDetailView = () => {
     },
     [city, apply]
   );
-
-  // ---------------- administrators ----------------
 
   const handleAssignAdmin = useCallback(
     ({ adminId, scope }) => {
@@ -249,8 +232,6 @@ const CityDetailView = () => {
     [city, admins, apply]
   );
 
-  // ---------------- checklist ----------------
-
   const handleToggleChecklistItem = useCallback(
     (item) => {
       apply({
@@ -261,8 +242,6 @@ const CityDetailView = () => {
     },
     [city, apply]
   );
-
-  // ---------------- render ----------------
 
   const breadcrumbLinks = [
     { name: 'Dashboard', href: paths.superAdminDashboard.root },

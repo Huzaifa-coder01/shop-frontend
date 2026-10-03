@@ -2,8 +2,6 @@ import { styled } from '@mui/material/styles';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export const StyledCalendar = styled('div')(({ theme }) => ({
   width: 'calc(100% + 2px)',
   marginLeft: -1,
@@ -22,21 +20,18 @@ export const StyledCalendar = styled('div')(({ theme }) => ({
   '& .fc .fc-license-message': { display: 'none' },
   '& .fc a': { color: theme.vars.palette.text.primary },
 
-  // Table Head
   '& .fc .fc-col-header ': {
     boxShadow: `inset 0 -1px 0 ${theme.vars.palette.divider}`,
     '& th': { borderColor: 'transparent' },
     '& .fc-col-header-cell-cushion': { ...theme.typography.subtitle2, padding: '13px 0' },
   },
 
-  // List Empty
   '& .fc .fc-list-empty': {
     ...theme.typography.h6,
     backgroundColor: 'transparent',
     color: theme.vars.palette.text.secondary,
   },
 
-  // Event
   '& .fc .fc-event': {
     borderColor: 'transparent !important',
     backgroundColor: 'transparent !important',
@@ -74,7 +69,6 @@ export const StyledCalendar = styled('div')(({ theme }) => ({
     fontWeight: theme.typography.fontWeightBold,
   },
 
-  // Popover
   '& .fc .fc-popover': {
     border: 0,
     overflow: 'hidden',
@@ -97,7 +91,6 @@ export const StyledCalendar = styled('div')(({ theme }) => ({
     '& .fc-daygrid-event.fc-event-start, & .fc-daygrid-event.fc-event-end': { margin: '2px 0' },
   },
 
-  // Month View
   '& .fc .fc-day-other .fc-daygrid-day-top': {
     opacity: 1,
     '& .fc-daygrid-day-number': { color: theme.vars.palette.text.disabled },
@@ -119,14 +112,12 @@ export const StyledCalendar = styled('div')(({ theme }) => ({
     },
   },
 
-  // Week & Day View
   '& .fc .fc-timegrid-axis-cushion': {
     ...theme.typography.body2,
     color: theme.vars.palette.text.secondary,
   },
   '& .fc .fc-timegrid-slot-label-cushion': { ...theme.typography.body2 },
 
-  // Agenda View
   '& .fc-direction-ltr .fc-list-day-text, .fc-direction-rtl .fc-list-day-side-text, .fc-direction-ltr .fc-list-day-side-text, .fc-direction-rtl .fc-list-day-text':
     { ...theme.typography.subtitle2 },
   '& .fc .fc-list-event': {

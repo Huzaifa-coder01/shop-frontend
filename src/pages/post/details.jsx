@@ -7,8 +7,6 @@ import { useGetPost, useGetLatestPosts } from 'src/actions/blog';
 
 import { PostDetailsHomeView } from 'src/sections/blog/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Post details - ${CONFIG.site.name}` };
 
 export default function Page() {

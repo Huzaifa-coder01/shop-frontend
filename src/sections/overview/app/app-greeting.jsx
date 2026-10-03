@@ -3,8 +3,6 @@ import Typography from '@mui/material/Typography';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function AppGreeting() {
   const { user } = useMockedUser();
 

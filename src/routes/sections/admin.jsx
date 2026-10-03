@@ -5,10 +5,6 @@ import { AdminLayout } from 'src/layouts/admin';
 
 import { AdminGuard } from 'src/auth/guard/admin-guard';
 
-// ----------------------------------------------------------------------
-// Admin panel — lazy-loaded so store visitors never download it
-// ----------------------------------------------------------------------
-
 const DashboardPage = lazy(() => import('src/pages/admin/dashboard'));
 const ProductListPage = lazy(() => import('src/pages/admin/products/list'));
 const ProductCreatePage = lazy(() => import('src/pages/admin/products/new'));

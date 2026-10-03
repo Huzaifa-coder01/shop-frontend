@@ -9,8 +9,6 @@ import { MegaMenuHorizontal } from 'src/components/mega-menu';
 
 import { navItems2 } from './data';
 
-// ----------------------------------------------------------------------
-
 export function DemoMegaMenuHorizontal() {
   return (
     <AppBar
@@ -54,8 +52,6 @@ export function DemoMegaMenuHorizontal() {
     </AppBar>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const NAV_ICONS = {
   'icon.item1': <Iconify icon="solar:home-2-outline" />,

@@ -13,8 +13,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const PALETTE = ['primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const VARIATIONS = ['lighter', 'light', 'main', 'dark', 'darker'];
@@ -25,8 +23,6 @@ const boxProps = {
   display: 'grid',
   gridTemplateColumns: { xs: 'repeat(1, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
 };
-
-// ----------------------------------------------------------------------
 
 export function ColorsView() {
   const theme = useTheme();
@@ -91,8 +87,6 @@ export function ColorsView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function ColorCard({ varColor, hexColor, variation, onCopy }) {
   return (

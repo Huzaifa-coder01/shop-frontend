@@ -17,8 +17,6 @@ import { useCartActions } from 'src/features/cart/use-cart';
 import { clearWishlist } from 'src/store/slices/wishlist-slice';
 import { useGetProductsQuery } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 export function WishlistView() {
   const dispatch = useDispatch();
   const { ids } = useWishlist();

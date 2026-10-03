@@ -2,10 +2,6 @@ import { useRef, useState, useLayoutEffect } from 'react';
 
 import Box from '@mui/material/Box';
 
-// ----------------------------------------------------------------------
-// Renders children at a fixed "desktop" width and scales them down to fit
-// the container — used for live storefront previews in the admin.
-
 export function ScaledPreview({ width = 1280, children, sx }) {
   const outerRef = useRef(null);
   const innerRef = useRef(null);

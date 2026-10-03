@@ -11,8 +11,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function OrderDetailsInfo({ customer, delivery, payment, shippingAddress }) {
   const renderCustomer = (
     <>

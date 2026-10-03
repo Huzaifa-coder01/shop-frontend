@@ -19,25 +19,15 @@ const SectionHeader = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.primary,
 }));
 
-/**
- * @param {Object} props
- * @param {string} props.type - Type of legal content (e.g., 'about', 'terms', 'privacy')
- */
 export default function LegalView({ type }) {
   const theme = useTheme();
-  // const { enqueueSnackbar } = useSnackbar();
 
-  // State for English content
   const [textEn, setTextEn] = useState('');
   const [errorEn, setErrorEn] = useState('');
   const [isUpdatingEn, setIsUpdatingEn] = useState(false);
 
-  // For production: Replace with actual API hooks
   const isLoading = false;
-  // const [updateSetting] = useUpdateSettingMutation();
-  // const { data, isLoading, refetch } = useGetAdminLegalQuery({ type: type });
 
-  // Quill modules configuration
   const quillModules = {
     toolbar: [
       [{ header: '1' }, { header: '2' }, { font: [] }],
@@ -52,34 +42,20 @@ export default function LegalView({ type }) {
 
   const quillFormats = ['header', 'font', 'size', 'bold', 'italic', 'underline', 'strike', 'blockquote', 'list', 'bullet', 'indent', 'align', 'link', 'image', 'video'];
 
-  /**
-   * Handle English content change
-   * @param {string} value - New content value
-   */
   const handleChangeEn = (value) => {
     setTextEn(value);
     if (errorEn) setErrorEn('');
   };
 
-  /**
-   * Validate content - checks if content is empty or only contains HTML tags
-   * @param {string} content - HTML content to validate
-   * @returns {boolean} - True if content is valid
-   */
   const validateContent = (content) => {
     if (!content) return false;
     const strippedContent = content.replace(/<[^>]*>/g, '').trim();
     return strippedContent.length > 0;
   };
 
-  /**
-   * Handle Save English content
-   */
   const handleSaveEnglish = async () => {
-    // Validate English content
     if (!validateContent(textEn)) {
       setErrorEn('Please enter English content');
-      // enqueueSnackbar('Please enter English content', { variant: 'error' });
       return;
     }
 
@@ -92,36 +68,19 @@ export default function LegalView({ type }) {
 
       console.log('Saving English content:', payload);
 
-      // For production: Uncomment and use actual API
-      // const response = await updateSetting({ data: payload }).unwrap();
-      // enqueueSnackbar('English content updated successfully', { variant: 'success' });
-      // refetch(); // Refresh data after update
-
-      // Temporary success simulation
       await new Promise((resolve) => setTimeout(resolve, 1000));
       console.log('English content saved successfully');
-      // enqueueSnackbar('English content updated successfully', { variant: 'success' });
     } catch (error) {
       console.error('Error updating English content:', error);
       setErrorEn('Failed to update English content. Please try again.');
-      // enqueueSnackbar(error?.data?.message || 'An error occurred while updating English content', { variant: 'error' });
     } finally {
       setIsUpdatingEn(false);
     }
   };
 
-  /**
-   * Load data on component mount or type change
-   */
   useEffect(() => {
-    // For production: Uncomment when API is ready
-    // if (data && typeof data === "object") {
-    //     setTextEn(data?.[`${type}_en`] ?? "");
-    // } else {
     setTextEn('');
-    // }
 
-    // Clear errors when type changes
     setErrorEn('');
   }, [type]);
 

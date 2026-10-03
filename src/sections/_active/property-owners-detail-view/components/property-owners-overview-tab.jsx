@@ -14,8 +14,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { PAYOUT_STATUS_COLOR, PROPERTY_STATUS_COLOR, QUALITY_SCORE_COLOR, VERIFICATION_STATUS_COLOR } from '../../property-owners-view/property-owners-config';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerOverviewTab({ owner }) {
   const properties = owner?.properties || [];
 
@@ -38,7 +36,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
 
   return (
     <Grid container spacing={3}>
-      {/* LEFT */}
 
       <Grid xs={12} md={5}>
         <Stack spacing={3}>
@@ -78,8 +75,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
             </Stack>
           </Card>
 
-          {/* QUALITY */}
-
           <Card>
             <CardHeader title="Listing Quality" subheader="Quality score based on listing completeness" />
 
@@ -95,8 +90,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
           </Card>
         </Stack>
       </Grid>
-
-      {/* RIGHT */}
 
       <Grid xs={12} md={7}>
         <Stack spacing={3}>
@@ -117,8 +110,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
               <MetricCard title="Featured" value={featuredProperties} subtitle="Promoted on home" icon="solar:star-bold" />
             </Grid>
           </Grid>
-
-          {/* PERFORMANCE */}
 
           <Card>
             <CardHeader title="Owner Performance" subheader="Performance and payout summary" />
@@ -142,8 +133,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
             </Grid>
           </Card>
 
-          {/* PROPERTY SUMMARY */}
-
           <Card>
             <CardHeader title="Property Status Summary" subheader="Current listing distribution" />
 
@@ -162,8 +151,6 @@ export function PropertyOwnerOverviewTab({ owner }) {
     </Grid>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Row({ icon, label, value }) {
   return (
@@ -199,8 +186,6 @@ Row.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function MetricCard({ title, value, subtitle, icon }) {
   return (
@@ -262,8 +247,6 @@ MetricCard.propTypes = {
   icon: PropTypes.string.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function PerformanceItem({ icon, label, value }) {
   return (
     <Stack direction="row" spacing={1.5} alignItems="center">
@@ -303,8 +286,6 @@ PerformanceItem.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function QualityRow({ label, value }) {
   const score = Math.min(Math.max(Number(value) || 0, 0), 100);
@@ -346,8 +327,6 @@ QualityRow.propTypes = {
   value: PropTypes.number,
 };
 
-// ----------------------------------------------------------------------
-
 function StatusRow({ label, value, status }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between">
@@ -369,8 +348,6 @@ StatusRow.propTypes = {
   value: PropTypes.number,
   status: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

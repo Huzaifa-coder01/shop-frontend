@@ -4,8 +4,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function QuantitySelector({ value, onChange, min = 1, max = 10, size = 'medium', label = 'Quantity', disabled, sx }) {
   const small = size === 'small';
 

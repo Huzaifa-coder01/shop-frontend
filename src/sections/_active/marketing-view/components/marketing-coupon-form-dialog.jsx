@@ -18,8 +18,6 @@ import dayjs from 'dayjs';
 
 import { COUPON_APPLIES_TO_OPTIONS, DISCOUNT_TYPE_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_COUPON = {
   code: '',
   description: '',

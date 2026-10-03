@@ -19,8 +19,6 @@ import { DEPARTMENT_MAP, TOTAL_PERMISSIONS, countPermissions } from '../admin-us
 
 import { AdminRoleDialog } from './admin-role-dialog';
 
-// ----------------------------------------------------------------------
-
 const GRID_SX = {
   p: 3,
   pt: 0,
@@ -37,8 +35,6 @@ const TILE_SX = {
   flexDirection: 'column',
   border: (theme) => `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
 };
-
-// ----------------------------------------------------------------------
 
 export function AdminRolesTab({ roles, admins, templates, onSaveRole }) {
   const dialog = useBoolean();

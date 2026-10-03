@@ -14,8 +14,6 @@ import { FlagIcon } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { TableHeadCustom } from 'src/components/table';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceBestSalesman({ title, subheader, tableData, headLabel, ...other }) {
   return (
     <Card {...other}>
@@ -35,8 +33,6 @@ export function EcommerceBestSalesman({ title, subheader, tableData, headLabel, 
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RowItem({ row }) {
   return (

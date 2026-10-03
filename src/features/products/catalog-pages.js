@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------
-// Every store listing route (/lawn, /summer, /sale ...) is described here.
-// `preset` is merged into the listing filters and locked for that page.
-// ----------------------------------------------------------------------
-
 export const ALL_PRODUCTS_PAGE = {
   slug: 'products',
   title: 'All Fabrics',
@@ -93,10 +88,6 @@ export const CATALOG_PAGES = [
 ];
 
 export const getCatalogPage = (slug) => CATALOG_PAGES.find((page) => page.slug === slug);
-
-// ----------------------------------------------------------------------
-// Store link for a category tile: its dedicated page when one exists,
-// otherwise the product listing pre-filtered by the category's value.
 
 const GROUP_PARAM = { 'Suit Type': 'suit', Fabric: 'fabric', Season: 'season' };
 const GROUP_FIELD = { 'Suit Type': 'suitType', Fabric: 'fabricType', Season: 'season' };

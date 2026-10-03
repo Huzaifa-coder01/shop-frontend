@@ -6,8 +6,6 @@ import { FormWizard } from './form-wizard';
 import { ComponentHero } from '../../component-hero';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function FormWizardView() {
   return (
     <>

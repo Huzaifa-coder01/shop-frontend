@@ -1,10 +1,5 @@
 import { notFound, createId, mockRequest } from './api';
 
-// ----------------------------------------------------------------------
-// Generic ordered CRUD used by categories, collections and banners.
-// GET /{resource} · POST /{resource} · PUT /{resource}/:id · DELETE /{resource}/:id · PUT /{resource}/order
-// ----------------------------------------------------------------------
-
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 
 function createCrudService(key, { prefix, entity, ordered = false }) {

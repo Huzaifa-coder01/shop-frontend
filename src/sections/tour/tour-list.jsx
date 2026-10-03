@@ -8,8 +8,6 @@ import { useRouter } from 'src/routes/hooks';
 
 import { TourItem } from './tour-item';
 
-// ----------------------------------------------------------------------
-
 export function TourList({ tours }) {
   const router = useRouter();
 

@@ -7,8 +7,6 @@ import TableBody from '@mui/material/TableBody';
 import { Scrollbar } from 'src/components/scrollbar';
 import { useTable, TablePaginationCustom } from 'src/components/table';
 
-// ----------------------------------------------------------------------
-
 function createData(name, code, population, size) {
   const density = population / size;
   return {
@@ -63,8 +61,6 @@ const COLUMNS = [
     format: (value) => value.toFixed(2),
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function GroupingFixedHeaderTable() {
   const table = useTable({ defaultRowsPerPage: 10 });

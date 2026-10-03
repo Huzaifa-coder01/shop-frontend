@@ -6,8 +6,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { JobNewEditForm } from '../job-new-edit-form';
 
-// ----------------------------------------------------------------------
-
 export function JobCreateView() {
   return (
     <DashboardContent>

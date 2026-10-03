@@ -19,8 +19,6 @@ import { BookingWidgetSummary } from '../booking-widget-summary';
 import { BookingCheckInWidgets } from '../booking-check-in-widgets';
 import { BookingCustomerReviews } from '../booking-customer-reviews';
 
-// ----------------------------------------------------------------------
-
 export function OverviewBookingView() {
   return (
     <DashboardContent maxWidth="xl">

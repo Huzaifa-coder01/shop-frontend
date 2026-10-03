@@ -26,8 +26,6 @@ import { MOCK_PAYMENTS } from './mocks/mockPayments';
 import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, SHOW_DENSE_TOGGLE, TABLE_HEAD, PAYMENT_FILTER_FIELDS } from './payments-config';
 import { PaymentsTableRow } from './payments-table-row';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(payment, filterState) {
   if (filterState.type !== 'all' && payment.type !== filterState.type) return false;
 
@@ -59,14 +57,6 @@ function belongsToUser(payment, userName) {
   if (payment.ownerName === userName || payment.initiatedByName === userName) return true;
   return (payment.members || []).some((member) => member.name === userName);
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/sort/paginate over MOCK_PAYMENTS. Filter state
-// shape and handler names deliberately mirror `useDataTable` (filters.state,
-// handleFilterChange, table.page/rowsPerPage, etc.) so swapping this view
-// over to a real `payments-api` + useDataTable later is a rewire, not
-// a rewrite.
-// ----------------------------------------------------------------------
 
 export function PaymentsListView({ embedded = false, scopeToUserName = null, hideInitiatedBy = false }) {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
@@ -263,9 +253,6 @@ PaymentsListView.propTypes = {
   // can be dropped inside another page's own layout — e.g. a detail-page
   // tab.
   embedded: PropTypes.bool,
-  // Scopes the table to payments where this name is either the
-  // initiator or a member. See `belongsToUser` above for the mock-data
-  // name-matching caveat.
   scopeToUserName: PropTypes.string,
   hideInitiatedBy: PropTypes.bool,
 };

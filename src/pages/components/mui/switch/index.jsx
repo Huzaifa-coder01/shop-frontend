@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { SwitchView } from 'src/sections/_examples/mui/switch-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Switch | MUI - ${CONFIG.site.name}` };
 
 export default function Page() {

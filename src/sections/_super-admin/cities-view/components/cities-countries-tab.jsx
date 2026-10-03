@@ -21,8 +21,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 
 import { COUNTRY_TABLE_HEAD, STATUS_COLOR, fPct } from '../cities-config';
 
-// ----------------------------------------------------------------------
-
 export function CitiesCountriesTab({ countries, cities, onAddCountry, onEditCountry, onToggleCountry }) {
   const cityCounts = useMemo(() => {
     const counts = {};

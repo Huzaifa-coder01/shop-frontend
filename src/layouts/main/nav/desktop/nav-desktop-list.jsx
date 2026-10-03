@@ -17,8 +17,6 @@ import { NavLi, NavUl } from 'src/components/nav-section';
 
 import { NavItem, NavItemDashboard } from './nav-desktop-item';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data }) {
   const theme = useTheme();
 
@@ -52,15 +50,12 @@ export function NavList({ data }) {
   const renderNavItem = (
     <NavItem
       ref={navItemRef}
-      // slots
       title={data.title}
       path={data.path}
-      // state
       active={active}
       hasChild={!!data.children}
       open={data.children && !!openMenu}
       externalLink={isExternalLink(data.path)}
-      // action
       onMouseEnter={handleOpenMenu}
       onMouseLeave={handleCloseMenu}
     />
@@ -142,8 +137,6 @@ export function NavList({ data }) {
 
   return <NavLi sx={{ height: 1 }}>{renderNavItem}</NavLi>;
 }
-
-// ----------------------------------------------------------------------
 
 function NavSubList({ data, subheader, sx, ...other }) {
   const pathname = usePathname();

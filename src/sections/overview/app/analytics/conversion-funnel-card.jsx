@@ -14,12 +14,6 @@ import { Label } from 'src/components/label';
 import { AppModuleLink } from '../app-module-link';
 import { CONVERSION_FUNNEL } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// Each bar is sized against the top of the funnel, and the drop-off
-// between steps is what the reader is actually looking for — so that is
-// labelled rather than left to be worked out.
-// ----------------------------------------------------------------------
-
 export function ConversionFunnelCard({ sx, ...other }) {
   const steps = CONVERSION_FUNNEL.steps;
   const top = steps[0]?.count ?? 0;

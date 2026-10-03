@@ -22,8 +22,6 @@ import { ChatHeaderDetail } from '../chat-header-detail';
 import { ChatHeaderCompose } from '../chat-header-compose';
 import { useCollapseNav } from '../hooks/use-collapse-nav';
 
-// ----------------------------------------------------------------------
-
 export function ChatView() {
   const router = useRouter();
 

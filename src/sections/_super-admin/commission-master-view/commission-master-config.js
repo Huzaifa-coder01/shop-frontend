@@ -1,19 +1,6 @@
-// ----------------------------------------------------------------------
-// Commission Master — what the platform charges and why: the commission
-// rules, the history of how they changed, the service/booking fees and
-// tax on top, and the experiments testing the next rate.
-//
-// The file also still carries the shared finance helpers and formatters
-// the dashboard and the Integrations module read.
-// ----------------------------------------------------------------------
-
 export const SHOW_DENSE_TOGGLE = false;
 export const DEFAULT_DENSE = false;
 export const ENABLE_SORTING = false;
-
-// ----------------------------------------------------------------------
-// FORMATTERS
-// ----------------------------------------------------------------------
 
 export const fUsd = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value ?? 0);
 
@@ -30,13 +17,6 @@ export function trend(current, previous) {
 
   return Number((((current - previous) / previous) * 100).toFixed(1));
 }
-
-// ----------------------------------------------------------------------
-// COMMISSION RULES
-// ----------------------------------------------------------------------
-// Scopes resolve most-specific first: owner beats city, city beats
-// category, category beats global.
-// ----------------------------------------------------------------------
 
 export const COMMISSION_SCOPES = [
   { value: 'global', label: 'Global (platform-wide)', short: 'Global', color: 'default', icon: 'solar:global-bold', priority: 0 },
@@ -60,7 +40,6 @@ export const CATEGORY_OPTIONS = [
 
 export const RULE_STATUS_COLOR = { Active: 'success', Scheduled: 'info', Expired: 'default', Disabled: 'default' };
 
-// Status follows the effective dates, so a rule starts and ends on its own
 export function getRuleStatus(rule, now = Date.now()) {
   if (!rule?.enabled) return 'Disabled';
 
@@ -90,8 +69,6 @@ export function resolveCommission(rules, { category, cityId, ownerId } = {}, now
     const byScope = COMMISSION_SCOPE_MAP[b.scopeType].priority - COMMISSION_SCOPE_MAP[a.scopeType].priority;
     if (byScope !== 0) return byScope;
 
-    // Same scope: the rule that started most recently supersedes the older
-    // one, so a scheduled rate takes over the day it goes live.
     return new Date(b.effectiveFrom ?? 0) - new Date(a.effectiveFrom ?? 0);
   })[0];
 }
@@ -108,19 +85,11 @@ export const DEFAULT_COMMISSION_RULE = {
   effectiveTo: '',
 };
 
-// ----------------------------------------------------------------------
-// FEES & TAX
-// ----------------------------------------------------------------------
-
 export const TAX_APPLIES_TO = [
   { value: 'commission', label: 'Platform commission' },
   { value: 'service_fee', label: 'Service fee' },
   { value: 'booking', label: 'Whole booking' },
 ];
-
-// ----------------------------------------------------------------------
-// PAYOUTS
-// ----------------------------------------------------------------------
 
 export const PAYOUT_STATUS_COLOR = {
   Draft: 'default',
@@ -138,15 +107,10 @@ export const PAYOUT_CADENCES = [
   { value: 'monthly', label: 'Monthly' },
 ];
 
-// A batch above the releasing role's single-payout limit needs a checker
 export function needsSecondApproval(amount, threshold) {
   if (!threshold) return true;
   return amount > threshold.singlePayout;
 }
-
-// ----------------------------------------------------------------------
-// REFUNDS & GOODWILL
-// ----------------------------------------------------------------------
 
 export const REFUND_TYPES = [
   { value: 'Refund', label: 'Refund', icon: 'solar:restart-bold', color: 'info' },
@@ -154,10 +118,6 @@ export const REFUND_TYPES = [
 ];
 
 export const REFUND_STATUS_COLOR = { Pending: 'warning', Approved: 'success', Rejected: 'error' };
-
-// ----------------------------------------------------------------------
-// DISPUTES & CHARGEBACKS
-// ----------------------------------------------------------------------
 
 export const DISPUTE_STATUS_COLOR = {
   Open: 'warning',
@@ -175,10 +135,6 @@ export const DISPUTE_STATUS_OPTIONS = [
   { value: 'Lost', label: 'Lost', color: 'error' },
 ];
 
-// ----------------------------------------------------------------------
-// GATEWAYS
-// ----------------------------------------------------------------------
-
 export const GATEWAY_STATUS_COLOR = { Live: 'success', Sandbox: 'info', Disabled: 'default' };
 
 export const KEY_ROTATION_WARNING_DAYS = 30;
@@ -194,17 +150,9 @@ export function isKeyOverdue(gateway, now = Date.now()) {
   return age >= (gateway.rotationDays ?? 90);
 }
 
-// ----------------------------------------------------------------------
-// RECONCILIATION
-// ----------------------------------------------------------------------
-
 export const RECON_STATUS_COLOR = { Balanced: 'success', Variance: 'warning', Investigating: 'info', Resolved: 'success' };
 
 export const getVariance = (run) => (run?.gatewayTotal ?? 0) - (run?.ledgerTotal ?? 0);
-
-// ----------------------------------------------------------------------
-// WITHHOLDINGS
-// ----------------------------------------------------------------------
 
 export const WITHHOLDING_TYPES = [
   { value: 'Penalty', label: 'Penalty', color: 'error', icon: 'solar:danger-triangle-bold' },
@@ -215,10 +163,6 @@ export const WITHHOLDING_TYPES = [
 export const WITHHOLDING_TYPE_MAP = Object.fromEntries(WITHHOLDING_TYPES.map((type) => [type.value, type]));
 
 export const WITHHOLDING_STATUS_COLOR = { Active: 'warning', Released: 'success', Applied: 'default' };
-
-// ----------------------------------------------------------------------
-// ACCOUNTING EXPORT
-// ----------------------------------------------------------------------
 
 export const EXPORT_DATASETS = [
   { value: 'revenue', label: 'Revenue & GMV summary', description: 'Monthly GMV, commission, fees and net revenue.' },
@@ -235,13 +179,6 @@ export const EXPORT_FORMATS = [
   { value: 'quickbooks', label: 'QuickBooks — journal CSV', extension: 'csv' },
   { value: 'sage', label: 'Sage — nominal ledger CSV', extension: 'csv' },
 ];
-
-// ----------------------------------------------------------------------
-// MARGIN
-// ----------------------------------------------------------------------
-// Net revenue is what the platform keeps: commission and fees earned,
-// less refunds, chargebacks and what the gateways charge us.
-// ----------------------------------------------------------------------
 
 export function computeMonthTotals(month) {
   const earned = (month.commission ?? 0) + (month.serviceFees ?? 0) + (month.bookingFees ?? 0);
@@ -278,15 +215,6 @@ export function sumMonths(months) {
     { gmv: 0, commission: 0, serviceFees: 0, bookingFees: 0, refunds: 0, chargebacks: 0, gatewayCost: 0, earned: 0, costs: 0, net: 0 }
   );
 }
-
-// ----------------------------------------------------------------------
-// THE LIST
-//
-// Commission Master is one register of everything that decides what the
-// platform charges: the rules, the changes made to them, the fees and
-// tax added on top, and the experiments testing the next rate. The type
-// tabs group them and the detail modal holds the specifics.
-// ----------------------------------------------------------------------
 
 export const COMMISSION_TYPE_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -327,10 +255,6 @@ export const COMMISSION_ACTION_META = {
   conclude: { label: 'Conclude', icon: 'solar:flag-bold', color: 'secondary', tooltip: 'Conclude and record the winner' },
 };
 
-// ----------------------------------------------------------------------
-// EXPERIMENTS
-// ----------------------------------------------------------------------
-
 export const EXPERIMENT_STATUS_COLOR = { Running: 'success', Paused: 'warning', Draft: 'info', Concluded: 'default' };
 
 // Which side is ahead on commission earned — the only measure that settles it
@@ -342,8 +266,6 @@ export function getExperimentLift(experiment) {
 }
 
 export const isExperimentLive = (experiment) => experiment?.status === 'Running';
-
-// ----------------------------------------------------------------------
 
 export const COMMISSION_TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },

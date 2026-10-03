@@ -19,13 +19,6 @@ import { useTable, TableHeadCustom, TableSelectedAction, TablePaginationCustom }
 import { adminCardSx } from './card-styles';
 import { EmptyState, ErrorState } from '../common';
 
-// ----------------------------------------------------------------------
-// Generic admin table built on the template's table helpers.
-//
-// columns: [{ id, label, align, width, minWidth, wrap = false, sortable = true, sortValue(row), render(row) }]
-// renderMobileRow(row): optional card layout used below the `md` breakpoint.
-// ----------------------------------------------------------------------
-
 const defaultValue = (row, column) => (column.sortValue ? column.sortValue(row) : row[column.id]);
 
 function compare(a, b) {
@@ -61,7 +54,6 @@ export function DataTable({
   const mobileCards = isMobile && renderMobileRow;
   const { setPage, setSelected } = table;
 
-  // Reset paging and selection whenever filters change
   useEffect(() => {
     setPage(0);
     setSelected([]);

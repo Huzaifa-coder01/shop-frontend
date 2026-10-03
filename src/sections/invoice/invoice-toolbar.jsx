@@ -22,8 +22,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { InvoicePDF } from './invoice-pdf';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceToolbar({ invoice, currentStatus, statusOptions, onChangeStatus }) {
   const router = useRouter();
 

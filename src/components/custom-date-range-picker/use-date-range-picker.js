@@ -2,8 +2,6 @@ import { useState, useCallback } from 'react';
 
 import { fIsAfter, fDateRangeShortLabel } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function useDateRangePicker(start, end) {
   const [open, setOpen] = useState(false);
 
@@ -45,18 +43,14 @@ export function useDateRangePicker(start, end) {
     endDate,
     onChangeStartDate,
     onChangeEndDate,
-    //
     open,
     onOpen,
     onClose,
     onReset,
-    //
     selected: !!startDate && !!endDate,
     error,
-    //
     label: fDateRangeShortLabel(startDate, endDate, true),
     shortLabel: fDateRangeShortLabel(startDate, endDate),
-    //
     setStartDate,
     setEndDate,
   };

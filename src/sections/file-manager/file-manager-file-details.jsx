@@ -24,8 +24,6 @@ import { fileFormat, FileThumbnail } from 'src/components/file-thumbnail';
 import { FileManagerShareDialog } from './file-manager-share-dialog';
 import { FileManagerInvitedItem } from './file-manager-invited-item';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerFileDetails({
   item,
   open,

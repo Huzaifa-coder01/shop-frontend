@@ -6,8 +6,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function ChartRadialBar({ chart }) {
   const theme = useTheme();
 

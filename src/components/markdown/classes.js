@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export const markdownClasses = {
   root: 'nml__markdown__root',
   content: {

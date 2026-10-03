@@ -5,8 +5,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AuthContext } from '../auth-context';
 
-// ----------------------------------------------------------------------
-
 export function AuthProvider({ children }) {
   return (
     <Auth0Provider
@@ -21,8 +19,6 @@ export function AuthProvider({ children }) {
     </Auth0Provider>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function AuthContextSync({ children }) {
   const {

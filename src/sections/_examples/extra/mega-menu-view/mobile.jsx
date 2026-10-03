@@ -8,8 +8,6 @@ import { MegaMenuMobile } from 'src/components/mega-menu';
 
 import { navItems1 } from './data';
 
-// ----------------------------------------------------------------------
-
 export function DemoMegaMenuMobile() {
   return (
     <MegaMenuMobile

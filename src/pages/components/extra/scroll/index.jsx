@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { ScrollbarView } from 'src/sections/_examples/extra/scrollbar-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Scrollbar | Components - ${CONFIG.site.name}` };
 
 export default function Page() {

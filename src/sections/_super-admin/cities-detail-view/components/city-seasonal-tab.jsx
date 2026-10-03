@@ -29,8 +29,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 
 import { SEASONAL_APPLIES_TO, SEASONAL_STATUS_COLOR, fSignedPct, getSeasonalStatus } from '../../cities-view/cities-config';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Rule', minWidth: 200 },
   { id: 'zone', label: 'Zone', minWidth: 170 },
@@ -44,8 +42,6 @@ const TABLE_HEAD = [
 const toDateInput = (value) => (value ? new Date(value).toISOString().slice(0, 10) : '');
 
 const EMPTY_RULE = { name: '', zoneId: 'all', appliesTo: 'all', adjustmentPct: 10, startDate: '', endDate: '' };
-
-// ----------------------------------------------------------------------
 
 function SeasonalRuleDialog({ open, currentRule, zones, onClose, onSave }) {
   const isEdit = Boolean(currentRule);
@@ -179,8 +175,6 @@ SeasonalRuleDialog.propTypes = {
   onClose: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 export function CitySeasonalTab({ city, canManage, onSaveRule, onRemoveRule }) {
   const dialog = useBoolean();

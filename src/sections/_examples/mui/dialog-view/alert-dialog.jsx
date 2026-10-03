@@ -6,8 +6,6 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// ----------------------------------------------------------------------
-
 export function AlertDialog() {
   const dialog = useBoolean();
 

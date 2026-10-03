@@ -2,8 +2,6 @@ import { DataGrid, GridActionsCellItem } from '@mui/x-data-grid';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const columns = [
   { field: 'id', headerName: 'ID', width: 120 },
   {
@@ -67,8 +65,6 @@ const columns = [
     ],
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function DataGridBasic({ data }) {
   return <DataGrid columns={columns} rows={data} checkboxSelection disableRowSelectionOnClick />;

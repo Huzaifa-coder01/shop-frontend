@@ -3,8 +3,6 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 export function ControlPanel({ mode, onModeChange }) {
   return (
     <StyledControlPanel>

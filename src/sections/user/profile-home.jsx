@@ -20,8 +20,6 @@ import { Iconify, SocialIcon } from 'src/components/iconify';
 
 import { ProfilePostItem } from './profile-post-item';
 
-// ----------------------------------------------------------------------
-
 export function ProfileHome({ info, posts }) {
   const fileRef = useRef(null);
 

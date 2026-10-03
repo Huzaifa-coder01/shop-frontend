@@ -1,11 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock audit log entries. Each row is a single immutable admin action —
-// deliberately spans the other modules (Disputes, Compliance & Risk,
-// Users, Virtual Cards, Fee Configuration, Notifications) since the real
-// audit trail is a cross-cutting log of everything admins do, not a
-// domain module of its own.
-// ----------------------------------------------------------------------
-
 export const AUDIT_LOG_DUMMY_DATA = [
   {
     id: 'LOG-30021',

@@ -38,8 +38,6 @@ import { KanbanColumnAdd } from '../column/kanban-column-add';
 import { KanbanColumnSkeleton } from '../components/kanban-skeleton';
 import { KanbanDragOverlay } from '../components/kanban-drag-overlay';
 
-// ----------------------------------------------------------------------
-
 const PLACEHOLDER_ID = 'placeholder';
 
 const cssVars = {
@@ -50,8 +48,6 @@ const cssVars = {
   '--column-radius': '16px',
   '--column-padding': '20px 16px 16px 16px',
 };
-
-// ----------------------------------------------------------------------
 
 export function KanbanView() {
   const { board, boardLoading, boardEmpty } = useGetBoard();
@@ -85,12 +81,11 @@ export function KanbanView() {
         });
       }
 
-      // Start by finding any intersecting droppable
       const pointerIntersections = pointerWithin(args);
 
       const intersections =
         pointerIntersections.length > 0
-          ? // If there are droppables intersecting with the pointer, return those
+          ?
             pointerIntersections
           : rectIntersection(args);
       let overId = getFirstCollision(intersections, 'id');
@@ -99,9 +94,7 @@ export function KanbanView() {
         if (overId in board.tasks) {
           const columnItems = board.tasks[overId].map((task) => task.id);
 
-          // If a column is matched and it contains items (columns 'A', 'B', 'C')
           if (columnItems.length > 0) {
-            // Return the closest droppable within that column
             overId = closestCenter({
               ...args,
               droppableContainers: args.droppableContainers.filter(
@@ -124,7 +117,6 @@ export function KanbanView() {
         lastOverId.current = activeId;
       }
 
-      // If no droppable is matched, return the last match
       return lastOverId.current ? [{ id: lastOverId.current }] : [];
     },
     [activeId, board?.tasks]
@@ -146,16 +138,10 @@ export function KanbanView() {
     });
   }, []);
 
-  /**
-   * onDragStart
-   */
   const onDragStart = ({ active }) => {
     setActiveId(active.id);
   };
 
-  /**
-   * onDragOver
-   */
   const onDragOver = ({ active, over }) => {
     const overId = over?.id;
 
@@ -208,9 +194,6 @@ export function KanbanView() {
     }
   };
 
-  /**
-   * onDragEnd
-   */
   const onDragEnd = ({ active, over }) => {
     if (active.id in board.tasks && over?.id) {
       const activeIndex = columnIds.indexOf(active.id);

@@ -24,8 +24,6 @@ import { SearchBar } from 'src/layouts/store/search-bar';
 
 import { useProductListing } from 'src/features/products/use-product-listing';
 
-// ----------------------------------------------------------------------
-
 const SIDEBAR_WIDTH = 264;
 
 const chipLabel = (key, value) => {
@@ -81,7 +79,6 @@ export function ProductListingView({ page, isSearch = false }) {
       </Box>
 
       <Stack direction="row" spacing={4} alignItems="flex-start">
-        {/* Desktop sidebar */}
         <Box
           component="aside"
           sx={{
@@ -101,7 +98,6 @@ export function ProductListingView({ page, isSearch = false }) {
         </Box>
 
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          {/* Toolbar */}
           <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1.5} sx={{ mb: 2 }}>
             <Stack direction="row" alignItems="center" spacing={1.5}>
               <Badge badgeContent={activeFilterCount} color="primary" sx={{ display: { md: 'none' } }}>
@@ -159,7 +155,6 @@ export function ProductListingView({ page, isSearch = false }) {
         </Box>
       </Stack>
 
-      {/* Mobile filter drawer */}
       <Drawer anchor="left" open={filterDrawer.value} onClose={filterDrawer.onFalse} PaperProps={{ sx: { width: 320, maxWidth: '88vw' } }}>
         <Stack direction="row" justifyContent="flex-end" sx={{ px: 1, pt: 1 }}>
           <IconButton onClick={filterDrawer.onFalse} aria-label="Close filters">

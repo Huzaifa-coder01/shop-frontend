@@ -8,11 +8,7 @@ import { useTheme } from '@mui/material/styles';
 
 import { USER_GROWTH_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const formatNumber = (value) => new Intl.NumberFormat('en-US').format(value);
-
-// ----------------------------------------------------------------------
 
 export function AppUserGrowth() {
   const theme = useTheme();

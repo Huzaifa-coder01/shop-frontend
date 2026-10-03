@@ -5,8 +5,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { carouselClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 const StyledRoot = styled(Box)(({ theme }) => ({
   height: 6,
   maxWidth: 120,
@@ -26,8 +24,6 @@ const StyledProgress = styled(Box)(() => ({
   position: 'absolute',
   backgroundColor: 'currentColor',
 }));
-
-// ----------------------------------------------------------------------
 
 export function CarouselProgressBar({ value, sx, ...other }) {
   return (

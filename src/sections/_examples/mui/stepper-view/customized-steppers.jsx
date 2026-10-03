@@ -14,8 +14,6 @@ import { varAlpha, bgGradient, stylesMode } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const STEPS = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
 
 const QontoConnector = styled(StepConnector)(({ theme }) => ({
@@ -153,8 +151,6 @@ function getStepContent(step) {
       return 'Unknown step';
   }
 }
-
-// ----------------------------------------------------------------------
 
 export function CustomizedSteppers() {
   const [activeStep, setActiveStep] = useState(0);

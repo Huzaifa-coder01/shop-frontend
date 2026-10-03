@@ -12,8 +12,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function ScrollbarView() {
   return (
     <>

@@ -10,8 +10,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselYaxis({ data }) {
   const carousel = useCarousel({ axis: 'y' });
 

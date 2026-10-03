@@ -9,11 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { Media, FabricArt, GoldDivider } from '../common';
 
-// ----------------------------------------------------------------------
-// Split promo: copy on a burgundy panel, photo on the side (never cropped
-// across the outfit). `compact` is used for admin previews.
-// ----------------------------------------------------------------------
-
 export function PromoBanner({ banner, compact = false, disableLink = false, sx }) {
   if (!banner) return null;
 

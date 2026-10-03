@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { ProductListingView } from 'src/sections/store/products';
 
-// ----------------------------------------------------------------------
-
 const SEARCH_PAGE = {
   slug: 'search',
   title: 'Search',

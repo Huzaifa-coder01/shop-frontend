@@ -16,8 +16,6 @@ import { Label } from 'src/components/label';
 
 import { DEPARTMENT_MAP, STATUS_COLOR, STATUS_LABEL, getEffectiveStatus } from '../../admin-users-view/admin-users-config';
 
-// ----------------------------------------------------------------------
-
 function Meta({ label, value }) {
   return (
     <Box>
@@ -28,8 +26,6 @@ function Meta({ label, value }) {
 }
 
 Meta.propTypes = { label: PropTypes.string, value: PropTypes.node };
-
-// ----------------------------------------------------------------------
 
 export function AdminDetailHeader({ admin, role, isSelf, pendingDeactivation, onEdit, onToggleSuspend, onForceLogout, onDeactivate }) {
   const status = getEffectiveStatus(admin);

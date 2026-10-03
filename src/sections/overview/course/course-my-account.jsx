@@ -11,8 +11,6 @@ import { AnimateAvatar } from 'src/components/animate';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function CourseMyAccount({ ...other }) {
   const theme = useTheme();
 

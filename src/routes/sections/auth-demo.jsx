@@ -6,11 +6,6 @@ import { AuthCenteredLayout } from 'src/layouts/auth-centered';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-// ----------------------------------------------------------------------
-
-/** **************************************
- * Split layout
- *************************************** */
 const SplitLayout = {
   SignInPage: lazy(() => import('src/pages/auth-demo/split/sign-in')),
   SignUpPage: lazy(() => import('src/pages/auth-demo/split/sign-up')),
@@ -65,9 +60,6 @@ const authSplit = {
   ],
 };
 
-/** **************************************
- * Centered layout
- *************************************** */
 const CenteredLayout = {
   SignInPage: lazy(() => import('src/pages/auth-demo/centered/sign-in')),
   SignUpPage: lazy(() => import('src/pages/auth-demo/centered/sign-up')),
@@ -91,8 +83,6 @@ const authCentered = {
     { path: 'update-password', element: <CenteredLayout.UpdatePasswordPage /> },
   ],
 };
-
-// ----------------------------------------------------------------------
 
 export const authDemoRoutes = [
   {

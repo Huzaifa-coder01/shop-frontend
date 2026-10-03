@@ -7,8 +7,6 @@ import { useGetPost } from 'src/actions/blog';
 
 import { PostEditView } from 'src/sections/blog/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Post edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -9,8 +9,6 @@ import { ComponentHero } from '../../component-hero';
 import { ProgressCircular } from './progress-circular';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function ProgressView() {
   const [progress, setProgress] = useState(0);
 

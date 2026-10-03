@@ -27,8 +27,6 @@ import { TableHeadCustom, TableSelectedAction, useTable } from 'src/components/t
 import { CACHE_HIT_RATE_FLOOR, fCount, fDuration, fPct, getMemoryPct, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { CACHE_STORES, getCacheNamespaces, purgeNamespace, purgeNamespaces } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'key', label: 'Namespace', minWidth: 220 },
   { id: 'store', label: 'Store', minWidth: 180 },
@@ -39,8 +37,6 @@ const TABLE_HEAD = [
   { id: 'purged', label: 'Last purge', minWidth: 180 },
   { id: 'actions', label: '', align: 'right', minWidth: 110 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CacheSection() {
   const table = useTable({ defaultRowsPerPage: 25, defaultDense: true });

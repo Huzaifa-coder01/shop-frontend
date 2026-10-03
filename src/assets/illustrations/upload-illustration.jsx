@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 
 import { BackgroundShape } from './background-shape';
 
-// ----------------------------------------------------------------------
-
 function UploadIllustration({ hideBackground, sx, ...other }) {
   const theme = useTheme();
 

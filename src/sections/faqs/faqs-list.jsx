@@ -7,8 +7,6 @@ import { _faqs } from 'src/_mock';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function FaqsList() {
   return (
     <div>

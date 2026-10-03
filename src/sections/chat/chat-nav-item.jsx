@@ -22,8 +22,6 @@ import { useMockedUser } from 'src/auth/hooks';
 
 import { useNavItem } from './hooks/use-nav-item';
 
-// ----------------------------------------------------------------------
-
 export function ChatNavItem({ selected, collapse, conversation, onCloseMobile }) {
   const { user } = useMockedUser();
 

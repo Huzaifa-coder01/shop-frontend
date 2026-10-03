@@ -6,8 +6,6 @@ import { Main, CompactContent } from './main';
 import { HeaderBase } from '../core/header-base';
 import { LayoutSection } from '../core/layout-section';
 
-// ----------------------------------------------------------------------
-
 export function SimpleLayout({ sx, children, content }) {
   const mobileNavOpen = useBoolean();
 
@@ -15,9 +13,6 @@ export function SimpleLayout({ sx, children, content }) {
 
   return (
     <LayoutSection
-      /** **************************************
-       * Header
-       *************************************** */
       headerSection={
         <HeaderBase
           layoutQuery={layoutQuery}
@@ -43,13 +38,7 @@ export function SimpleLayout({ sx, children, content }) {
           slotProps={{ container: { maxWidth: false } }}
         />
       }
-      /** **************************************
-       * Footer
-       *************************************** */
       footerSection={null}
-      /** **************************************
-       * Style
-       *************************************** */
       cssVars={{
         '--layout-simple-content-compact-width': '448px',
       }}

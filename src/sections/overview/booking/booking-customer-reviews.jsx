@@ -15,8 +15,6 @@ import { fDateTime } from 'src/utils/format-time';
 
 import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function BookingCustomerReviews({ title, subheader, list, ...other }) {
   const carousel = useCarousel({ align: 'start' }, [AutoHeight()]);
 

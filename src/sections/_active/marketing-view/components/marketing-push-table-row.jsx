@@ -14,8 +14,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { CAMPAIGN_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 export const MarketingPushTableRow = memo(({ row, serialNumber, onEditRow, onSendRow, onCancelRow, onDeleteRow }) => {
   const openRate = row.delivered ? (row.opened / row.delivered) * 100 : 0;
   const isEditable = row.status === 'Draft' || row.status === 'Scheduled';

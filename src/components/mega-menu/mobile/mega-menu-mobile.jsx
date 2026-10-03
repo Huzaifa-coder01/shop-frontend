@@ -15,8 +15,6 @@ import { NavUl } from '../../nav-section';
 import { megaMenuClasses } from '../classes';
 import { megaMenuCssVars } from '../css-vars';
 
-// ----------------------------------------------------------------------
-
 export function MegaMenuMobile({
   sx,
   data,

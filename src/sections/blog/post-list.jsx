@@ -8,8 +8,6 @@ import { Iconify } from 'src/components/iconify';
 import { PostItemSkeleton } from './post-skeleton';
 import { PostItem, PostItemLatest } from './post-item';
 
-// ----------------------------------------------------------------------
-
 export function PostList({ posts, loading }) {
   const renderLoading = (
     <Box

@@ -30,12 +30,6 @@ function SectionCard({ title, children }) {
 
 const money = (value) => `£${Number(value || 0).toLocaleString()}`;
 
-// ----------------------------------------------------------------------
-// Read-only — a completed run is a record of what the two sides said at
-// the time, so this modal explains the difference rather than editing it.
-// Resolving a run is done from the row action in the list.
-// ----------------------------------------------------------------------
-
 export function ReconciliationDetailModal({ run, open, onClose }) {
   if (!run) return null;
 

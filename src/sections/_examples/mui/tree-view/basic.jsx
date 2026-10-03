@@ -2,8 +2,6 @@ import { TreeItem } from '@mui/x-tree-view/TreeItem';
 import { RichTreeView } from '@mui/x-tree-view/RichTreeView';
 import { SimpleTreeView } from '@mui/x-tree-view/SimpleTreeView';
 
-// ----------------------------------------------------------------------
-
 const MUI_X_PRODUCTS = [
   {
     id: 'grid',
@@ -24,15 +22,11 @@ const MUI_X_PRODUCTS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 export function BasicRichTree() {
   return (
     <RichTreeView items={MUI_X_PRODUCTS} sx={{ overflowX: 'hidden', minHeight: 240, width: 1 }} />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function BasicSimpleTree() {
   return (

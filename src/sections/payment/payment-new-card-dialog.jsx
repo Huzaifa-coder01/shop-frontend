@@ -10,8 +10,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PaymentNewCardDialog({ onClose, ...other }) {
   return (
     <Dialog maxWidth="sm" onClose={onClose} {...other}>

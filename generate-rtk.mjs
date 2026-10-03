@@ -1,13 +1,6 @@
-// RUNNING INSTRUCTIONS:
-// node generate-rtk.mjs products
-
 import fs from 'fs';
 import path from 'path';
 
-/**
- * Generate RTK Query API file
- * @param {string} moduleName - Name of the module (e.g., 'categories', 'products')
- */
 function generateRTKFile(moduleName) {
   if (!moduleName) {
     console.error('❌ Error: Module name is required!');
@@ -16,7 +9,6 @@ function generateRTKFile(moduleName) {
     process.exit(1);
   }
 
-  // Normalize module name
   const moduleNameLower = moduleName.toLowerCase();
   const moduleNameCamel = toCamelCase(moduleName);
   const moduleNamePascal = toPascalCase(moduleName);
@@ -25,7 +17,6 @@ function generateRTKFile(moduleName) {
   const fileName = toKebabCase(moduleName);
   const apiName = `${moduleNameCamel}Api`;
 
-  // ✅ Create the JS RTK Query API file content
   const fileContent = `import { createApi } from '@reduxjs/toolkit/query/react';
 import { API_ROUTES } from '../apiRoutes';
 import { createCustomFetchBaseQuery } from '../baseQuery';
@@ -114,9 +105,6 @@ export const {
   updateStoreFile(apiName, fileName);
 }
 
-/**
- * Update store.js file automatically
- */
 function updateStoreFile(apiName, fileName) {
   const storeFilePath = path.join(process.cwd(), 'src', 'store', 'store.js');
 
@@ -128,7 +116,6 @@ function updateStoreFile(apiName, fileName) {
   let storeContent = fs.readFileSync(storeFilePath, 'utf8');
   const importStatement = `import { ${apiName} } from './Reducer/${fileName}-api';\n`;
 
-  // ✅ 1. Add import at the end of all import statements
   if (!storeContent.includes(importStatement.trim())) {
     const importRegex = /import .* from .*\n/g;
     const matches = [...storeContent.matchAll(importRegex)];
@@ -149,7 +136,6 @@ function updateStoreFile(apiName, fileName) {
     console.log('⚠️ Import already exists in store.js');
   }
 
-  // ✅ 2. Add reducer cleanly (no extra blank line)
   const reducerPattern = /reducer:\s*\{([\s\S]*?)\},/m;
   if (reducerPattern.test(storeContent)) {
     storeContent = storeContent.replace(reducerPattern, (match, inner) => {
@@ -160,7 +146,6 @@ function updateStoreFile(apiName, fileName) {
     console.log('✅ Added reducer to store.js (no extra line)');
   }
 
-  // ✅ 3. Add middleware
   const middlewarePattern = /concat\(([\s\S]*?)\)/m;
   if (middlewarePattern.test(storeContent)) {
     storeContent = storeContent.replace(middlewarePattern, (match, inner) => {
@@ -174,7 +159,6 @@ function updateStoreFile(apiName, fileName) {
   console.log(`🎉 store.js successfully updated with ${apiName}`);
 }
 
-// 🔤 Helpers
 const toCamelCase = (str) =>
   str
     .replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) =>
@@ -200,5 +184,4 @@ const removePlural = (str) => {
   return str;
 };
 
-// 🏁 Run script
 generateRTKFile(process.argv[2]);

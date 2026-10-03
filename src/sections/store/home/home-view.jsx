@@ -9,8 +9,6 @@ import { useHomepage } from 'src/features/homepage/use-homepage';
 import { useHomeData } from './use-home-data';
 import { HomeSectionRenderer } from './home-section-renderer';
 
-// ----------------------------------------------------------------------
-
 function HomeSkeleton() {
   return (
     <Box aria-busy aria-label="Loading home page">

@@ -1,22 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow/Disputes: dense off, sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// A "flag" here is a Suspicious-Activity Flag per the SRS glossary: an
-// automated alert raised when an account/transaction pattern matches a
-// risk rule (e.g. exceeding a configured Risk/Velocity Limit), reviewed
-// by Compliance and actioned (cleared, escalated, or suspended). Per-user
-// / per-group velocity-limit *configuration* is a separate settings
-// screen (same shape as Fee Configuration) — out of scope for this list
-// view, which is the review queue Compliance actually works from.
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
+export const ENABLE_SORTING = false;
 
 export const FLAG_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -56,23 +42,18 @@ export function getRiskScoreColor(score) {
   return 'info';
 }
 
-// ----------------------------------------------------------------------
-
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
   { id: 'id', label: 'Flag ID', width: 130 },
   { id: 'entityName', label: 'Entity', minWidth: 160 },
   { id: 'entityType', label: 'Entity Type' },
   { id: 'flagType', label: 'Flag Type', minWidth: 180 },
-  // { id: 'riskScore', label: 'Risk Score', align: 'right' },
   { id: 'relatedTransactionId', label: 'Related Txn' },
   { id: 'triggeredAt', label: 'Triggered' },
   { id: 'status', label: 'Status' },
   { id: 'reviewedBy', label: 'Reviewed By' },
   { id: 'action', label: 'Actions', width: 140 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const RISK_FILTER_FIELDS = [
   createFilterField.status({
@@ -109,7 +90,6 @@ export const RISK_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = RISK_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;

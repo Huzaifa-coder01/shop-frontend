@@ -6,8 +6,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { InvoiceDetails } from '../invoice-details';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceDetailsView({ invoice }) {
   return (
     <DashboardContent>

@@ -25,8 +25,6 @@ import { PostSort } from '../post-sort';
 import { PostSearch } from '../post-search';
 import { PostListHorizontal } from '../post-list-horizontal';
 
-// ----------------------------------------------------------------------
-
 export function PostListView() {
   const [sortBy, setSortBy] = useState('latest');
 

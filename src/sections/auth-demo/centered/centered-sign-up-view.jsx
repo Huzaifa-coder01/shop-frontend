@@ -19,8 +19,6 @@ import { AnimateLogo2 } from 'src/components/animate';
 import { Form, Field } from 'src/components/hook-form';
 import { Iconify, SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export const SignUpSchema = zod.object({
   firstName: zod.string().min(1, { message: 'First name is required!' }),
   lastName: zod.string().min(1, { message: 'Last name is required!' }),
@@ -33,8 +31,6 @@ export const SignUpSchema = zod.object({
     .min(1, { message: 'Password is required!' })
     .min(6, { message: 'Password must be at least 6 characters!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function CenteredSignUpView() {
   const password = useBoolean();

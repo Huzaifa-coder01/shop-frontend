@@ -5,11 +5,6 @@ import { getEffectivePrice } from 'src/features/products/product-utils';
 
 import { ApiError, notFound, createId, mockRequest } from './api';
 
-// ----------------------------------------------------------------------
-// Orders
-// GET /orders · GET /orders/:id · POST /orders (checkout) · PATCH /orders/:id/status
-// ----------------------------------------------------------------------
-
 const STATUS_NOTES = {
   Pending: 'Order placed by customer',
   Processing: 'Order confirmed and being packed',
@@ -54,10 +49,6 @@ export const orderService = {
       return order;
     }),
 
-  /**
-   * Checkout. Prices, stock and coupon are re-validated here (server-authoritative).
-   * payload: { customer: {...}, shippingMethod, paymentMethod, notes, couponCode, items: [{ productId, quantity, color }] }
-   */
   create: (payload) =>
     mockRequest(
       (db) => {
@@ -123,7 +114,6 @@ export const orderService = {
         if (order.status === status) return order;
         if (['Delivered', 'Cancelled'].includes(order.status)) throw new ApiError(`A ${order.status.toLowerCase()} order can't be changed.`, 409);
 
-        // Put stock back when an order is cancelled
         if (status === 'Cancelled') {
           order.items.forEach((item) => {
             const product = db.products.find((p) => String(p.id) === String(item.productId));

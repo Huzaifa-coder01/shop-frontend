@@ -9,15 +9,11 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const boxProps = {
   gap: 3,
   display: 'grid',
   gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
 };
-
-// ----------------------------------------------------------------------
 
 export function ShadowsView() {
   const theme = useTheme();
@@ -93,8 +89,6 @@ export function ShadowsView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function ShadowCard({ sx, title }) {
   return (

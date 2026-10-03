@@ -1,7 +1,5 @@
 import dayjs from 'dayjs';
 
-// ----------------------------------------------------------------------
-
 export const fShopDate = (date) => (date ? dayjs(date).format('DD MMM YYYY') : '—');
 
 export const fShopDateTime = (date) => (date ? dayjs(date).format('DD MMM YYYY, h:mm A') : '—');
@@ -28,5 +26,4 @@ export const initials = (name = '') =>
 
 export const pluralize = (count, word, plural = `${word}s`) => `${fCount(count)} ${count === 1 ? word : plural}`;
 
-// Normalises a Pakistani mobile number for loose matching (0300-1234567 == +923001234567)
 export const normalizePhone = (phone = '') => phone.replace(/\D/g, '').replace(/^92/, '0');

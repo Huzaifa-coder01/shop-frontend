@@ -4,8 +4,6 @@ import Container from '@mui/material/Container';
 
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function ComponentBlock({ title, sx, children, ...other }) {
   return (
     <Stack
@@ -54,8 +52,6 @@ export function ComponentBlock({ title, sx, children, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function ComponentContainer({ children, sx, ...other }) {
   return (

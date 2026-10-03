@@ -15,8 +15,6 @@ import { StyledRoot } from './styles';
 import { markdownClasses } from './classes';
 import { htmlToMarkdown, isMarkdownContent } from './html-to-markdown';
 
-// ----------------------------------------------------------------------
-
 export function Markdown({ children, sx, ...other }) {
   const content = useMemo(() => {
     if (isMarkdownContent(`${children}`)) {
@@ -30,10 +28,6 @@ export function Markdown({ children, sx, ...other }) {
       children={content}
       components={components}
       rehypePlugins={rehypePlugins}
-      /* base64-encoded images
-       * https://github.com/remarkjs/react-markdown/issues/774
-       * urlTransform={(value: string) => value}
-       */
       className={markdownClasses.root}
       sx={sx}
       {...other}

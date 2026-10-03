@@ -13,8 +13,6 @@ import { ReactHookForm } from './react-hook-form';
 import { ComponentHero } from '../../component-hero';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function FormValidationView() {
   const [debug, setDebug] = useState(true);
 

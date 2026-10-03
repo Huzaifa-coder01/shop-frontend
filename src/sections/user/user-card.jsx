@@ -16,8 +16,6 @@ import { AvatarShape } from 'src/assets/illustrations';
 import { Image } from 'src/components/image';
 import { SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function UserCard({ user }) {
   return (
     <Card sx={{ textAlign: 'center' }}>

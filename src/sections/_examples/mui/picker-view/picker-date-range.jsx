@@ -10,8 +10,6 @@ import { useDateRangePicker, CustomDateRangePicker } from 'src/components/custom
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function PickerDateRange() {
   const rangeInputPicker = useDateRangePicker(dayjs(), dayjs());
 

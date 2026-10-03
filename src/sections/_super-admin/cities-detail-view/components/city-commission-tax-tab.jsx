@@ -21,18 +21,13 @@ import { Label } from 'src/components/label';
 
 import { COMMISSION_VERTICALS, PLATFORM_COMMISSION, fPct } from '../../cities-view/cities-config';
 
-// ----------------------------------------------------------------------
-
 const LICENSE_WARNING_DAYS = 60;
 
 const pct = { endAdornment: <InputAdornment position="end">%</InputAdornment> };
 const usd = { startAdornment: <InputAdornment position="start">$</InputAdornment> };
 
-// An empty override field means "inherit the platform rate"
 const toFieldValue = (value) => (value == null ? '' : String(value));
 const toStoredValue = (value) => (value === '' || value == null ? null : Number(value));
-
-// ----------------------------------------------------------------------
 
 export function CityCommissionTaxTab({ city, country, canManage, onSaveCommission, onSaveTax }) {
   const [commission, setCommission] = useState({});

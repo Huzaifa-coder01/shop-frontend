@@ -11,16 +11,9 @@ import DialogTitle from '@mui/material/DialogTitle';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 
-// ----------------------------------------------------------------------
-
 const TIMEZONE_OPTIONS = ['Asia/Karachi', 'Asia/Dubai', 'Asia/Riyadh', 'Asia/Qatar', 'Europe/Istanbul', 'Europe/London'];
 
 const EMPTY_CITY = { name: '', countryId: '', region: '', timezone: 'Asia/Karachi', lat: '', lng: '' };
-
-// ----------------------------------------------------------------------
-// A new city always starts as Planned with an empty launch checklist —
-// going live is a separate, deliberate action.
-// ----------------------------------------------------------------------
 
 export function CityQuickForm({ open, currentCity, countries, existingNames = [], onClose, onSave }) {
   const isEdit = Boolean(currentCity);

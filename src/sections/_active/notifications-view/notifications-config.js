@@ -1,21 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow/Disputes/Compliance/Audit Log: dense off,
-// sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// Per the SRS glossary: "Comms Template – A reusable push notification or
-// in-app announcement template with variable placeholders (e.g. amount,
-// group name), managed by an admin." This module is the template
-// library (CRUD), not the send/broadcast log — sending a broadcast off an
-// Active template is a row/detail action here, not a separate module.
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
+export const ENABLE_SORTING = false;
 
 export const TEMPLATE_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -48,8 +35,6 @@ export const CATEGORY_OPTIONS = [
   { value: 'System Alert', label: 'System Alert' },
 ];
 
-// ----------------------------------------------------------------------
-
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
   { id: 'id', label: 'Template ID', width: 130 },
@@ -61,8 +46,6 @@ export const TABLE_HEAD = [
   { id: 'updatedAt', label: 'Updated' },
   { id: 'action', label: 'Actions', width: 160 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const NOTIFICATION_FILTER_FIELDS = [
   createFilterField.status({
@@ -92,12 +75,9 @@ export const NOTIFICATION_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = NOTIFICATION_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
-
-// ----------------------------------------------------------------------
 
 export const TEMPLATE_PLACEHOLDER_REGEX = /{{\s*[\w.]+\s*}}/g;

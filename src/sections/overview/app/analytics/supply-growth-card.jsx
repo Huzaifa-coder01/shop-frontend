@@ -15,11 +15,6 @@ import { Iconify } from 'src/components/iconify';
 import { AppModuleLink } from '../app-module-link';
 import { SUPPLY_GROWTH } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// Supply is the other half of a marketplace. Each tile links to the
-// module that owns that side of it, so a number leads somewhere.
-// ----------------------------------------------------------------------
-
 const TILES = [
   { key: 'owners', label: 'Owners', icon: 'solar:users-group-rounded-bold', color: 'primary', href: paths.superAdminDashboard.propertyOwners },
   { key: 'listings', label: 'Listings', icon: 'solar:home-2-bold', color: 'success', href: paths.superAdminDashboard.propertyOwners },

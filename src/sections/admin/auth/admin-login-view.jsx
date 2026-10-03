@@ -30,8 +30,6 @@ import { Media, AppLogo, GoldDivider } from 'src/components/shop/common';
 import { DEMO_ADMIN_CREDENTIALS } from 'src/data/mock-admins';
 import { useAdminSession } from 'src/features/admin/use-admin-session';
 
-// ----------------------------------------------------------------------
-
 const LoginSchema = zod.object({
   email: zod.string().trim().min(1, 'Email is required').email('Enter a valid email address'),
   password: zod.string().min(1, 'Password is required'),
@@ -85,7 +83,6 @@ export function AdminLoginView() {
       </Helmet>
 
       <Box sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 1fr', lg: '1.1fr 1fr' }, bgcolor: 'background.default' }}>
-        {/* Brand panel */}
         <Box sx={{ position: 'relative', display: { xs: 'none', md: 'block' }, bgcolor: 'primary.darker', overflow: 'hidden' }}>
           <Media src="/assets/images/shop/hero/hero-white-dupatta.jpg" alt="" ratio="auto" sx={{ position: 'absolute', inset: 0, '& img': { objectPosition: '50% 25%' } }} />
           <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(48,12,19,0.35) 0%, rgba(48,12,19,0.92) 70%)' }} />
@@ -110,7 +107,6 @@ export function AdminLoginView() {
           </Stack>
         </Box>
 
-        {/* Form panel */}
         <Stack justifyContent="center" alignItems="center" sx={{ px: { xs: 2.5, sm: 6 }, py: 6 }}>
           <Box sx={{ width: 1, maxWidth: 420 }}>
             <Box sx={{ display: { md: 'none' }, mb: 4 }}>
@@ -158,7 +154,6 @@ export function AdminLoginView() {
               </Stack>
             </Form>
 
-            {/* Mock mode helper — remove once real authentication is connected */}
             <Alert
               severity="info"
               icon={<Iconify icon="solar:key-minimalistic-square-bold-duotone" />}

@@ -5,8 +5,6 @@ import { useGetPosts } from 'src/actions/blog';
 
 import { PostListHomeView } from 'src/sections/blog/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Post list - ${CONFIG.site.name}` };
 
 export default function Page() {

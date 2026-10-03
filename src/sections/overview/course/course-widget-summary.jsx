@@ -10,8 +10,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { SvgColor } from 'src/components/svg-color';
 
-// ----------------------------------------------------------------------
-
 export function CourseWidgetSummary({ sx, icon, title, total, currency, color = 'warning', helperText, helperColor, loading, ...other }) {
   const theme = useTheme();
 

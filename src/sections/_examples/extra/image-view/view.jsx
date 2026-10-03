@@ -12,13 +12,9 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const RATIO = ['4/3', '3/4', '6/4', '4/6', '16/9', '9/16', '21/9', '9/21', '1/1'];
 
 const IMAGES = RATIO.map((ratio, index) => ({ ratio, url: _mock.image.cover(index + 1) }));
-
-// ----------------------------------------------------------------------
 
 export function ImageView() {
   const DEMO = [

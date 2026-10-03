@@ -18,8 +18,6 @@ import { fDisplayDate } from 'src/utils/format-time';
 
 import { COUPON_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 function formatDiscount(row) {
   if (row.discountType === 'Percentage') return `${row.discountValue}% off`;
   if (row.discountType === 'Fixed Amount') return `${fCurrency(row.discountValue)} off`;

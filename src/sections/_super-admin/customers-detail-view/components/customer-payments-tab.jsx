@@ -17,8 +17,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { PAYMENT_STATUS } from '../../customers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const STATUS_COLOR = {
   [PAYMENT_STATUS.PAID]: 'success',
   [PAYMENT_STATUS.PENDING]: 'warning',
@@ -62,8 +60,6 @@ const TABLE_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 export function CustomerPaymentsTab({ payments = [] }) {
   if (!payments.length) {
     return (
@@ -82,7 +78,6 @@ export function CustomerPaymentsTab({ payments = [] }) {
           <TableBody>
             {payments.map((payment) => (
               <TableRow key={payment._id} hover>
-                {/* Payment Reference */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Stack direction="row" spacing={1.5} alignItems="center">
                     <Box
@@ -115,7 +110,6 @@ export function CustomerPaymentsTab({ payments = [] }) {
                   </Stack>
                 </TableCell>
 
-                {/* Booking */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <Iconify icon="solar:calendar-mark-bold" width={18} sx={{ color: 'text.disabled' }} />
@@ -131,7 +125,6 @@ export function CustomerPaymentsTab({ payments = [] }) {
                   </Stack>
                 </TableCell>
 
-                {/* Amount */}
                 <TableCell
                   align="right"
                   sx={{
@@ -142,7 +135,6 @@ export function CustomerPaymentsTab({ payments = [] }) {
                   £{Number(payment.amount || 0).toLocaleString()}
                 </TableCell>
 
-                {/* Payment Method */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <Iconify icon="solar:card-bold" width={18} sx={{ color: 'text.disabled' }} />
@@ -151,10 +143,8 @@ export function CustomerPaymentsTab({ payments = [] }) {
                   </Stack>
                 </TableCell>
 
-                {/* Date */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>{payment.date ? fDisplayDateTime(payment.date) : 'N/A'}</TableCell>
 
-                {/* Status */}
                 <TableCell>
                   <Label variant="soft" color={STATUS_COLOR[payment.status] || 'default'}>
                     {STATUS_LABEL[payment.status] || payment.status || 'N/A'}

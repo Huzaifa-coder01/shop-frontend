@@ -6,12 +6,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CourseWidgetSummary } from 'src/sections/overview/course/course-widget-summary';
 
-// ----------------------------------------------------------------------
-// Shared summary strip. Each tab passes the three or four numbers that
-// matter for its own surface; the layout and icon set stay identical so
-// the module reads as one screen across tabs.
-// ----------------------------------------------------------------------
-
 const ICON_BY_KIND = {
   folder: 'ic-folder',
   dashboard: 'ic-dashboard',

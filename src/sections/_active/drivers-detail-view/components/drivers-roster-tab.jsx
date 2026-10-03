@@ -21,18 +21,12 @@ import { DRIVER_STATUS } from '../../drivers-view/mocks/mock-data';
 
 import { DRIVER_STATUS_DIALOG_OPTIONS, DriversStatusDialog } from './drivers-status-dialog';
 
-// ----------------------------------------------------------------------
-
 export function DriversRosterTab({ owner }) {
   const [drivers, setDrivers] = useState(owner?.drivers || []);
 
   const statusDialog = useBoolean();
 
   const [selectedDriver, setSelectedDriver] = useState(null);
-
-  // --------------------------------------------------------------------
-  // SUSPEND / REINSTATE
-  // --------------------------------------------------------------------
 
   const handleOpenStatusDialog = (driver) => {
     setSelectedDriver(driver);
@@ -66,10 +60,6 @@ export function DriversRosterTab({ owner }) {
     );
   };
 
-  // --------------------------------------------------------------------
-  // QUICK APPROVAL
-  // --------------------------------------------------------------------
-
   const handleApprove = (driverId) => {
     setDrivers((current) =>
       current.map((driver) =>
@@ -90,10 +80,6 @@ export function DriversRosterTab({ owner }) {
     );
   };
 
-  // --------------------------------------------------------------------
-  // SUMMARY
-  // --------------------------------------------------------------------
-
   const pending = drivers.filter((driver) => driver.status === DRIVER_STATUS.PENDING);
 
   const approved = drivers.filter((driver) => driver.status === DRIVER_STATUS.ACTIVE);
@@ -102,9 +88,6 @@ export function DriversRosterTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* SUMMARY */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
@@ -161,8 +144,6 @@ export function DriversRosterTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function DriverBlock({ driver, onApprove, onOpenStatusDialog }) {
   const approval = driver?.approval || {};
 
@@ -175,7 +156,6 @@ function DriverBlock({ driver, onApprove, onOpenStatusDialog }) {
   return (
     <Box sx={{ p: 2.5 }}>
       <Grid container spacing={3}>
-        {/* DRIVER */}
 
         <Grid xs={12} md={4}>
           <Stack direction="row" spacing={2} alignItems="flex-start">
@@ -252,8 +232,6 @@ function DriverBlock({ driver, onApprove, onOpenStatusDialog }) {
           )}
         </Grid>
 
-        {/* APPROVAL CHECKS */}
-
         <Grid xs={12} md={5}>
           <Stack spacing={1.5}>
             <CheckRow
@@ -290,8 +268,6 @@ function DriverBlock({ driver, onApprove, onOpenStatusDialog }) {
             </Box>
           )}
         </Grid>
-
-        {/* DOCUMENTS + ACTIONS */}
 
         <Grid xs={12} md={3}>
           <Box
@@ -370,8 +346,6 @@ DriverBlock.propTypes = {
   onOpenStatusDialog: PropTypes.func.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function CheckRow({ icon, title, status, primary, secondary, avatar }) {
   return (
     <Stack direction="row" spacing={1.5} alignItems="center">
@@ -441,8 +415,6 @@ CheckRow.propTypes = {
   avatar: PropTypes.string,
 };
 
-// ----------------------------------------------------------------------
-
 function SummaryTile({ label, value, icon, color }) {
   return (
     <Card sx={{ p: 2.5, height: '100%' }}>
@@ -486,8 +458,6 @@ SummaryTile.propTypes = {
   icon: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

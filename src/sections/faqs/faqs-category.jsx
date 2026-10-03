@@ -14,8 +14,6 @@ import { maxLine } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const CATEGORIES = [
   {
     label: 'Managing your account',
@@ -44,8 +42,6 @@ const CATEGORIES = [
     href: '#',
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function FaqsCategory() {
   const nav = useBoolean();
@@ -133,8 +129,6 @@ function CardDesktop({ category }) {
     </Paper>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function CardMobile({ category }) {
   return (

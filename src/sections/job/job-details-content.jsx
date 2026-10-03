@@ -13,8 +13,6 @@ import { fCurrency } from 'src/utils/format-number';
 import { Iconify } from 'src/components/iconify';
 import { Markdown } from 'src/components/markdown';
 
-// ----------------------------------------------------------------------
-
 export function JobDetailsContent({ job }) {
   const renderContent = (
     <Card sx={{ p: 3, gap: 3, display: 'flex', flexDirection: 'column' }}>

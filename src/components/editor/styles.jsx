@@ -5,8 +5,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { editorClasses } from './classes';
 
-// ----------------------------------------------------------------------
-
 const MARGIN = '0.75em';
 
 export const StyledRoot = styled(Stack, {
@@ -17,22 +15,13 @@ export const StyledRoot = styled(Stack, {
   border: `solid 1px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.2)}`,
   scrollbarWidth: 'thin',
   scrollbarColor: `${varAlpha(theme.vars.palette.text.disabledChannel, 0.4)} ${varAlpha(theme.vars.palette.text.disabledChannel, 0.08)}`,
-  /**
-   * State: error
-   */
   ...(error && {
     border: `solid 1px ${theme.vars.palette.error.main}`,
   }),
-  /**
-   * State: disabled
-   */
   ...(disabled && {
     opacity: 0.48,
     pointerEvents: 'none',
   }),
-  /**
-   * State: fullScreen
-   */
   ...(fullScreen && {
     top: 16,
     left: 16,
@@ -43,9 +32,6 @@ export const StyledRoot = styled(Stack, {
     height: `calc(100% - ${32}px)`,
     backgroundColor: theme.vars.palette.background.default,
   }),
-  /**
-   * Placeholder
-   */
   [`& .${editorClasses.content.placeholder}`]: {
     '&:first-of-type::before': {
       ...theme.typography.body2,
@@ -56,9 +42,6 @@ export const StyledRoot = styled(Stack, {
       color: theme.vars.palette.text.disabled,
     },
   },
-  /**
-   * Content
-   */
   [`& .${editorClasses.content.root}`]: {
     display: 'flex',
     flex: '1 1 auto',
@@ -80,9 +63,6 @@ export const StyledRoot = styled(Stack, {
         outline: 'none',
         padding: theme.spacing(0, 2),
       },
-      /**
-       * Heading & Paragraph
-       */
       h1: { ...theme.typography.h1, marginTop: 40, marginBottom: 8 },
       h2: { ...theme.typography.h2, marginTop: 40, marginBottom: 8 },
       h3: { ...theme.typography.h3, marginTop: 24, marginBottom: 8 },
@@ -91,15 +71,9 @@ export const StyledRoot = styled(Stack, {
       h6: { ...theme.typography.h6, marginTop: 24, marginBottom: 8 },
       p: { ...theme.typography.body1, marginBottom: '1.25rem' },
       [`& .${editorClasses.content.heading}`]: {},
-      /**
-       * Link
-       */
       [`& .${editorClasses.content.link}`]: {
         color: theme.vars.palette.primary.main,
       },
-      /**
-       * Hr Divider
-       */
       [`& .${editorClasses.content.hr}`]: {
         flexShrink: 0,
         borderWidth: 0,
@@ -110,17 +84,13 @@ export const StyledRoot = styled(Stack, {
         borderBottomWidth: 'thin',
         borderColor: theme.vars.palette.divider,
       },
-      /**
-       * Image
-       */ [`& .${editorClasses.content.image}`]: {
+ [`& .${editorClasses.content.image}`]: {
         width: '100%',
         height: 'auto',
         maxWidth: '100%',
         margin: 'auto auto 1.25em',
       },
-      /**
-       * List
-       */ [`& .${editorClasses.content.bulletList}`]: {
+ [`& .${editorClasses.content.bulletList}`]: {
         paddingLeft: 16,
         listStyleType: 'disc',
       },
@@ -131,9 +101,6 @@ export const StyledRoot = styled(Stack, {
         lineHeight: 2,
         '& > p': { margin: 0, display: 'inline-block' },
       },
-      /**
-       * Blockquote
-       */
       [`& .${editorClasses.content.blockquote}`]: {
         lineHeight: 1.5,
         fontSize: '1.5em',
@@ -162,9 +129,6 @@ export const StyledRoot = styled(Stack, {
           color: theme.vars.palette.text.disabled,
         },
       },
-      /**
-       * Code inline
-       */
       [`& .${editorClasses.content.codeInline}`]: {
         padding: theme.spacing(0.25, 0.5),
         color: theme.vars.palette.text.secondary,
@@ -172,9 +136,6 @@ export const StyledRoot = styled(Stack, {
         borderRadius: theme.shape.borderRadius / 2,
         backgroundColor: varAlpha(theme.vars.palette.grey['500Channel'], 0.2),
       },
-      /**
-       * Code block
-       */
       [`& .${editorClasses.content.codeBlock}`]: {
         position: 'relative',
         '& pre': {

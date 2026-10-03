@@ -3,8 +3,6 @@ import Portal from '@mui/material/Portal';
 
 import { AnimateLogo1 } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function SplashScreen({ portal = true, sx, ...other }) {
   const content = (
     <Box sx={{ overflow: 'hidden' }}>

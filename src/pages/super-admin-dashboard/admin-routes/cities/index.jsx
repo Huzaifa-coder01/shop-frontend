@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CitiesListView } from 'src/sections/_super-admin/cities-view/cities-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Cities & Zones - ${CONFIG.site.name}` };
 
 export default function Page() {

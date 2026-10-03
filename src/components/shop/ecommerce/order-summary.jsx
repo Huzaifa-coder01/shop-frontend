@@ -17,8 +17,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { useValidateCouponMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 function SummaryRow({ label, value, emphasis, color }) {
   return (
     <Stack direction="row" justifyContent="space-between" alignItems="baseline">

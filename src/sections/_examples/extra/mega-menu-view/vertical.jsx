@@ -10,8 +10,6 @@ import { MegaMenuVertical } from 'src/components/mega-menu';
 
 import { navItems1 } from './data';
 
-// ----------------------------------------------------------------------
-
 export function DemoMegaMenuVertical() {
   return (
     <Stack direction="row" spacing={3} sx={{ height: 640, width: 1 }}>

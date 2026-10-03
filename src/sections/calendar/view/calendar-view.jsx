@@ -1,4 +1,4 @@
-import Calendar from '@fullcalendar/react'; // => request placed at the top
+import Calendar from '@fullcalendar/react';
 
 import { useEffect } from 'react';
 import listPlugin from '@fullcalendar/list';
@@ -34,8 +34,6 @@ import { CalendarToolbar } from '../calendar-toolbar';
 import { CalendarFilters } from '../calendar-filters';
 import { CalendarFiltersResult } from '../calendar-filters-result';
 
-// ----------------------------------------------------------------------
-
 export function CalendarView() {
   const theme = useTheme();
 
@@ -53,10 +51,8 @@ export function CalendarView() {
 
   const {
     calendarRef,
-    //
     view,
     date,
-    //
     onDatePrev,
     onDateNext,
     onDateToday,
@@ -66,14 +62,11 @@ export function CalendarView() {
     onClickEvent,
     onResizeEvent,
     onInitialView,
-    //
     openForm,
     onOpenForm,
     onCloseForm,
-    //
     selectEventId,
     selectedRange,
-    //
     onClickEventInFilters,
   } = useCalendar();
 

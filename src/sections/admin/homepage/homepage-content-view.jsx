@@ -30,8 +30,6 @@ import { useReorderHomepageMutation, useUpdateHomepageSectionMutation } from 'sr
 import { summarizeSection } from './section-fields';
 import { SectionEditorDialog } from './section-editor-dialog';
 
-// ----------------------------------------------------------------------
-
 function SectionPreviewDialog({ section, sections = [], data, onClose }) {
   return (
     <Dialog fullScreen open={!!section} onClose={onClose}>
@@ -163,7 +161,6 @@ export function HomepageContentView() {
           </Box>
         </Stack>
 
-        {/* Live preview (desktop only) */}
         <Card sx={{ ...adminCardSx, display: { xs: 'none', xl: 'block' }, position: 'sticky', top: 88, overflow: 'hidden' }}>
           <Stack
             direction="row"

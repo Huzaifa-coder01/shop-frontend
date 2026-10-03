@@ -8,8 +8,6 @@ import { useRouter } from 'src/routes/hooks';
 
 import { JobItem } from './job-item';
 
-// ----------------------------------------------------------------------
-
 export function JobList({ jobs }) {
   const router = useRouter();
 

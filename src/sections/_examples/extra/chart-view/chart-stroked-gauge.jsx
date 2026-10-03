@@ -4,8 +4,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function ChartStrokedGauge({ chart }) {
   const theme = useTheme();
 

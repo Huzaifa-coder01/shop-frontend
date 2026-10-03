@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock admin/internal users — the people who operate this dashboard
-// (as opposed to platform customers, who live in User Management).
-// ----------------------------------------------------------------------
-
 export const ADMIN_USERS_DUMMY_DATA = [
   {
     id: 'ADM-1001',

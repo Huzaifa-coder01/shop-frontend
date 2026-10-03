@@ -7,8 +7,6 @@ import { ContactMap } from '../contact-map';
 import { ContactHero } from '../contact-hero';
 import { ContactForm } from '../contact-form';
 
-// ----------------------------------------------------------------------
-
 export function ContactView() {
   return (
     <>

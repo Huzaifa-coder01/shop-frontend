@@ -18,16 +18,12 @@ import { Form, Field } from 'src/components/hook-form';
 
 import { resetPassword } from 'src/auth/context/supabase';
 
-// ----------------------------------------------------------------------
-
 export const ResetPasswordSchema = zod.object({
   email: zod
     .string()
     .min(1, { message: 'Email is required!' })
     .email({ message: 'Email must be a valid email address!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function SupabaseResetPasswordView() {
   const router = useRouter();

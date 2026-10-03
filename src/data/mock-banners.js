@@ -1,5 +1,3 @@
-// Seed promotional banners (GET /banners).
-
 export const MOCK_BANNERS = [
   {
     id: 'banner-eid',

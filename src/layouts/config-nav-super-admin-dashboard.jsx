@@ -2,10 +2,6 @@ import { paths } from 'src/routes/paths';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
-// const icon = (name) => <SvgColor src={`${CONFIG.site.basePath}/assets/icons/navbar/${name}.svg`} />;
-
 const icon = (name) => <Iconify icon={name} />;
 
 const ICONS = {
@@ -44,8 +40,6 @@ const ICONS = {
   backups: icon('solar:cloud-storage-bold-duotone'),
 };
 
-// ----------------------------------------------------------------------
-
 export const navDataSuperAdmin = [
   {
     subheader: 'CONTROL',
@@ -61,7 +55,6 @@ export const navDataSuperAdmin = [
       { title: 'Commission Master', path: paths.superAdminDashboard.commission, icon: ICONS.commission },
       { title: 'Payout Authority', path: paths.superAdminDashboard.payout, icon: ICONS.payout },
       { title: 'Reconciliation', path: paths.superAdminDashboard.reconciliation, icon: ICONS.reconciliation },
-      // { title: 'Car Owner & Drivers ', path: paths.superAdminDashboard.drivers, icon: ICONS.cars },
     ],
   },
   {
@@ -74,39 +67,4 @@ export const navDataSuperAdmin = [
       { title: 'Backups', path: paths.superAdminDashboard.backups, icon: ICONS.backups },
     ],
   },
-  // {
-  //   subheader: 'Platform',
-  //   items: [
-  //     // { title: 'Payment Failures & Refunds', path: paths.superAdminDashboard.paymentFailuresRefunds, icon: ICONS.paymentFailures },
-  //     { title: 'Notifications', path: paths.superAdminDashboard.notifications, icon: ICONS.notifications },
-  //     // { title: 'Admin Users', path: paths.superAdminDashboard.adminUsers, icon: ICONS.admins },
-  //     // {
-  //     //   title: 'Fees & Revenue',
-  //     //   path: paths.superAdminDashboard.feesRevenue.root,
-  //     //   icon: ICONS.revenue,
-  //     //   children: [
-  //     //     { title: 'Fee Configuration', path: paths.superAdminDashboard.feesRevenue.feeConfiguration },
-  //     //     { title: 'Revenue Reports', path: paths.superAdminDashboard.feesRevenue.revenueReports },
-  //     //     { title: 'Payout', path: paths.superAdminDashboard.feesRevenue.payout },
-  //     //   ],
-  //     // },
-
-  //     // TEMPORARY REMOVED UNTIL WE GET THE CURRENCY MANAGEMENT FEATURE ----------------------
-  //     // { title: 'Currency', path: paths.superAdminDashboard.currency, icon: ICONS.currency },
-
-  //     // { title: 'Sample', path: paths.superAdminDashboard.sample, icon: ICONS.sample },
-  //     {
-  //       title: 'Content',
-  //       path: paths.superAdminDashboard.settings.root,
-  //       icon: ICONS.content,
-  //       children: [
-  //         { title: "Faq's", path: paths.superAdminDashboard.settings.faqs },
-  //         // { title: 'Support', path: paths.superAdminDashboard.settings.support },
-  //         { title: 'Terms of Service', path: paths.superAdminDashboard.settings.terms },
-  //         { title: 'Privacy Policy', path: paths.superAdminDashboard.settings.privacy },
-  //         { title: 'About Us', path: paths.superAdminDashboard.settings.about },
-  //       ],
-  //     },
-  //   ],
-  // },
 ];

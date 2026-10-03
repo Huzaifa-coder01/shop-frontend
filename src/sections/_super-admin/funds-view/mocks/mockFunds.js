@@ -1,11 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock funds — group savings goals, each with an ongoing contribution
-// ledger and any formal "Fund Request" asks. `auditLog` is derived from
-// each record's own contributions/requests/status timestamps (see
-// buildAuditLog below) instead of being hand-written, so the activity
-// timeline always lines up with what actually happened on the fund.
-// ----------------------------------------------------------------------
-
 function contribution({ userId, name, amount, timestamp }) {
   return { userId, name, avatarUrl: '', amount, timestamp };
 }
@@ -30,8 +22,6 @@ function seededRandomBelow(seed, max) {
   const normalized = (Math.abs(Math.sin(hash)) * 10000) % 1;
   return Math.floor(normalized * max);
 }
-
-// ----------------------------------------------------------------------
 
 const RAW_FUNDS = [
   {
@@ -565,8 +555,6 @@ const RAW_FUNDS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 function buildAuditLog(fund) {
   const events = [{ action: `Fund created by ${fund.createdByName}`, actor: fund.createdByName, timestamp: fund.createdAt }];
 
@@ -603,18 +591,10 @@ function buildAuditLog(fund) {
   return events;
 }
 
-// ----------------------------------------------------------------------
-
 export const MOCK_FUNDS = RAW_FUNDS.map((fund) => ({
   ...fund,
-  // Fund Mode = an ongoing shared savings goal with follow-up Fund
-  // Requests; Instant Mode = a single one-off collection with none. See
-  // the SRS glossary's "Request" (Instant Mode) vs "Fund" (Fund Mode).
   mode: fund.fundRequests.length > 0 ? 'Fund' : 'Instant',
   currentAmount: fund.contributions.reduce((sum, entry) => sum + entry.amount, 0),
-  // Mock-only: what's currently available on the linked card right now,
-  // distinct from lifetime `currentAmount` contributed — always below
-  // the goal.
   activeBalance: seededRandomBelow(fund.id, fund.goalAmount),
   auditLog: buildAuditLog(fund),
 }));

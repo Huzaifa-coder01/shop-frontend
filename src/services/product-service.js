@@ -1,10 +1,5 @@
 import { ApiError, notFound, mockRequest } from './api';
 
-// ----------------------------------------------------------------------
-// Products
-// GET /products · GET /products/:id · POST /products · PUT /products/:id · DELETE /products/:id
-// ----------------------------------------------------------------------
-
 const nextId = (products) => products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
 
 const assertUniqueSku = (products, sku, ignoreId) => {
@@ -12,7 +7,6 @@ const assertUniqueSku = (products, sku, ignoreId) => {
   if (clash) throw new ApiError(`SKU "${sku}" is already used by "${clash.name}".`, 409);
 };
 
-// A product's main collection should also list the product
 const syncCollection = (db, product) => {
   const collection = product.collection && db.collections.find((c) => c.id === product.collection);
   if (collection && !collection.productIds.some((pid) => String(pid) === String(product.id))) collection.productIds.unshift(product.id);

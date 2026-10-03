@@ -39,8 +39,6 @@ import {
   useReorderCollectionsMutation,
 } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const CollectionSchema = zod.object({
   name: zod.string().trim().min(2, 'Collection name is required'),
   slug: zod

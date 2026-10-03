@@ -5,8 +5,6 @@ import RadioGroup from '@mui/material/RadioGroup';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-// ----------------------------------------------------------------------
-
 export function ControlPanel({ variantKey, selectVariant, onChangeVariant, sx, ...other }) {
   return (
     <Stack

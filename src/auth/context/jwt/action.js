@@ -3,8 +3,6 @@ import axios, { endpoints } from 'src/utils/axios';
 import { setSession } from './utils';
 import { JWT_STORAGE_KEY } from './constant';
 
-// ----------------------------------------------------------------------
-
 export async function signInWithPassword({ email, password }) {
   try {
     const params = { email, password };
@@ -23,8 +21,6 @@ export async function signInWithPassword({ email, password }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signUp({ email, password, firstName, lastName }) {
   const params = {
@@ -49,8 +45,6 @@ export async function signUp({ email, password, firstName, lastName }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signOut() {
   try {

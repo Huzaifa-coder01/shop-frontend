@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { OrderDetailsView } from 'src/sections/admin/orders';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Order Details | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

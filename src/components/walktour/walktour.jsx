@@ -6,8 +6,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { WalktourTooltip } from './walktour-tooltip';
 
-// ----------------------------------------------------------------------
-
 export function Walktour({
   locale,
   continuous = true,

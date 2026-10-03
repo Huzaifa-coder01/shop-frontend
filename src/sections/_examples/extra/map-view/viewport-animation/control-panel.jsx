@@ -4,8 +4,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 export function ControlPanel({ data, selectedCity, onSelectCity }) {
   return (
     <StyledControlPanel>

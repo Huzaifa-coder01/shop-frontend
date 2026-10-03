@@ -7,8 +7,6 @@ import Typography from '@mui/material/Typography';
 import { Iconify } from 'src/components/iconify';
 import { Map, MapPopup, MapMarker, MapControl } from 'src/components/map';
 
-// ----------------------------------------------------------------------
-
 export function ContactMap({ contacts }) {
   const theme = useTheme();
 

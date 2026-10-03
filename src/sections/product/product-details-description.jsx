@@ -1,7 +1,5 @@
 import { Markdown } from 'src/components/markdown';
 
-// ----------------------------------------------------------------------
-
 export function ProductDetailsDescription({ description }) {
   return (
     <Markdown

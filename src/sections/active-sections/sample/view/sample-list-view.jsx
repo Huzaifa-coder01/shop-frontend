@@ -27,8 +27,6 @@ import { DevicesTableFiltersResult } from '../sample-table-filters-result';
 import { DevicesTableRow } from '../sample-table-row';
 import { DevicesTableToolbar } from '../sample-table-toolbar';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'serial', label: 'Sr No.' },
   { id: 'name', label: 'Name' },
@@ -37,8 +35,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status' },
   { id: 'action', label: 'Action', width: 100 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function SampleListView() {
   let count = 0;
@@ -224,7 +220,6 @@ export function SampleListView() {
                       emptyRows={emptyRows(table.page, table.rowsPerPage, dataFiltered.length)}
                     />
 
-                    {/* <TableNoData notFound={notFound} /> */}
                   </TableBody>
                 </Table>
               )}

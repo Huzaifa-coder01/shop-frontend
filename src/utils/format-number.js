@@ -1,15 +1,11 @@
 import { formatNumberLocale } from 'src/locales';
 
-// ----------------------------------------------------------------------
-
 const DEFAULT_LOCALE = { code: 'en-US', currency: 'USD' };
 
 function processInput(inputValue) {
   if (inputValue == null || Number.isNaN(inputValue)) return null;
   return Number(inputValue);
 }
-
-// ----------------------------------------------------------------------
 
 export function fNumber(inputValue, options) {
   const locale = formatNumberLocale() || DEFAULT_LOCALE;
@@ -25,8 +21,6 @@ export function fNumber(inputValue, options) {
 
   return fm;
 }
-
-// ----------------------------------------------------------------------
 
 export function fCurrency(inputValue, options) {
   const locale = formatNumberLocale() || DEFAULT_LOCALE;
@@ -45,8 +39,6 @@ export function fCurrency(inputValue, options) {
   return fm;
 }
 
-// ----------------------------------------------------------------------
-
 export function fPercent(inputValue, options) {
   const locale = formatNumberLocale() || DEFAULT_LOCALE;
 
@@ -63,8 +55,6 @@ export function fPercent(inputValue, options) {
   return fm;
 }
 
-// ----------------------------------------------------------------------
-
 export function fShortenNumber(inputValue, options) {
   const locale = formatNumberLocale() || DEFAULT_LOCALE;
 
@@ -79,8 +69,6 @@ export function fShortenNumber(inputValue, options) {
 
   return fm.replace(/[A-Z]/g, (match) => match.toLowerCase());
 }
-
-// ----------------------------------------------------------------------
 
 export function fData(inputValue) {
   const number = processInput(inputValue);

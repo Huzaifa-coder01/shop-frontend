@@ -4,8 +4,6 @@ import { NavSectionHorizontal } from 'src/components/nav-section';
 
 import { NAV_ITEMS } from './data';
 
-// ----------------------------------------------------------------------
-
 export function NavHorizontal() {
   return (
     <Paper

@@ -16,8 +16,6 @@ import dayjs from 'dayjs';
 
 import { AUDIENCE_SEGMENT_OPTIONS, BANNER_LINK_TYPE_OPTIONS, BANNER_PLACEMENT_OPTIONS, BANNER_STATUS_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_BANNER = {
   title: '',
   subtitle: '',

@@ -10,8 +10,6 @@ import { Image } from '../image';
 import { Iconify } from '../iconify';
 import { RejectionFiles } from './components/rejection-files';
 
-// ----------------------------------------------------------------------
-
 export function UploadAvatar({ sx, error, value, disabled, helperText, ...other }) {
   const { getRootProps, getInputProps, isDragActive, isDragReject, fileRejections } = useDropzone({
     multiple: false,

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { FundsListView } from 'src/sections/_super-admin/funds-view/funds-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Properties - ${CONFIG.site.name}` };
 
 export default function Page() {

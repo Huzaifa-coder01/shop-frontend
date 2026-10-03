@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------------
-// THE REGISTER
-//
-// One row per job or policy, whatever kind it is. Each adapter maps its
-// source record onto the shared shape the table and the detail modal
-// read, and keeps `raw` so the modal can show the type-specific detail
-// without every type needing its own column.
-// ----------------------------------------------------------------------
-
 import { DRILL_STALE_DAYS, getDaysSince, isOverdue } from '../backups-config';
 import {
   cloneEnvironment,
@@ -26,11 +17,8 @@ import {
   runSchedule,
 } from './mock-data';
 
-// ----------------------------------------------------------------------
-
 const row = (fields) => ({ scope: '—', sizeGb: null, cadence: null, action: null, ...fields });
 
-// --- 1. backup schedules ---
 function scheduleRows() {
   return getSchedules().map((schedule) => {
     const overdue = isOverdue(schedule);
@@ -53,7 +41,6 @@ function scheduleRows() {
   });
 }
 
-// --- 2. the copies those schedules produced, plus on-demand ones ---
 function copyRows() {
   return getCopies().map((copy) => {
     const failed = copy.lastResult === 'Failed';
@@ -76,7 +63,6 @@ function copyRows() {
   });
 }
 
-// --- 2. point-in-time restore, a capability rather than a job ---
 function pitrRow() {
   const pitr = getPitr();
 
@@ -97,7 +83,6 @@ function pitrRow() {
   });
 }
 
-// --- 3. platform data exports ---
 function exportRows() {
   return getExports().map((item) => {
     const stale = getDaysSince(item.lastRunAt) > 30;
@@ -120,7 +105,6 @@ function exportRows() {
   });
 }
 
-// --- 4. retention and archival policy ---
 function policyRows() {
   return getPolicies().map((policy) =>
     row({
@@ -140,10 +124,8 @@ function policyRows() {
   );
 }
 
-// --- 5, 6. disaster recovery and deleted record recovery ---
 function recoveryRows() {
   return getRecovery().map((item) => {
-    // Deleted-record recovery reports what is recoverable, not a drill
     if (item.id === 'DR-03') {
       return row({
         id: item.id,
@@ -182,7 +164,6 @@ function recoveryRows() {
   });
 }
 
-// --- 7. bulk import and migration ---
 function migrationRows() {
   return getMigrations().map((item) => {
     const partial = item.rowsFailed > 0;
@@ -204,7 +185,6 @@ function migrationRows() {
   });
 }
 
-// --- 8. environment clones ---
 function environmentRows() {
   return getEnvironments().map((item) => {
     const stale = getDaysSince(item.lastRunAt) > 14;
@@ -230,11 +210,6 @@ function environmentRows() {
 export function getBackupItems() {
   return [...scheduleRows(), pitrRow(), ...copyRows(), ...exportRows(), ...policyRows(), ...recoveryRows(), ...migrationRows(), ...environmentRows()];
 }
-
-// ----------------------------------------------------------------------
-// One entry point for the row action, so neither the list nor the modal
-// needs to know which group a record came from.
-// ----------------------------------------------------------------------
 
 export function runBackupAction(item, actor = 'Super Admin') {
   if (item.action === 'run') {

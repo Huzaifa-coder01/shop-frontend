@@ -9,8 +9,6 @@ import { useActiveLink } from 'src/routes/hooks/use-active-link';
 import { NavItem } from './nav-item';
 import { NavLi, NavUl, navSectionClasses } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data, render, depth, slotProps, enabledRootRedirect }) {
   const pathname = usePathname();
 
@@ -38,21 +36,17 @@ export function NavList({ data, render, depth, slotProps, enabledRootRedirect })
   const renderNavItem = (
     <NavItem
       render={render}
-      // slots
       path={data.path}
       icon={data.icon}
       title={data.title}
       info={data.info}
       caption={data.caption}
-      // state
       depth={depth}
       open={openMenu}
       hasChild={!!data.children}
       enabledRootRedirect={enabledRootRedirect}
       externalLink={isExternalLink(data.path)}
-      // styles
       slotProps={depth === 1 ? slotProps?.rootItem : slotProps?.subItem}
-      // actions
       onClick={handleToggleMenu}
     />
   );
@@ -105,8 +99,6 @@ export function NavList({ data, render, depth, slotProps, enabledRootRedirect })
 
   return <NavLi disabled={data.disabled}>{renderNavItem}</NavLi>;
 }
-
-// ----------------------------------------------------------------------
 
 function NavSubList({ data, render, depth, slotProps, enabledRootRedirect }) {
   return (

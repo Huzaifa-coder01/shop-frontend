@@ -3,8 +3,6 @@ import Skeleton from '@mui/material/Skeleton';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function MailNavItemSkeleton({ amount = 6, sx, ...other }) {
   return [...Array(amount)].map((_, index) => (
     <Stack
@@ -21,8 +19,6 @@ export function MailNavItemSkeleton({ amount = 6, sx, ...other }) {
     </Stack>
   ));
 }
-
-// ----------------------------------------------------------------------
 
 export function MailItemSkeleton({ amount = 6, sx, ...other }) {
   return [...Array(amount)].map((_, index) => (

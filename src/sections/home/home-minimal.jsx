@@ -15,8 +15,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { CircleSvg, FloatLine, FloatPlusIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeMinimal({ sx, ...other }) {
   const renderLines = (
     <>
@@ -129,8 +127,6 @@ export function HomeMinimal({ sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const ITEMS = [
   {

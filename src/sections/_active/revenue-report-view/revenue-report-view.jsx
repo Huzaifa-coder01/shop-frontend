@@ -29,8 +29,6 @@ import {
   getRevenueOverTimeData,
 } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const RANGE_OPTIONS = [
   { value: 7, label: 'Last 7 days' },
   { value: 30, label: 'Last 30 days' },
@@ -136,7 +134,6 @@ export function RevenueReportView() {
             </>
           )}
 
-          {/* <ExportReportButton /> */}
           <ExportSingleReportButton />
         </Stack>
       </Box>

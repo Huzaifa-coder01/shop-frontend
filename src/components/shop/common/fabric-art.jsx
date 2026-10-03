@@ -2,12 +2,6 @@ import { memo, useId } from 'react';
 
 import Box from '@mui/material/Box';
 
-// ----------------------------------------------------------------------
-// Generated fabric "photography" placeholder: a printed-textile pattern with a
-// soft drape overlay. Used whenever a product/banner has no uploaded image.
-// artwork: { base: '#hex', accent: '#hex', motif: 'floral' | 'paisley' | 'damask' | 'buti' | 'geometric' | 'stripes' }
-// ----------------------------------------------------------------------
-
 const TILE = 60;
 
 const PETALS = [0, 72, 144, 216, 288];

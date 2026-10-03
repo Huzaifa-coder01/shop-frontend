@@ -10,8 +10,6 @@ import { carouselClasses } from '../classes';
 import { CarouselSlide } from './carousel-slide';
 import { StyledRoot, StyledContainer } from '../carousel';
 
-// ----------------------------------------------------------------------
-
 export const CarouselThumbs = forwardRef(({ children, slotProps, options, sx, ...other }, ref) => {
   const axis = options?.axis ?? 'x';
 
@@ -65,8 +63,6 @@ export const CarouselThumbs = forwardRef(({ children, slotProps, options, sx, ..
   );
 });
 
-// ----------------------------------------------------------------------
-
 export function CarouselThumb({ sx, src, index, selected, ...other }) {
   return (
     <ButtonBase
@@ -106,8 +102,6 @@ export function CarouselThumb({ sx, src, index, selected, ...other }) {
     </ButtonBase>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function useMaskStyle(axis) {
   const theme = useTheme();

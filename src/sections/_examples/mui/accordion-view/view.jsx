@@ -16,8 +16,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const _accordions = [...Array(4)].map((_, index) => ({
   id: _mock.id(index),
   value: `panel${index + 1}`,
@@ -25,8 +23,6 @@ const _accordions = [...Array(4)].map((_, index) => ({
   subHeading: _mock.postTitle(index),
   detail: _mock.description(index),
 }));
-
-// ----------------------------------------------------------------------
 
 export function AccordionView() {
   const [controlled, setControlled] = useState(false);

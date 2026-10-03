@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export const megaMenuClasses = {
   horizontal: {
     root: 'mega__menu__desktop__horizontal',

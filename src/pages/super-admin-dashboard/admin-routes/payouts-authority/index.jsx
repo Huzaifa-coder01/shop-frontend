@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { PayoutListView } from 'src/sections/_super-admin/payouts-authority-view/payouts-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Payout Authority - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -8,8 +8,6 @@ import Typography from '@mui/material/Typography';
 import { Iconify } from 'src/components/iconify';
 import { Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export function Stepper({ steps, activeStep }) {
   return (
     <MuiStepper activeStep={activeStep} alternativeLabel sx={{ mb: 5 }}>
@@ -47,8 +45,6 @@ export function Stepper({ steps, activeStep }) {
     </MuiStepper>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function StepOne() {
   return (

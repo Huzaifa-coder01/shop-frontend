@@ -13,8 +13,6 @@ import { RejectionFiles } from './components/rejection-files';
 import { MultiFilePreview } from './components/preview-multi-file';
 import { DeleteButton, SingleFilePreview } from './components/preview-single-file';
 
-// ----------------------------------------------------------------------
-
 export function Upload({
   sx,
   value,
@@ -97,11 +95,9 @@ export function Upload({
       >
         <input {...getInputProps()} />
 
-        {/* Single file */}
         {hasFile ? <SingleFilePreview file={value} /> : <UploadPlaceholder />}
       </Box>
 
-      {/* Single file */}
       {hasFile && <DeleteButton onClick={onDelete} />}
 
       {helperText && (
@@ -112,7 +108,6 @@ export function Upload({
 
       <RejectionFiles files={fileRejections} />
 
-      {/* Multi files */}
       {renderMultiPreview}
     </Box>
   );

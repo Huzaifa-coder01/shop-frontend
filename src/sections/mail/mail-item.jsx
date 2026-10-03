@@ -7,8 +7,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { fToNow } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function MailItem({ mail, selected, sx, ...other }) {
   return (
     <Box component="li" sx={{ display: 'flex' }}>

@@ -12,8 +12,6 @@ import { SearchNotFound } from 'src/components/search-not-found';
 
 import { PaymentCardItem } from './payment-card-item';
 
-// ----------------------------------------------------------------------
-
 export function PaymentCardListDialog({ open, list, onClose, selected, onSelect }) {
   const [searchCard, setSearchCard] = useState('');
 

@@ -7,8 +7,6 @@ import { FaqsList } from '../faqs-list';
 import { FaqsForm } from '../faqs-form';
 import { FaqsCategory } from '../faqs-category';
 
-// ----------------------------------------------------------------------
-
 export function FaqsView() {
   return (
     <>

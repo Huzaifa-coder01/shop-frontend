@@ -29,8 +29,6 @@ import { useAdminSession } from 'src/features/admin/use-admin-session';
 
 import { ADMIN_SIDEBAR_WIDTH } from './admin-sidebar';
 
-// ----------------------------------------------------------------------
-
 export function AdminHeader({ onOpenNav, badges }) {
   const router = useRouter();
   const { user, signOut } = useAdminSession();

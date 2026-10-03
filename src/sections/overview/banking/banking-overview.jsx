@@ -14,8 +14,6 @@ import { Iconify } from 'src/components/iconify';
 import { Chart, useChart } from 'src/components/chart';
 import { CustomTabs } from 'src/components/custom-tabs';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   {
     value: 'income',
@@ -32,8 +30,6 @@ const TABS = [
     chart: { series: [{ data: [10, 41, 35, 51, 49, 62, 69, 91, 148] }] },
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function BankingOverview({ sx, ...other }) {
   const theme = useTheme();

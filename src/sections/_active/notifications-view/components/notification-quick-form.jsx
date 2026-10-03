@@ -16,8 +16,6 @@ import { Form, Field } from 'src/components/hook-form';
 
 import { CATEGORY_OPTIONS, CHANNEL_OPTIONS, TEMPLATE_STATUS_OPTIONS } from '../notifications-config';
 
-// ----------------------------------------------------------------------
-
 export const NotificationQuickFormSchema = zod.object({
   name: zod.string().min(1, { message: 'Template name is required!' }),
   channel: zod.string().min(1, { message: 'Channel is required!' }),
@@ -36,13 +34,6 @@ const EMPTY_VALUES = {
   status: 'Draft',
 };
 
-// ----------------------------------------------------------------------
-// Single modal for both creating and editing a comms template.
-// `currentTemplate` being null/undefined means "create" mode. No comms
-// templates API exists yet, so `onSave` is called with the form data
-// directly and the list view holds the (mock) data locally, rather than
-// wiring an RTK mutation to an endpoint that doesn't exist.
-// ----------------------------------------------------------------------
 export function NotificationQuickForm({ currentTemplate, open, onClose, onSave }) {
   const isEdit = Boolean(currentTemplate);
 

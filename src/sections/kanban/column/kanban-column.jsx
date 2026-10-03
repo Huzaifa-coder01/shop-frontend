@@ -12,8 +12,6 @@ import ColumnBase from './column-base';
 import { KanbanTaskAdd } from '../components/kanban-task-add';
 import { KanbanColumnToolBar } from './kanban-column-toolbar';
 
-// ----------------------------------------------------------------------
-
 export function KanbanColumn({ children, column, tasks, disabled, sx }) {
   const openAddTask = useBoolean();
 
@@ -111,7 +109,5 @@ export function KanbanColumn({ children, column, tasks, disabled, sx }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 const animateLayoutChanges = (args) => defaultAnimateLayoutChanges({ ...args, wasDragging: true });

@@ -12,8 +12,6 @@ import { FullScreenDialog } from './full-screen-dialog';
 import { TransitionsDialog } from './transitions-dialog';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function DialogView() {
   return (
     <>

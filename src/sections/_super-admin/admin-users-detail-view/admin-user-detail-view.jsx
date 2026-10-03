@@ -39,8 +39,6 @@ import { AdminOverviewTab } from './components/admin-overview-tab';
 import { AdminPerformanceTab } from './components/admin-performance-tab';
 import { AdminPermissionsTab } from './components/admin-permissions-tab';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'overview', label: 'Overview', icon: 'solar:user-id-bold' },
   { value: 'permissions', label: 'Permissions', icon: 'solar:shield-user-bold' },
@@ -50,11 +48,6 @@ const TABS = [
 ];
 
 const ACTION_LABEL = Object.fromEntries(PERMISSION_ACTIONS.map((action) => [action.value, action.label]));
-
-// ----------------------------------------------------------------------
-// Administrator detail page. Reads and writes the same mock store as the
-// list page, so changes made in either place stay in step.
-// ----------------------------------------------------------------------
 
 const AdminUserDetailView = () => {
   const { id } = useParams();
@@ -118,8 +111,6 @@ const AdminUserDetailView = () => {
     },
     [currentAdmin, refresh]
   );
-
-  // ---------------- account actions ----------------
 
   const handleSaveUser = useCallback(
     ({ tempPassword, ...data }, { currentUser }) => {
@@ -201,8 +192,6 @@ const AdminUserDetailView = () => {
     });
   }, [admin, raiseApproval]);
 
-  // ---------------- temporary access ----------------
-
   const handleExtendAccess = useCallback(
     (days) => {
       const from = admin.accessExpiresAt && dayjs(admin.accessExpiresAt).isAfter(dayjs()) ? dayjs(admin.accessExpiresAt) : dayjs();
@@ -244,8 +233,6 @@ const AdminUserDetailView = () => {
     });
   }, [admin, apply]);
 
-  // ---------------- permissions ----------------
-
   const handleSaveLimits = useCallback(
     ({ refund, payout }) => {
       const current = admin.approvalLimits;
@@ -277,7 +264,6 @@ const AdminUserDetailView = () => {
       const key = permissionKey(module, action);
       const overrides = { ...(admin.overrides || {}) };
 
-      // Matching the role again just drops the override
       if (granted === hasPermission(role?.permissions, module, action)) delete overrides[key];
       else overrides[key] = granted;
 
@@ -306,8 +292,6 @@ const AdminUserDetailView = () => {
     apply({ overrides: {} }, { action: 'Reset all permissions to role defaults', target: admin.name, severity: 'High' });
     toast.success('Custom permissions cleared');
   }, [admin, apply]);
-
-  // ---------------- derived data ----------------
 
   const adminActivity = useMemo(() => activity.filter((event) => event.adminId === id), [activity, id]);
 

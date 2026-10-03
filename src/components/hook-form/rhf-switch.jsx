@@ -8,8 +8,6 @@ import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-// ----------------------------------------------------------------------
-
 export function RHFSwitch({ name, helperText, label, slotProps, ...other }) {
   const { control } = useFormContext();
 
@@ -51,8 +49,6 @@ export function RHFSwitch({ name, helperText, label, slotProps, ...other }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RHFMultiSwitch({ name, label, options, helperText, slotProps, ...other }) {
   const { control } = useFormContext();

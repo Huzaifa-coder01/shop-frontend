@@ -1,19 +1,7 @@
-// ----------------------------------------------------------------------
-// Dynamic commission experiments. Each record is a live test of one
-// commission rate against the rule that would otherwise apply, run on a
-// slice of a segment or a city.
-//
-// The control rate on each experiment is the rate `resolveCommission`
-// returns for that scope today, so an experiment never contradicts the
-// rule it is testing against.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const daysFromNow = (value) => new Date(Date.now() + value * DAY).toISOString();
-
-// ----------------------------------------------------------------------
 
 export const COMMISSION_EXPERIMENTS = [
   {
@@ -163,10 +151,6 @@ export const COMMISSION_EXPERIMENTS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-
 let experiments = [...COMMISSION_EXPERIMENTS];
 
 export const getExperiments = () => experiments;
@@ -197,7 +181,6 @@ export function resumeExperiment(experimentId) {
   return experiments;
 }
 
-// Concluding records which side won, judged on total commission earned
 export function concludeExperiment(experimentId, actor = 'Super Admin') {
   experiments = experiments.map((experiment) => {
     if (experiment.id !== experimentId) return experiment;

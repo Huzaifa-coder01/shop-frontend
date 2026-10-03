@@ -4,11 +4,6 @@ import { MOCK_ADMINS } from 'src/data/mock-admins';
 
 import { ApiError } from './api';
 
-// ----------------------------------------------------------------------
-// Admin authentication — POST /admin/auth/login
-// Returns a user object compatible with the existing Redux `user` slice.
-// ----------------------------------------------------------------------
-
 export const SHOP_ADMIN_PERMISSION = 'shop-admin';
 
 const wait = (ms) =>

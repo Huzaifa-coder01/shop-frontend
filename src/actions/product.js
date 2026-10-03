@@ -3,15 +3,11 @@ import { useMemo } from 'react';
 
 import { fetcher, endpoints } from 'src/utils/axios';
 
-// ----------------------------------------------------------------------
-
 const swrOptions = {
   revalidateIfStale: false,
   revalidateOnFocus: false,
   revalidateOnReconnect: false,
 };
-
-// ----------------------------------------------------------------------
 
 export function useGetProducts() {
   const url = endpoints.product.list;
@@ -32,8 +28,6 @@ export function useGetProducts() {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export function useGetProduct(productId) {
   const url = productId ? [endpoints.product.details, { params: { productId } }] : '';
 
@@ -51,8 +45,6 @@ export function useGetProduct(productId) {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useSearchProducts(query) {
   const url = query ? [endpoints.product.search, { params: { query } }] : '';

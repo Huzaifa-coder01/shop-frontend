@@ -23,8 +23,6 @@ import { fDisplayDateTime, fToNow } from 'src/utils/format-time';
 import { STATUS_COLOR } from '../payouts-config';
 import { PayoutMemberTable } from './payout-member-table';
 
-// ----------------------------------------------------------------------
-
 function SectionCard({ title, children }) {
   return (
     <Box>
@@ -48,8 +46,6 @@ function InfoRow({ label, value }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function PayoutDetailModal({ payout, open, onClose }) {
   const flagDialog = useBoolean();

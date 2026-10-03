@@ -31,8 +31,6 @@ import { TableHeadCustom, TableNoData, TablePaginationCustom, useTable } from 's
 import { ERROR_SEVERITIES, SEVERITY_COLOR, fCount, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { ERROR_LOGS } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'expand', label: '', width: 56 },
   { id: 'severity', label: 'Severity', minWidth: 110 },
@@ -90,8 +88,6 @@ function matchesFilters(row, state, severity) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
 
 function ErrorRow({ row }) {
   const expanded = useBoolean();
@@ -187,8 +183,6 @@ function ErrorRow({ row }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function ErrorLogSection() {
   const table = useTable({ defaultRowsPerPage: 10, defaultDense: true });
   const filters = useSetState(DEFAULT_FILTERS);
@@ -246,7 +240,6 @@ export function ErrorLogSection() {
     [severity, table]
   );
 
-  // The chips above the table: every filter that is not at its default
   const activeFilters = useMemo(
     () =>
       FILTER_FIELDS.filter((field) => (field.key === 'search' ? Boolean(filters.state.search) : filters.state[field.key] !== 'all')).map((field) => ({

@@ -22,8 +22,6 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { ColorPicker } from 'src/components/color-utils';
 
-// ----------------------------------------------------------------------
-
 export function ProductFilters({ open, onOpen, onClose, canReset, filters, options }) {
   const marksLabel = [...Array(21)].map((_, index) => {
     const value = index * 10;
@@ -243,8 +241,6 @@ export function ProductFilters({ open, onOpen, onClose, canReset, filters, optio
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function InputRange({ type, value, onFilters }) {
   const min = value[0];

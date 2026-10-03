@@ -1,8 +1,6 @@
 import SvgIcon from '@mui/material/SvgIcon';
 import ButtonBase from '@mui/material/ButtonBase';
 
-// ----------------------------------------------------------------------
-
 export function ToolbarItem({ sx, icon, label, active, disabled, ...other }) {
   return (
     <ButtonBase

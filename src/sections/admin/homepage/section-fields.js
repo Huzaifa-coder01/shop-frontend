@@ -1,11 +1,5 @@
 import { PRODUCT_RAIL_SOURCES } from 'src/features/homepage/section-types';
 
-// ----------------------------------------------------------------------
-// Editable fields per CMS section type.
-// kind: text | multiline | lines | link | select | switch | number | image | badges
-// `options` may be a key resolved at runtime ('collections' | 'banners').
-// ----------------------------------------------------------------------
-
 const heading = [
   { name: 'heading', label: 'Heading', required: true },
   { name: 'subheading', label: 'Subheading', kind: 'multiline' },
@@ -59,7 +53,6 @@ export const SECTION_FIELDS = {
   ],
 };
 
-/** One-line summary shown on the section card */
 export function summarizeSection(section, { collections = [], banners = [] } = {}) {
   const c = section.content ?? {};
   switch (section.type) {

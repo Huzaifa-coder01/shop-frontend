@@ -7,8 +7,6 @@ import { CONFIG } from 'src/config-global';
 
 import { BackgroundShape } from './background-shape';
 
-// ----------------------------------------------------------------------
-
 function OrderCompleteIllustration({ hideBackground, sx, ...other }) {
   const theme = useTheme();
 

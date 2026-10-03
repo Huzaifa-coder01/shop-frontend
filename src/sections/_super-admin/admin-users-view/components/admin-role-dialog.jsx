@@ -17,17 +17,9 @@ import { DEPARTMENTS, PERMISSION_ACTIONS, TOTAL_PERMISSIONS, countPermissions, s
 
 import { PermissionMatrix } from './permission-matrix';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_ROLE = { name: '', department: '', description: '', permissions: {} };
 
 const ALL_ACTIONS = PERMISSION_ACTIONS.map((action) => action.value);
-
-// ----------------------------------------------------------------------
-// Role builder. `currentRole` with an `id` edits that role; without one
-// (e.g. a duplicate or a template) it pre-fills a new role. System roles
-// open read-only.
-// ----------------------------------------------------------------------
 
 export function AdminRoleDialog({ open, currentRole, templates = [], existingNames = [], onClose, onSave }) {
   const isEdit = Boolean(currentRole?.id);
@@ -57,7 +49,6 @@ export function AdminRoleDialog({ open, currentRole, templates = [], existingNam
   const trimmedName = values.name.trim();
   const permissionCount = countPermissions(values.permissions);
 
-  // `existingNames` excludes the role being edited
   const isDuplicateName = existingNames.some((name) => name.toLowerCase() === trimmedName.toLowerCase());
 
   const nameError = submitted && (!trimmedName || isDuplicateName);

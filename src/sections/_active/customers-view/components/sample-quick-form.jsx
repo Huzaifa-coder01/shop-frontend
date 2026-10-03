@@ -18,8 +18,6 @@ import { Form, Field } from 'src/components/hook-form';
 import { useAddSampleMutation, useUpdateSampleMutation } from 'src/store/Reducer/sample-api';
 import { SAMPLE_STATUS_OPTIONS } from '../customer-config';
 
-// ----------------------------------------------------------------------
-
 export const SampleQuickFormSchema = zod.object({
   name: zod.string().min(1, { message: 'Name is required!' }),
   balance: zod.number({ invalid_type_error: 'Balance must be a number!' }).min(0, { message: 'Balance cannot be negative!' }),
@@ -28,10 +26,6 @@ export const SampleQuickFormSchema = zod.object({
 
 const EMPTY_VALUES = { name: '', balance: 0, status: 'active' };
 
-// ----------------------------------------------------------------------
-// Single modal for both creating and editing a sample. `currentSample`
-// being null/undefined means "create" mode; passing a row means "edit".
-// ----------------------------------------------------------------------
 export function SampleQuickForm({ currentSample, open, onClose }) {
   const isEdit = Boolean(currentSample);
 

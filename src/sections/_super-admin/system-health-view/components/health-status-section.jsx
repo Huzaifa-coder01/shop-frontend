@@ -37,8 +37,6 @@ import {
 } from '../system-health-config';
 import { LATENCY_SERIES, SERVICES, getAlerts } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Service', minWidth: 220 },
   { id: 'group', label: 'Layer', minWidth: 110 },
@@ -94,8 +92,6 @@ function LayerCard({ group, services }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function HealthStatusSection() {
   const theme = useTheme();

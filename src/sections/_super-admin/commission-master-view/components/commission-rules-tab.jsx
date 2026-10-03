@@ -32,8 +32,6 @@ import { CommissionRuleFormDialog } from './commission-master-form';
 import { CommissionMasterStatsCards } from './commission-master-stats-cards';
 import { CommissionRuleTableRow } from './commission-master-table-row';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'scope', label: 'Applies to', minWidth: 240 },
   { id: 'value', label: 'Rate', minWidth: 110 },
@@ -52,11 +50,6 @@ const HISTORY_HEAD = [
   { id: 'at', label: 'Recorded', minWidth: 170 },
   { id: 'note', label: 'Reason', minWidth: 220 },
 ];
-
-// ----------------------------------------------------------------------
-// Shows which rule actually wins for a given booking. Owner beats city,
-// city beats category, category beats global.
-// ----------------------------------------------------------------------
 
 function RateResolver({ rules }) {
   const cities = useMemo(() => getCities(), []);
@@ -114,8 +107,6 @@ function RateResolver({ rules }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function CommissionRulesTab() {
   const formDialog = useBoolean();
@@ -215,7 +206,6 @@ export function CommissionRulesTab() {
   const liveCount = rules.filter((rule) => getRuleStatus(rule) === 'Active').length;
   const scheduledCount = rules.filter((rule) => getRuleStatus(rule) === 'Scheduled').length;
 
-  // The rate everything falls back to when nothing more specific applies
   const globalRule = rules.find((rule) => rule.scopeType === 'global' && getRuleStatus(rule) === 'Active');
 
   const kpis = [

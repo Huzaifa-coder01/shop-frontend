@@ -9,8 +9,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const formatNumber = (value) => new Intl.NumberFormat('en-US').format(value);
 
 const formatCurrency = (value) =>
@@ -28,11 +26,8 @@ const formatValue = (item) => {
   return formatNumber(item.total);
 };
 
-// ----------------------------------------------------------------------
-
 export function AppKpiCard({ item }) {
   const isPositive = item.percent >= 0;
-  // Counts with no period-over-period figure simply omit the trend chip
   const hasTrend = item.percent != null;
 
   // `href` is optional. Given one, the whole card becomes the way through
@@ -80,7 +75,6 @@ export function AppKpiCard({ item }) {
               />
             )}
 
-            {/* Names the destination, so the card says where it leads */}
             {isLinked && item.moduleLabel && (
               <Typography className="kpi-go" variant="caption" color="text.secondary" sx={{ opacity: 0, transition: (theme) => theme.transitions.create('opacity') }}>
                 {item.moduleLabel} →

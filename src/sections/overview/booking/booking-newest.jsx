@@ -10,8 +10,6 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function BookingNewest({ title, subheader, list, sx, ...other }) {
   const carousel = useCarousel({
     align: 'start',

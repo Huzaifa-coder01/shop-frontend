@@ -23,8 +23,6 @@ import { Label } from 'src/components/label';
 import { toast } from 'src/components/snackbar';
 import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const NewUserSchema = zod.object({
   avatarUrl: schemaHelper.file({
     message: { required_error: 'Avatar is required!' },
@@ -44,12 +42,9 @@ export const NewUserSchema = zod.object({
   city: zod.string().min(1, { message: 'City is required!' }),
   role: zod.string().min(1, { message: 'Role is required!' }),
   zipCode: zod.string().min(1, { message: 'Zip code is required!' }),
-  // Not required
   status: zod.string(),
   isVerified: zod.boolean(),
 });
-
-// ----------------------------------------------------------------------
 
 export function UserNewEditForm({ currentUser }) {
   const router = useRouter();

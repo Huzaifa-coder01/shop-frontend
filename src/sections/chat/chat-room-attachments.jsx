@@ -10,8 +10,6 @@ import { FileThumbnail } from 'src/components/file-thumbnail';
 
 import { CollapseButton } from './styles';
 
-// ----------------------------------------------------------------------
-
 export function ChatRoomAttachments({ attachments }) {
   const collapse = useBoolean(true);
 

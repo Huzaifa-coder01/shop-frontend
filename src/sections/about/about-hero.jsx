@@ -8,8 +8,6 @@ import { CONFIG } from 'src/config-global';
 
 import { varFade, AnimateText, MotionContainer, animateTextClasses } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function AboutHero() {
   return (
     <Box

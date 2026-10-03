@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------
-// Shop-wide constants for New Insaf Cloth House.
-// Keep option lists here so the store, filters and admin forms stay in sync.
-// ----------------------------------------------------------------------
-
 export const BRAND = {
   name: 'New Insaf Cloth House',
   shortName: 'New Insaf',
@@ -63,7 +58,6 @@ export const SORT_OPTIONS = [
 
 export const PRODUCT_STATUSES = ['Active', 'Draft'];
 
-// Derived statuses shown in admin (see getProductStatus)
 export const PRODUCT_DISPLAY_STATUSES = ['Active', 'Draft', 'Out of Stock', 'Low Stock'];
 
 export const PRODUCT_BADGES = ['New', 'Bestseller', 'Sale', 'Limited Stock'];
@@ -109,7 +103,6 @@ export const REVIEW_STATUSES = ['Pending', 'Approved', 'Rejected'];
 
 export const CUSTOMER_STATUSES = ['Active', 'Blocked'];
 
-// Shared semantic colour for every status chip in the app
 export const STATUS_COLORS = {
   Active: 'success',
   Draft: 'default',

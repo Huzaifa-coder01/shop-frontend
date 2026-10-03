@@ -9,13 +9,9 @@ import { Iconify } from 'src/components/iconify';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['standard', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const SIZES = ['small', 'medium', 'large'];
-
-// ----------------------------------------------------------------------
 
 export function ToggleButtons() {
   const [alignment, setAlignment] = useState('left');

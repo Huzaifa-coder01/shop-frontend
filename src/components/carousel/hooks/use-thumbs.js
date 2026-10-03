@@ -1,8 +1,6 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import { useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useThumbs(mainApi, options) {
   const [thumbsRef, thumbsApi] = useEmblaCarousel({
     containScroll: 'keepSnaps',

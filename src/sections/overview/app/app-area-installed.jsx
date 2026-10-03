@@ -8,8 +8,6 @@ import { fNumber, fShortenNumber } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartSelect, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function AppAreaInstalled({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

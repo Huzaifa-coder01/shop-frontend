@@ -21,8 +21,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { FEATURED_FILTER_FIELDS, FEATURED_TABLE_HEAD } from './marketing-config';
 import { MARKETING_FEATURED_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFeaturedFilters(slot, filterState) {
   if (filterState.status !== 'all' && slot.status !== filterState.status) return false;
 
@@ -44,23 +42,12 @@ function matchesFeaturedFilters(slot, filterState) {
   return true;
 }
 
-// ----------------------------------------------------------------------
-// An unassigned slot is Available; an assigned one is Reserved until its
-// run starts, Occupied while it runs, and Expired once it ends.
-// ----------------------------------------------------------------------
-
 function deriveSlotStatus(slot) {
   if (!slot.listingName) return 'Available';
   if (dayjs().isAfter(dayjs(slot.endDate))) return 'Expired';
   if (dayjs().isBefore(dayjs(slot.startDate))) return 'Reserved';
   return 'Occupied';
 }
-
-// ----------------------------------------------------------------------
-// Featured listing slots and placement control. Each row is a paid slot on
-// one app surface; admins assign a listing to it, set what it costs and
-// when it runs, and reorder the running order with the position arrows.
-// ----------------------------------------------------------------------
 
 export function MarketingFeaturedListingsListView() {
   const [slots, setSlots] = useState(MARKETING_FEATURED_DUMMY_DATA);
@@ -96,8 +83,6 @@ export function MarketingFeaturedListingsListView() {
     ];
   }, [slots]);
 
-  // Slots on the same surface compete for the same running order, so
-  // reordering and position clashes are always scoped to one surface.
   const surfaceOrder = useMemo(() => {
     const bySurface = {};
 
@@ -160,7 +145,6 @@ export function MarketingFeaturedListingsListView() {
     [editingSlot, slots]
   );
 
-  // Swaps this slot's position with its neighbour on the same surface.
   const handleMove = useCallback(
     (row, direction) => {
       const group = surfaceOrder[row.surface] || [];

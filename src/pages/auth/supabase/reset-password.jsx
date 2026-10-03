@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { SupabaseResetPasswordView } from 'src/sections/auth/supabase';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Reset password | Supabase - ${CONFIG.site.name}` };
 
 export default function Page() {

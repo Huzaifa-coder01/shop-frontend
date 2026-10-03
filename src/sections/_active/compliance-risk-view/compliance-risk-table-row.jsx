@@ -37,7 +37,6 @@ export const ComplianceRiskTableRow = memo(({ row, serialNumber, onViewRow, onSt
     { key: 'start-review', icon: 'solar:user-check-bold', tooltip: 'Start Review', color: 'info', onClick: onStartReviewRow, hidden: !canStartReview },
     { key: 'clear', icon: 'solar:check-circle-bold', tooltip: 'Clear Flag', color: 'success', onClick: onClearRow, hidden: !canActOn },
     { key: 'escalate', icon: 'solar:flag-bold', tooltip: 'Escalate', color: 'warning', onClick: onEscalateRow, hidden: !canActOn },
-    // { key: 'suspend', icon: 'solar:shield-cross-bold', tooltip: 'Suspend Account', color: 'error', onClick: onSuspendRow, hidden: !canSuspend },
   ];
 
   return (

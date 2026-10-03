@@ -11,8 +11,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { FileManagerInvitedItem } from './file-manager-invited-item';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerShareDialog({
   open,
   shared,

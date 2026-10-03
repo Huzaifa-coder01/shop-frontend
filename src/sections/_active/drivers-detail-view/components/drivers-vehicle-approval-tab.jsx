@@ -16,8 +16,6 @@ import { DOCUMENT_STATUS_COLOR, VEHICLE_STATUS_COLOR } from '../../drivers-view/
 
 import { DOCUMENT_STATUS, getCategoryRule, VEHICLE_STATUS } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function DriversVehicleApprovalTab({ owner }) {
   const queue = (owner?.vehicles || []).filter((vehicle) => vehicle.status === VEHICLE_STATUS.PENDING || vehicle.status === VEHICLE_STATUS.CHANGES_REQUESTED || vehicle.status === VEHICLE_STATUS.REJECTED);
 
@@ -52,8 +50,6 @@ export function DriversVehicleApprovalTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function ApprovalItem({ vehicle }) {
   const approval = vehicle?.approval || {};
 
@@ -70,7 +66,6 @@ function ApprovalItem({ vehicle }) {
   return (
     <Box sx={{ p: 3 }}>
       <Grid container spacing={3}>
-        {/* SUBMISSION */}
 
         <Grid xs={12} md={6}>
           <Card
@@ -140,8 +135,6 @@ function ApprovalItem({ vehicle }) {
             </Stack>
           </Card>
         </Grid>
-
-        {/* DOCUMENT VERIFICATION */}
 
         <Grid xs={12} md={6}>
           <Card
@@ -217,8 +210,6 @@ ApprovalItem.propTypes = {
   vehicle: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function DocumentRow({ document }) {
   return (
     <Stack direction="row" spacing={2} alignItems="center" sx={{ py: 2 }}>
@@ -266,8 +257,6 @@ DocumentRow.propTypes = {
   document: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function ReviewRow({ label, value }) {
   return (
     <Stack direction="row" justifyContent="space-between" spacing={2}>
@@ -290,8 +279,6 @@ ReviewRow.propTypes = {
   value: PropTypes.node,
 };
 
-// ----------------------------------------------------------------------
-
 function Chip({ label }) {
   return (
     <Box
@@ -311,8 +298,6 @@ function Chip({ label }) {
 Chip.propTypes = {
   label: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

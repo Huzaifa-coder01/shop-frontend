@@ -16,8 +16,6 @@ import { EmptyContent } from 'src/components/empty-content';
 import { MailItem } from './mail-item';
 import { MailItemSkeleton } from './mail-skeleton';
 
-// ----------------------------------------------------------------------
-
 export function MailList({
   empty,
   mails,

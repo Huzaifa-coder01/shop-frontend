@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCarouselDots(mainApi) {
   const [dotCount, setDotCount] = useState(0);
 

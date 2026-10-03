@@ -9,8 +9,6 @@ import { RouterLink } from 'src/routes/components';
 import { Iconify } from 'src/components/iconify';
 import { Media, FabricArt, GoldDivider } from 'src/components/shop/common';
 
-// ----------------------------------------------------------------------
-
 const SWATCHES = [
   { base: '#6B1F2B', accent: '#D4B98A', motif: 'damask' },
   { base: '#F2D7D9', accent: '#6B1F2B', motif: 'floral' },

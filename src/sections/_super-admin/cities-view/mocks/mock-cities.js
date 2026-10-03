@@ -1,21 +1,6 @@
-// ----------------------------------------------------------------------
-// Cities & Zones — countries, cities, geo-fenced zones, seasonal rules
-// and launch checklists.
-//
-// Zone polygons are percentage coordinates in a 0–100 schematic canvas
-// rather than real lat/lng rings: the project has no Mapbox token
-// (VITE_MAPBOX_API_KEY is unset), so zones are drawn as SVG over a
-// schematic city grid. Swapping in real GeoJSON later only changes the
-// renderer, not this shape.
-// ----------------------------------------------------------------------
-
 const MINUTE = 60 * 1000;
 const daysAgo = (days) => new Date(Date.now() - days * 24 * 60 * MINUTE).toISOString();
 const daysFromNow = (days) => new Date(Date.now() + days * 24 * 60 * MINUTE).toISOString();
-
-// ----------------------------------------------------------------------
-// COUNTRIES
-// ----------------------------------------------------------------------
 
 export const COUNTRIES_DUMMY_DATA = [
   {
@@ -64,14 +49,6 @@ export const COUNTRIES_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// ZONES
-// ----------------------------------------------------------------------
-// type: operating  — bookings allowed inside this fence
-//       service    — driver service area / coverage
-//       restricted — blocked area, no pickups or listings
-// ----------------------------------------------------------------------
-
 const zone = (id, name, type, polygon, extra = {}) => ({
   id,
   name,
@@ -82,10 +59,6 @@ const zone = (id, name, type, polygon, extra = {}) => ({
   notes: '',
   ...extra,
 });
-
-// ----------------------------------------------------------------------
-// LAUNCH CHECKLIST
-// ----------------------------------------------------------------------
 
 export const CHECKLIST_TEMPLATE = [
   { id: 'entity', group: 'Legal', label: 'Local entity registered', owner: 'Legal' },
@@ -102,7 +75,6 @@ export const CHECKLIST_TEMPLATE = [
   { id: 'marketing', group: 'Launch', label: 'Launch campaign approved', owner: 'Marketing' },
 ];
 
-// `doneIds` of 'all' completes every item
 const checklist = (doneIds, completedDaysAgo = 30) =>
   CHECKLIST_TEMPLATE.map((item) => {
     const done = doneIds === 'all' || doneIds.includes(item.id);
@@ -114,12 +86,6 @@ export const getReadiness = (city) => {
   if (!items.length) return 0;
   return Math.round((items.filter((item) => item.done).length / items.length) * 100);
 };
-
-// ----------------------------------------------------------------------
-// CITIES
-// ----------------------------------------------------------------------
-// commission: null on a vertical means "inherit the platform master rate".
-// ----------------------------------------------------------------------
 
 export const CITIES_DUMMY_DATA = [
   {
@@ -293,7 +259,6 @@ export const CITIES_DUMMY_DATA = [
     timezone: 'Asia/Karachi',
     coordinates: { lat: 33.6844, lng: 73.0479 },
     launchedAt: daysAgo(500),
-    // Matches the "Stays · Islamabad" city override on the Commission Master
     commission: { stays: 13, cars: null, combo: null, serviceFeePct: 4.5, bookingFee: 2, cancellationFeePct: 10 },
     tax: {
       vatRate: 16,
@@ -831,15 +796,6 @@ export const CITIES_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// PREVIOUS PERIOD
-// ----------------------------------------------------------------------
-// The same counters 30 days ago, so the KPI cards can show a real change
-// instead of a hardcoded percentage. Consistent with the timeline above:
-// Peshawar launched yesterday, so live cities went 7 -> 8 and the cities
-// still in launch went 3 -> 2.
-// ----------------------------------------------------------------------
-
 export const CITIES_PREVIOUS_PERIOD = {
   liveCities: 7,
   liveCountries: 2,
@@ -850,14 +806,6 @@ export const CITIES_PREVIOUS_PERIOD = {
   restrictedAreas: 6,
   avgCoverage: 71,
 };
-
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-// Same pattern as Admins & Roles: the list page, detail page and
-// dashboard all read and write here, so edits stay in step during a
-// session. Swap these for the cities API when it exists.
-// ----------------------------------------------------------------------
 
 let citiesStore = CITIES_DUMMY_DATA;
 let countriesStore = COUNTRIES_DUMMY_DATA;
@@ -883,15 +831,6 @@ export const saveCountries = (next) => {
 
 export const getCountryById = (id) => countriesStore.find((country) => country.id === id);
 
-// ----------------------------------------------------------------------
-// STATUS TREND
-// ----------------------------------------------------------------------
-// How many cities held each status at the end of the last N months,
-// derived from every city's own launch and pause dates rather than a
-// separate hand-written series — so the chart can never drift from the
-// cities table.
-// ----------------------------------------------------------------------
-
 const statusAt = (city, at) => {
   const launched = city.launchedAt ? new Date(city.launchedAt) : null;
   if (!launched || launched > at) return 'Planned';
@@ -908,7 +847,6 @@ export function getCityStatusTrend(months = 6) {
   const counts = { Live: [], Paused: [], Planned: [] };
 
   for (let index = months - 1; index >= 0; index -= 1) {
-    // earlier months are measured at month end, the current one as of today
     const at = index === 0 ? now : new Date(now.getFullYear(), now.getMonth() - index + 1, 0, 23, 59, 59);
 
     categories.push(at.toLocaleString('en-US', { month: 'short' }));

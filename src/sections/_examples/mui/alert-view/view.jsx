@@ -12,11 +12,7 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['info', 'success', 'warning', 'error'];
-
-// ----------------------------------------------------------------------
 
 export function AlertView() {
   const DEMO = [

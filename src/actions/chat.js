@@ -4,8 +4,6 @@ import useSWR, { mutate } from 'swr';
 import { keyBy } from 'src/utils/helper';
 import axios, { fetcher, endpoints } from 'src/utils/axios';
 
-// ----------------------------------------------------------------------
-
 const enableServer = false;
 
 const CHART_ENDPOINT = endpoints.chat;
@@ -15,8 +13,6 @@ const swrOptions = {
   revalidateOnFocus: enableServer,
   revalidateOnReconnect: enableServer,
 };
-
-// ----------------------------------------------------------------------
 
 export function useGetContacts() {
   const url = [CHART_ENDPOINT, { params: { endpoint: 'contacts' } }];
@@ -36,8 +32,6 @@ export function useGetContacts() {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useGetConversations() {
   const url = [CHART_ENDPOINT, { params: { endpoint: 'conversations' } }];
@@ -60,8 +54,6 @@ export function useGetConversations() {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export function useGetConversation(conversationId) {
   const url = conversationId
     ? [CHART_ENDPOINT, { params: { conversationId, endpoint: 'conversation' } }]
@@ -82,8 +74,6 @@ export function useGetConversation(conversationId) {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export async function sendMessage(conversationId, messageData) {
   const conversationsUrl = [CHART_ENDPOINT, { params: { endpoint: 'conversations' } }];
 
@@ -92,17 +82,11 @@ export async function sendMessage(conversationId, messageData) {
     { params: { conversationId, endpoint: 'conversation' } },
   ];
 
-  /**
-   * Work on server
-   */
   if (enableServer) {
     const data = { conversationId, messageData };
     await axios.put(CHART_ENDPOINT, data);
   }
 
-  /**
-   * Work in local
-   */
   mutate(
     conversationUrl,
     (currentData) => {
@@ -135,20 +119,12 @@ export async function sendMessage(conversationId, messageData) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export async function createConversation(conversationData) {
   const url = [CHART_ENDPOINT, { params: { endpoint: 'conversations' } }];
 
-  /**
-   * Work on server
-   */
   const data = { conversationData };
   const res = await axios.post(CHART_ENDPOINT, data);
 
-  /**
-   * Work in local
-   */
   mutate(
     url,
     (currentData) => {
@@ -164,19 +140,11 @@ export async function createConversation(conversationData) {
   return res.data;
 }
 
-// ----------------------------------------------------------------------
-
 export async function clickConversation(conversationId) {
-  /**
-   * Work on server
-   */
   if (enableServer) {
     await axios.get(CHART_ENDPOINT, { params: { conversationId, endpoint: 'mark-as-seen' } });
   }
 
-  /**
-   * Work in local
-   */
   mutate(
     [CHART_ENDPOINT, { params: { endpoint: 'conversations' } }],
     (currentData) => {

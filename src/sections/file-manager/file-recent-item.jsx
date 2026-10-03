@@ -25,8 +25,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { FileManagerShareDialog } from './file-manager-share-dialog';
 import { FileManagerFileDetails } from './file-manager-file-details';
 
-// ----------------------------------------------------------------------
-
 export function FileRecentItem({ file, onDelete, sx, ...other }) {
   const { copy } = useCopyToClipboard();
 

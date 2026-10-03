@@ -10,8 +10,6 @@ import { NavHorizontal } from './nav-horizontal';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const DEMO = [
   { name: 'Basic', component: <NavBasic /> },
   { name: 'Vertical', component: <NavVertical /> },
@@ -19,8 +17,6 @@ const DEMO = [
   { name: 'Horizontal', component: <NavHorizontal /> },
   { name: 'Data from API', component: <NavAPI /> },
 ];
-
-// ----------------------------------------------------------------------
 
 export function NavigationBarView() {
   return (

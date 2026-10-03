@@ -50,8 +50,6 @@ import { InvoiceTableRow } from '../invoice-table-row';
 import { InvoiceTableToolbar } from '../invoice-table-toolbar';
 import { InvoiceTableFiltersResult } from '../invoice-table-filters-result';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'invoiceNumber', label: 'Customer' },
   { id: 'createDate', label: 'Create' },
@@ -61,8 +59,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status' },
   { id: '' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function InvoiceListView() {
   const theme = useTheme();

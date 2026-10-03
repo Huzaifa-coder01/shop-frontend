@@ -14,8 +14,6 @@ import { Label } from 'src/components/label';
 import { Scrollbar } from 'src/components/scrollbar';
 import { fDisplayDateTime } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 const STATUS_COLORS = {
   new: 'info',
   pending: 'warning',

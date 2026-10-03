@@ -11,8 +11,6 @@ import { PlanFreeIcon, PlanStarterIcon, PlanPremiumIcon } from 'src/assets/icons
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PricingCard({ card, sx, ...other }) {
   const { subscription, price, caption, lists, labelAction } = card;
 

@@ -18,14 +18,10 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export const SKILLS = [...Array(3)].map((_, index) => ({
   label: ['Development', 'Design', 'Marketing'][index],
   value: [20, 40, 60][index],
 }));
-
-// ----------------------------------------------------------------------
 
 export function AboutWhat() {
   const theme = useTheme();

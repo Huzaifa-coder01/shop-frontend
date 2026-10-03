@@ -5,10 +5,6 @@ import { StoreLayout } from 'src/layouts/store';
 
 import { CATALOG_PAGES } from 'src/features/products/catalog-pages';
 
-// ----------------------------------------------------------------------
-// Public store — New Insaf Cloth House
-// ----------------------------------------------------------------------
-
 const HomePage = lazy(() => import('src/pages/store/home'));
 const ProductsPage = lazy(() => import('src/pages/store/products'));
 const SearchPage = lazy(() => import('src/pages/store/search'));

@@ -16,8 +16,6 @@ import { _socials } from 'src/_mock';
 import { Logo } from 'src/components/logo';
 import { SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const LINKS = [
   {
     headline: 'Minimal',
@@ -36,8 +34,6 @@ const LINKS = [
   },
   { headline: 'Contact', children: [{ name: 'support@minimals.cc', href: '#' }] },
 ];
-
-// ----------------------------------------------------------------------
 
 export function Footer({ layoutQuery, sx }) {
   const theme = useTheme();
@@ -140,8 +136,6 @@ export function Footer({ layoutQuery, sx }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function HomeFooter({ sx }) {
   return (

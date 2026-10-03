@@ -23,13 +23,9 @@ import { ChatNavAccount } from './chat-nav-account';
 import { ChatNavItemSkeleton } from './chat-skeleton';
 import { ChatNavSearchResults } from './chat-nav-search-results';
 
-// ----------------------------------------------------------------------
-
 const NAV_WIDTH = 320;
 
 const NAV_COLLAPSE_WIDTH = 96;
-
-// ----------------------------------------------------------------------
 
 export function ChatNav({ loading, contacts, conversations, collapseNav, selectedConversationId }) {
   const theme = useTheme();

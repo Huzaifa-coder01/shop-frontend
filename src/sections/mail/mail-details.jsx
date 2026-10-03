@@ -26,8 +26,6 @@ import { EmptyContent } from 'src/components/empty-content';
 import { FileThumbnail } from 'src/components/file-thumbnail';
 import { LoadingScreen } from 'src/components/loading-screen';
 
-// ----------------------------------------------------------------------
-
 export function MailDetails({ mail, renderLabel, empty, loading }) {
   const theme = useTheme();
 

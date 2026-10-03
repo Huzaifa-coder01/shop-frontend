@@ -13,12 +13,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { PERMISSION_ACTIONS, PERMISSION_MODULES, hasPermission } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-// Module × action grid. Read-only unless `onToggle` is passed.
-// When `baseline` (the role's matrix) is given, cells that differ from it
-// are highlighted as per-admin overrides: green = granted, red = revoked.
-// ----------------------------------------------------------------------
-
 export function PermissionMatrix({ matrix, baseline, onToggle, onToggleRow, disabled = false, sx }) {
   const editable = Boolean(onToggle) && !disabled;
 

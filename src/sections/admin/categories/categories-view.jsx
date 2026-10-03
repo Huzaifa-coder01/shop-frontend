@@ -40,8 +40,6 @@ import {
   useReorderCategoriesMutation,
 } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const GROUP_VALUES = { 'Suit Type': SUIT_TYPES, Fabric: FABRIC_TYPES, Season: SEASONS };
 
 const CategorySchema = zod.object({
@@ -71,7 +69,6 @@ function CategoryDialog({ open, category, existingSlugs, onClose }) {
     if (open) reset(category ? { ...EMPTY, ...category, image: category.image ?? null } : EMPTY);
   }, [open, category, reset]);
 
-  // Auto-fill the slug for new categories
   useEffect(() => {
     if (!category && name) setValue('slug', slugify(name));
   }, [name, category, setValue]);
@@ -154,7 +151,7 @@ export function CategoriesView() {
   const [deleteCategory] = useDeleteCategoryMutation();
   const [reorderCategories] = useReorderCategoriesMutation();
   const { confirm, dialog } = useConfirm();
-  const [editing, setEditing] = useState(null); // null = closed, {} = new, category = edit
+  const [editing, setEditing] = useState(null);
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -162,7 +159,7 @@ export function CategoriesView() {
   }, [query.data]);
 
   const handleReorder = async (next) => {
-    setItems(next); // optimistic
+    setItems(next);
     const result = await reorderCategories(next.map((c) => c.id));
     if (result.error) {
       toast.error(result.error.message);

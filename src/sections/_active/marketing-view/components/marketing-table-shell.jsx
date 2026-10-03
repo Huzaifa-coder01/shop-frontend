@@ -14,12 +14,6 @@ import { TableEmptyRows, TableHeadCustom, TableNoData, TablePaginationCustom } f
 
 import { ENABLE_SORTING, SHOW_DENSE_TOGGLE } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-// The status tabs / toolbar / table / pagination frame every Marketing tab
-// renders. It takes the state object returned by useMarketingTable and a
-// renderRow callback, so a tab only has to describe its own row markup.
-// ----------------------------------------------------------------------
-
 export function MarketingTableShell({ tableState, headLabel, renderRow, minWidth = 1200, emptyRowHeight = 76 }) {
   const {
     table,

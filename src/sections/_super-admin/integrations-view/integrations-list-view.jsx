@@ -22,8 +22,6 @@ import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, INTEGRATION_FILTER_FIEL
 import { IntegrationsTableRow } from './integrations-table-row';
 import { getIntegrations, revokeIntegration, runIntegrationAction } from './mocks/integrations-register';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(item, filterState) {
   if (filterState.type !== 'all' && item.type !== filterState.type) return false;
 
@@ -37,13 +35,6 @@ function matchesFilters(item, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Integrations is one register over records several modules own, so the
-// list re-reads `getIntegrations()` after every action rather than
-// holding its own copy — that way a rotation here and the same rotation
-// in System Health or Commission Master can never disagree.
-// ----------------------------------------------------------------------
 
 export function IntegrationsListView() {
   const table = useTable({ defaultOrderBy: 'name', defaultOrder: 'asc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

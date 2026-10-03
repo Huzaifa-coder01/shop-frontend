@@ -62,8 +62,6 @@ import {
 } from './mocks/mock-data';
 import { useCurrentAdmin } from './use-current-admin';
 
-// ----------------------------------------------------------------------
-
 const EXPIRY_CHECK_MS = 60 * 1000;
 
 const SYSTEM_ACTOR = { id: 'System', sessions: [] };
@@ -85,12 +83,6 @@ function matchesFilters(admin, filterState, now) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Admins & Roles. State lives here and is mirrored into the mock store so
-// the detail page and dashboard see the same edits. No admin-users-api
-// exists yet — the store functions are the seam to swap for real calls.
-// ----------------------------------------------------------------------
 
 export function AdminCustomersListView() {
   const router = useRouter();
@@ -129,15 +121,12 @@ export function AdminCustomersListView() {
     saveApprovals(approvals);
   }, [approvals]);
 
-  // Re-evaluate temporary access every minute so it lapses on its own
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), EXPIRY_CHECK_MS);
     return () => clearInterval(timer);
   }, []);
 
   const roleById = useMemo(() => Object.fromEntries(roles.map((role) => [role.id, role])), [roles]);
-
-  // ---------------- audit + maker–checker helpers ----------------
 
   const record = useCallback(
     (entry, actor = currentAdmin) => {
@@ -163,7 +152,6 @@ export function AdminCustomersListView() {
     [currentAdmin]
   );
 
-  // End the sessions of anyone whose temporary access has just lapsed
   useEffect(() => {
     const lapsed = admins.filter((admin) => admin.status === 'Active' && isAccessExpired(admin, now) && admin.sessions?.length);
     if (!lapsed.length) return;
@@ -176,8 +164,6 @@ export function AdminCustomersListView() {
       );
     });
   }, [now, admins, record, updateAdminState]);
-
-  // ---------------- filters ----------------
 
   const handleFilterChange = useCallback(
     (key, value) => {
@@ -209,7 +195,6 @@ export function AdminCustomersListView() {
     [filteredData, table.page, table.rowsPerPage]
   );
 
-  // The Super Admin can't be bulk-reassigned
   const selectableIds = useMemo(() => filteredData.filter((admin) => !roleById[admin.roleId]?.isSystem).map((admin) => admin.id), [filteredData, roleById]);
 
   const departmentCounts = useMemo(() => {
@@ -245,13 +230,9 @@ export function AdminCustomersListView() {
     return list;
   }, [filters.state, toolbarFilterFields]);
 
-  // ---------------- stats ----------------
-
   const onlineCount = useMemo(() => admins.filter(isOnline).length, [admins]);
   const pendingCount = useMemo(() => approvals.filter((request) => request.status === 'Pending').length, [approvals]);
   const temporaryCount = useMemo(() => admins.filter((admin) => admin.accessExpiresAt && !isAccessExpired(admin, now)).length, [admins, now]);
-
-  // ---------------- row actions ----------------
 
   const handleViewRow = useCallback((row) => router.push(paths.superAdminDashboard.adminUserDetails(row.id)), [router]);
 
@@ -401,8 +382,6 @@ export function AdminCustomersListView() {
     [approvals, raiseApproval]
   );
 
-  // ---------------- roles, bulk assignment, approvals ----------------
-
   const handleSaveRole = useCallback(
     (values, { isEdit, currentRole }) => {
       if (isEdit) {
@@ -464,8 +443,6 @@ export function AdminCustomersListView() {
     },
     [currentAdmin, record, updateAdminState]
   );
-
-  // ---------------- render ----------------
 
   const TABS = [
     { value: 'admins', label: 'Admins', icon: 'solar:users-group-rounded-bold' },

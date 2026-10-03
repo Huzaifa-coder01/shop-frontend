@@ -15,8 +15,6 @@ import { Label } from 'src/components/label';
 
 import { ACTIVITY_TYPE_ICON, DEPARTMENT_MAP, formatLimit, hasPermission, isAccessExpired } from '../../admin-users-view/admin-users-config';
 
-// ----------------------------------------------------------------------
-
 function Row({ icon, label, value }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
@@ -31,8 +29,6 @@ function Row({ icon, label, value }) {
 }
 
 Row.propTypes = { icon: PropTypes.string, label: PropTypes.string, value: PropTypes.node };
-
-// ----------------------------------------------------------------------
 
 function LimitRow({ label, icon, amount, canApprove }) {
   return (
@@ -58,8 +54,6 @@ function LimitRow({ label, icon, amount, canApprove }) {
 }
 
 LimitRow.propTypes = { label: PropTypes.string, icon: PropTypes.string, amount: PropTypes.number, canApprove: PropTypes.bool };
-
-// ----------------------------------------------------------------------
 
 export function AdminOverviewTab({
   admin,

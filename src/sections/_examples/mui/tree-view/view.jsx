@@ -9,8 +9,6 @@ import { ComponentBlock } from '../../component-block';
 import { BasicRichTree, BasicSimpleTree } from './basic';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function TreeView() {
   const DEMO = [
     {

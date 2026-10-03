@@ -35,8 +35,6 @@ export const UpdatePasswordSchema = zod
     path: ['confirmPassword'],
   });
 
-// ----------------------------------------------------------------------
-
 export function SupabaseUpdatePasswordView() {
   const router = useRouter();
 

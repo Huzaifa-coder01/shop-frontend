@@ -1,9 +1,5 @@
 import { notFound, mockRequest } from './api';
 
-// ----------------------------------------------------------------------
-// Homepage CMS — GET /homepage · PATCH /homepage/sections/:id · PUT /homepage/order
-// ----------------------------------------------------------------------
-
 const touch = (db) => {
   db.homepage.updatedAt = new Date().toISOString();
   return db.homepage;
@@ -23,7 +19,6 @@ export const homepageService = {
       { write: true }
     ),
 
-  /** ids: body section ids in their new order */
   reorder: (ids) =>
     mockRequest(
       (db) => {
@@ -34,10 +29,6 @@ export const homepageService = {
       { write: true }
     ),
 };
-
-// ----------------------------------------------------------------------
-// Settings — GET /settings · PATCH /settings/:group
-// ----------------------------------------------------------------------
 
 export const settingsService = {
   get: () => mockRequest((db) => db.settings),

@@ -16,8 +16,6 @@ import { Label } from 'src/components/label';
 
 import { useMockedUser } from 'src/auth/hooks';
 
-// ----------------------------------------------------------------------
-
 export function NavUpgrade({ sx, ...other }) {
   const { user } = useMockedUser();
 
@@ -70,8 +68,6 @@ export function NavUpgrade({ sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function UpgradeBlock({ sx, ...other }) {
   return (

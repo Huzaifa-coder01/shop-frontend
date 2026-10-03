@@ -7,8 +7,6 @@ import { _mock } from 'src/_mock';
 
 import { getVariant } from '../get-variant';
 
-// ----------------------------------------------------------------------
-
 export function ContainerView({ selectVariant, sx, ...other }) {
   const isKenburns = selectVariant.includes('kenburns');
 

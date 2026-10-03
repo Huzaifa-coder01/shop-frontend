@@ -6,8 +6,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function WalletTableToolbar({ filters, onSearchChange }) {
   return (
     <Stack

@@ -12,8 +12,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const labels = {
   0.5: 'Useless',
   1: 'Useless+',
@@ -34,8 +32,6 @@ const customIcons = {
   4: { icon: <Iconify icon="ic:round-sentiment-satisfied" />, label: 'Satisfied' },
   5: { icon: <Iconify icon="ic:round-sentiment-very-satisfied" />, label: 'Very Satisfied' },
 };
-
-// ----------------------------------------------------------------------
 
 export function RatingView() {
   const [value, setValue] = useState(2);
@@ -180,8 +176,6 @@ export function RatingView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function IconContainer(props) {
   const { value, ...other } = props;

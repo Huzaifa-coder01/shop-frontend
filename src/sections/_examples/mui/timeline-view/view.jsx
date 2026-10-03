@@ -77,8 +77,6 @@ const TIMELINES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 export function TimelineView() {
   const lastItem = TIMELINES[TIMELINES.length - 1].key;
 

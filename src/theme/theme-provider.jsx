@@ -9,8 +9,6 @@ import { createTheme } from './create-theme';
 import { RTL } from './with-settings/right-to-left';
 import { schemeConfig } from './color-scheme-script';
 
-// ----------------------------------------------------------------------
-
 export function ThemeProvider({ children }) {
   const { currentLang } = useTranslate();
 

@@ -8,8 +8,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CurrencyTableRow({ row, onEdit }) {
   return (
     <TableRow hover>

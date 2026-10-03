@@ -6,8 +6,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import { UserNewEditForm } from '../user-new-edit-form';
 
-// ----------------------------------------------------------------------
-
 export function UserCreateView() {
   return (
     <DashboardContent>

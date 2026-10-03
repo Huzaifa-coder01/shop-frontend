@@ -22,14 +22,11 @@ import { Iconify } from 'src/components/iconify';
 
 import { DEPARTMENTS, STATUS_OPTIONS } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-
 function generatePassword() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$';
   return Array.from({ length: 12 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
 }
 
-// "Access Expired" is derived, never chosen
 const EDITABLE_STATUS_OPTIONS = STATUS_OPTIONS.filter((option) => option.value !== 'all' && option.value !== 'Expired');
 
 const DEFAULT_TEMPORARY_DAYS = 7;
@@ -80,13 +77,6 @@ function SectionTitle({ children }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// One dialog for creating and editing an admin — a null `currentUser`
-// means create. Permissions come from the chosen role; per-admin grants
-// and revokes live on the admin's detail page. Raising approval limits is
-// routed to maker–checker by the caller rather than applied here.
-// ----------------------------------------------------------------------
-
 export function AdminUserQuickForm({ currentUser, open, onClose, onSave, roles = [], existingEmails = [] }) {
   const isEdit = Boolean(currentUser);
   const [showPassword, setShowPassword] = useState(false);
@@ -131,7 +121,6 @@ export function AdminUserQuickForm({ currentUser, open, onClose, onSave, roles =
     if (open) reset(defaultValues);
   }, [open, defaultValues, reset]);
 
-  // Keep the role consistent with the department
   useEffect(() => {
     if (roleId && !departmentRoles.some((role) => role.id === roleId)) setValue('roleId', '');
   }, [departmentRoles, roleId, setValue]);

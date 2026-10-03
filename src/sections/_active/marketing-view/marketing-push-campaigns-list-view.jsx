@@ -21,8 +21,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { PUSH_FILTER_FIELDS, PUSH_TABLE_HEAD } from './marketing-config';
 import { MARKETING_PUSH_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesPushFilters(campaign, filterState) {
   if (filterState.status !== 'all' && campaign.status !== filterState.status) return false;
 
@@ -34,8 +32,6 @@ function matchesPushFilters(campaign, filterState) {
     if (!haystack.includes(query)) return false;
   }
 
-  // Match on whichever timestamp the campaign actually has: a sent
-  // campaign filters on its send time, a pending one on its schedule.
   const { startDate, endDate } = filterState.dateRange || {};
   const timestamp = campaign.sentAt || campaign.scheduledAt;
 
@@ -53,12 +49,6 @@ const SAVE_TOAST_BY_STATUS = {
   Scheduled: 'Campaign scheduled',
   Draft: 'Draft saved',
 };
-
-// ----------------------------------------------------------------------
-// Push notification campaigns with audience segments. A campaign is
-// composed against a segment, sent immediately or scheduled, and reports
-// delivery and open numbers once it has gone out.
-// ----------------------------------------------------------------------
 
 export function MarketingPushCampaignsListView() {
   const [campaigns, setCampaigns] = useState(MARKETING_PUSH_DUMMY_DATA);

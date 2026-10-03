@@ -1,6 +1,3 @@
-// ----------------------------------------------------------------------
-// Shared surface style for admin cards.
-
 export const adminCardSx = {
   borderRadius: 2,
   boxShadow: 'none',

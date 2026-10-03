@@ -27,8 +27,6 @@ import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 import { GATEWAY_STATUS_COLOR, KEY_ROTATION_WARNING_DAYS, RECON_STATUS_COLOR, fPct, fUsd, getKeyAge, getVariance, isKeyOverdue } from '../commission-master-config';
 import { RECONCILIATION_RUNS, UNMATCHED_ITEMS, getGateways, saveGateways } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const GATEWAY_HEAD = [
   { id: 'name', label: 'Gateway', minWidth: 180 },
   { id: 'status', label: 'Status' },
@@ -60,8 +58,6 @@ const UNMATCHED_HEAD = [
 ];
 
 const maskedKey = (gateway) => `sk_live_••••••••${gateway.apiKeyLast4}`;
-
-// ----------------------------------------------------------------------
 
 export function GatewaysTab() {
   const [gateways, setGateways] = useState(getGateways);

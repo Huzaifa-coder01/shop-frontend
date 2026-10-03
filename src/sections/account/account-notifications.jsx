@@ -11,8 +11,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { toast } from 'src/components/snackbar';
 import { Form } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 const NOTIFICATIONS = [
   {
     subheader: 'Activity',
@@ -33,8 +31,6 @@ const NOTIFICATIONS = [
     ],
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AccountNotifications() {
   const methods = useForm({

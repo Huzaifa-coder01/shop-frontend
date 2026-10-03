@@ -3,10 +3,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { STATUS_ICONS, STATUS_COLORS } from 'src/utils/constants';
 
-// ----------------------------------------------------------------------
-// Status is conveyed by text + icon + colour (never colour alone).
-// ----------------------------------------------------------------------
-
 export function StatusChip({ status, color, variant = 'soft', sx }) {
   if (!status) return null;
   const icon = STATUS_ICONS[status];

@@ -22,8 +22,6 @@ import { ProductGallery } from './product-gallery';
 import { ProductSummary } from './product-summary';
 import { ProductInfoTabs } from './product-info-tabs';
 
-// ----------------------------------------------------------------------
-
 const FABRIC_SLUG = { Lawn: 'lawn', Cotton: 'cotton', 'Chiffon Dupatta': 'chiffon-dupattas', Replica: 'replica', Khaddar: 'khaddar', Linen: 'linen', Reshmi: 'reshmi' };
 
 function DetailsSkeleton() {
@@ -80,7 +78,6 @@ export function ProductDetailsView() {
     tabsRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Drafts are only visible in admin
   const notFound = (isError && error?.status === 404) || (product && product.status !== 'Active');
 
   let content;

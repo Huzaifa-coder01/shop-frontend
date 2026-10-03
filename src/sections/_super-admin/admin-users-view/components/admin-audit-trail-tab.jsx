@@ -23,8 +23,6 @@ import { TableHeadCustom, TableNoData, TablePaginationCustom, useTable } from 's
 
 import { AUDIT_FILTER_FIELDS, DEFAULT_AUDIT_FILTERS, MODULE_LABEL, SEVERITY_COLOR, formatAdminDateTime } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'timestamp', label: 'Time', minWidth: 170 },
   { id: 'actor', label: 'Administrator', minWidth: 180 },
@@ -76,8 +74,6 @@ function downloadCsv(rows, fileName) {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
-
-// ----------------------------------------------------------------------
 
 export function AdminAuditTrailTab({
   entries,

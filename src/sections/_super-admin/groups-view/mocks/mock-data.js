@@ -1,10 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock groups for the Group List table until the real groups API is wired up.
-// Shape mirrors the fields backing TABLE_HEAD in ../groups-config.js.
-// ----------------------------------------------------------------------
-
-// Shared pool of members used to populate each group's member list (see
-// buildMembers below). Sized to cover the largest membersCount in use.
 const MEMBER_POOL = [
   { name: 'James Malik', email: 'james.malik@example.com', avatar: 'https://randomuser.me/api/portraits/men/40.jpg', status: 'active' },
   { name: 'Hassan Raza', email: 'hassan.raza@example.com', avatar: 'https://randomuser.me/api/portraits/men/41.jpg', status: 'active' },

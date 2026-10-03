@@ -7,8 +7,6 @@ import { toast } from 'src/components/snackbar';
 import { allLangs } from './all-langs';
 import { fallbackLng, changeLangMessages as messages } from './config-locales';
 
-// ----------------------------------------------------------------------
-
 export function useTranslate(ns) {
   const { t, i18n } = useTranslation(ns);
 

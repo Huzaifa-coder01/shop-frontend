@@ -9,8 +9,6 @@ import { Toolbar } from './toolbar';
 import { ContainerView } from './container';
 import { ControlPanel } from '../control-panel';
 
-// ----------------------------------------------------------------------
-
 export function AnimateInview() {
   const text = useBoolean();
 
@@ -58,8 +56,6 @@ export function AnimateInview() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const VARIANT_KEYS = [
   { type: 'slide in', values: ['slideInUp', 'slideInDown', 'slideInLeft', 'slideInRight'] },

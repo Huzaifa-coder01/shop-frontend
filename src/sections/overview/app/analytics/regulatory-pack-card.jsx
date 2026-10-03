@@ -19,8 +19,6 @@ import { TableHeadCustom } from 'src/components/table';
 import { AppModuleLink } from '../app-module-link';
 import { REGULATORY_PACKS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'jurisdiction', label: 'Jurisdiction', minWidth: 200 },
   { id: 'authority', label: 'Authority', minWidth: 110 },
@@ -32,7 +30,6 @@ const TABLE_HEAD = [
 
 const daysUntil = (iso) => Math.ceil((new Date(iso).getTime() - Date.now()) / (24 * 60 * 60 * 1000));
 
-// Anything inside a fortnight wants attention now
 const URGENT_DAYS = 14;
 
 export function RegulatoryPackCard({ sx, ...other }) {

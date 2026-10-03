@@ -15,8 +15,6 @@ import { AnimateButton } from './buttons';
 import { AnimateCountUpNumber } from './count-up-number';
 import { ComponentBlock } from '../../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function AnimateOther() {
   const theme = useTheme();
 

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AccordionView } from 'src/sections/_examples/mui/accordion-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Accordion | MUI - ${CONFIG.site.name}` };
 
 export default function Page() {

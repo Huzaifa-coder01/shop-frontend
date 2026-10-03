@@ -10,8 +10,6 @@ import { fToNow } from 'src/utils/format-time';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function NotificationItem({ notification }) {
   const renderAvatar = (
     <ListItemAvatar>

@@ -15,8 +15,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function ProductTableToolbar({ filters, options }) {
   const popover = usePopover();
 

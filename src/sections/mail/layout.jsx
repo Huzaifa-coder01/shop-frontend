@@ -1,7 +1,5 @@
 import Stack from '@mui/material/Stack';
 
-// ----------------------------------------------------------------------
-
 export function Layout({ slots, sx, ...other }) {
   return (
     <Stack sx={sx} {...other}>

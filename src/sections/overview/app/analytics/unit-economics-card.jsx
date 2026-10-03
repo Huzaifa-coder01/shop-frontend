@@ -18,8 +18,6 @@ import { TableHeadCustom } from 'src/components/table';
 
 import { UNIT_ECONOMICS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'channel', label: 'Channel', minWidth: 140 },
   { id: 'customers', label: 'Customers', align: 'right', minWidth: 110 },
@@ -33,8 +31,6 @@ const money = (value) => `$${Number(value ?? 0).toFixed(2)}`;
 // A channel is worth more than it costs once it returns three times the
 // cost of winning the customer — the usual line for a healthy business.
 const HEALTHY_RATIO = 3;
-
-// ----------------------------------------------------------------------
 
 export function UnitEconomicsCard({ sx, ...other }) {
   const theme = useTheme();

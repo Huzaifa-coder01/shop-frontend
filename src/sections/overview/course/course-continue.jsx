@@ -9,8 +9,6 @@ import { fPercent } from 'src/utils/format-number';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function CourseContinue({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>

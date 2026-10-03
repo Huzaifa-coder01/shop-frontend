@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Iconify } from '../../iconify';
 import { fileData, FileThumbnail } from '../../file-thumbnail';
 
-// ----------------------------------------------------------------------
-
 export function MultiFilePreview({
   sx,
   onRemove,

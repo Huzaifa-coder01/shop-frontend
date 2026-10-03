@@ -19,8 +19,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const images = [...Array(4)].map((_, index) => ({
   src: _mock.image.cover(index + 1),
   title: 'Flamingo',
@@ -43,8 +41,6 @@ const slides = [
     ],
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function LightboxView() {
   const lightbox = useLightBox(slides);

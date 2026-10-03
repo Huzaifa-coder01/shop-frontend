@@ -31,8 +31,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 
 import { CITY_ADMIN_SCOPES, CITY_ADMIN_SCOPE_MAP } from '../../cities-view/cities-config';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'admin', label: 'Administrator', minWidth: 220 },
   { id: 'role', label: 'Platform role', minWidth: 170 },
@@ -40,8 +38,6 @@ const TABLE_HEAD = [
   { id: 'assigned', label: 'Assigned' },
   { id: 'action', label: 'Actions', width: 110 },
 ];
-
-// ----------------------------------------------------------------------
 
 function AssignAdminDialog({ open, admins, assignedIds, onClose, onAssign }) {
   const [adminId, setAdminId] = useState('');
@@ -113,8 +109,6 @@ AssignAdminDialog.propTypes = {
   onClose: PropTypes.func.isRequired,
   onAssign: PropTypes.func.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 export function CityAdminsTab({ city, admins, roleById, canManage, onAssignAdmin, onChangeScope, onRemoveAdmin }) {
   const dialog = useBoolean();

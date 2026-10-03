@@ -7,8 +7,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function BookingBooked({ title, subheader, data, ...other }) {
   return (
     <Card {...other}>

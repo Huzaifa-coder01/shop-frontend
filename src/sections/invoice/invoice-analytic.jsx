@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceAnalytic({ title, total, icon, color, percent, price }) {
   return (
     <Stack

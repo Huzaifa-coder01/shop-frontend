@@ -21,8 +21,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 import { SectionTitle, SectionCaption } from './components/section-title';
 import { FloatLine, FloatTriangleLeftIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeHugePackElements({ sx, ...other }) {
   const renderLines = (
     <>
@@ -89,8 +87,6 @@ export function HomeHugePackElements({ sx, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 const StyledRoot = styled(
   forwardRef((props, ref) => <Box ref={ref} component={m.div} {...props} />)
 )(({ theme }) => ({
@@ -128,8 +124,6 @@ const StyledItem = styled((props) => <Box component={m.div} {...props} />)({
   backgroundRepeat: 'repeat-x',
   backgroundPosition: 'center center',
 });
-
-// ----------------------------------------------------------------------
 
 function ScrollContent() {
   const theme = useTheme();

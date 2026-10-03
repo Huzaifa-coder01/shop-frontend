@@ -1,5 +1,3 @@
-// Seed coupons, reviews and customer messages.
-
 export const MOCK_COUPONS = [
   {
     id: 'cpn-1',

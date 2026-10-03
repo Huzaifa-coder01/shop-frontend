@@ -23,8 +23,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { EMAIL_FILTER_FIELDS, EMAIL_TABLE_HEAD } from './marketing-config';
 import { MARKETING_EMAIL_DUMMY_DATA, MARKETING_EMAIL_TEMPLATE_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesEmailFilters(campaign, filterState) {
   if (filterState.status !== 'all' && campaign.status !== filterState.status) return false;
 
@@ -53,12 +51,6 @@ const SAVE_TOAST_BY_STATUS = {
   Scheduled: 'Campaign scheduled',
   Draft: 'Draft saved',
 };
-
-// ----------------------------------------------------------------------
-// Email campaign builder and template editor. Campaigns sit on top; the
-// template library they draw from sits underneath, so copy can be fixed
-// and a campaign rebuilt without leaving the screen.
-// ----------------------------------------------------------------------
 
 export function MarketingEmailCampaignsListView() {
   const [campaigns, setCampaigns] = useState(MARKETING_EMAIL_DUMMY_DATA);
@@ -96,8 +88,6 @@ export function MarketingEmailCampaignsListView() {
       { title: 'Average click rate (%)', total: clickRate, helperText: '% of delivered emails clicked', icon: 'user', color: 'warning' },
     ];
   }, [campaigns, templates.length]);
-
-  // ----- campaigns -------------------------------------------------------
 
   const handleOpenAddCampaign = useCallback(() => {
     setEditingCampaign(null);
@@ -173,8 +163,6 @@ export function MarketingEmailCampaignsListView() {
     setCampaignToDelete(null);
   }, [campaignToDelete, confirmCampaignDelete]);
 
-  // ----- templates -------------------------------------------------------
-
   const handleOpenAddTemplate = useCallback(() => {
     setEditingTemplate(null);
     templateDialog.onTrue();
@@ -201,7 +189,6 @@ export function MarketingEmailCampaignsListView() {
           prev.map((template) => (template.id === editingTemplate.id ? { ...template, ...payload, updatedAt: new Date().toISOString(), updatedBy: 'Sarah Whitfield' } : template))
         );
 
-        // Campaigns show the template name, so a rename has to follow through.
         setCampaigns((prev) => prev.map((campaign) => (campaign.templateId === editingTemplate.id ? { ...campaign, templateName: payload.name } : campaign)));
 
         toast.success('Template saved');

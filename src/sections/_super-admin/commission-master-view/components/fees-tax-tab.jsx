@@ -33,8 +33,6 @@ import { getFeeConfig, saveFeeConfig } from '../mocks/mock-finance';
 
 import { CommissionMasterStatsCards } from './commission-master-stats-cards';
 
-// ----------------------------------------------------------------------
-
 const TAX_HEAD = [
   { id: 'name', label: 'Tax', minWidth: 200 },
   { id: 'country', label: 'Country' },
@@ -49,8 +47,6 @@ const pct = { endAdornment: <InputAdornment position="end">%</InputAdornment> };
 const usd = { startAdornment: <InputAdornment position="start">$</InputAdornment> };
 
 const EMPTY_TAX = { name: '', country: '', rate: 0, appliesTo: 'commission', registrationId: '', enabled: true };
-
-// ----------------------------------------------------------------------
 
 function TaxDialog({ open, currentTax, onClose, onSave }) {
   const [values, setValues] = useState(EMPTY_TAX);
@@ -105,8 +101,6 @@ function TaxDialog({ open, currentTax, onClose, onSave }) {
     </Dialog>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function FeesTaxTab() {
   const dialog = useBoolean();

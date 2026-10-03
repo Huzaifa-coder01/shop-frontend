@@ -23,10 +23,6 @@ import { MAINTENANCE_STATUS, VEHICLE_STATUS } from '../../drivers-view/mocks/moc
 
 import { DriversStatusDialog, VEHICLE_STATUS_DIALOG_OPTIONS } from './drivers-status-dialog';
 
-// ----------------------------------------------------------------------
-// MAINTENANCE OPTIONS
-// ----------------------------------------------------------------------
-
 const MAINTENANCE_OPTIONS = [
   { value: MAINTENANCE_STATUS.OPERATIONAL, label: 'Operational' },
   { value: MAINTENANCE_STATUS.SERVICE_DUE, label: 'Service Due' },
@@ -34,18 +30,12 @@ const MAINTENANCE_OPTIONS = [
   { value: MAINTENANCE_STATUS.GROUNDED, label: 'Grounded' },
 ];
 
-// ----------------------------------------------------------------------
-
 export function DriversFleetTab({ owner }) {
   const [vehicles, setVehicles] = useState(owner?.vehicles || []);
 
   const statusDialog = useBoolean();
 
   const [selectedVehicle, setSelectedVehicle] = useState(null);
-
-  // --------------------------------------------------------------------
-  // MAINTENANCE STATUS CHANGE
-  // --------------------------------------------------------------------
 
   const handleMaintenanceChange = (vehicleId, maintenanceStatus) => {
     setVehicles((current) =>
@@ -62,10 +52,6 @@ export function DriversFleetTab({ owner }) {
       )
     );
   };
-
-  // --------------------------------------------------------------------
-  // TAKE OFF / RETURN TO MARKET
-  // --------------------------------------------------------------------
 
   const handleToggleMarket = (vehicleId) => {
     setVehicles((current) =>
@@ -89,10 +75,6 @@ export function DriversFleetTab({ owner }) {
       })
     );
   };
-
-  // --------------------------------------------------------------------
-  // SUSPEND / REINSTATE
-  // --------------------------------------------------------------------
 
   const handleOpenStatusDialog = (vehicle) => {
     setSelectedVehicle(vehicle);
@@ -122,10 +104,6 @@ export function DriversFleetTab({ owner }) {
     );
   };
 
-  // --------------------------------------------------------------------
-  // SUMMARY
-  // --------------------------------------------------------------------
-
   const onMarket = vehicles.filter((vehicle) => !vehicle?.maintenance?.offMarket).length;
 
   const inMaintenance = vehicles.filter((vehicle) => vehicle?.maintenance?.status === MAINTENANCE_STATUS.IN_SERVICE || vehicle?.maintenance?.status === MAINTENANCE_STATUS.GROUNDED).length;
@@ -134,9 +112,6 @@ export function DriversFleetTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* MAINTENANCE SUMMARY */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
@@ -155,10 +130,6 @@ export function DriversFleetTab({ owner }) {
           <SummaryTile label="In Maintenance" value={inMaintenance} icon="solar:danger-triangle-bold" color="error" />
         </Grid>
       </Grid>
-
-      {/* ============================================================ */}
-      {/* VEHICLE LIST */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader
@@ -210,8 +181,6 @@ export function DriversFleetTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function VehicleRow({ vehicle, onMaintenanceChange, onToggleMarket, onOpenStatusDialog }) {
   const maintenance = vehicle?.maintenance || {};
 
@@ -221,7 +190,6 @@ function VehicleRow({ vehicle, onMaintenanceChange, onToggleMarket, onOpenStatus
 
   return (
     <Grid container spacing={2} alignItems="center" sx={{ p: 2.5 }}>
-      {/* VEHICLE */}
 
       <Grid xs={12} md={3.5}>
         <Stack direction="row" spacing={2} alignItems="center">
@@ -268,8 +236,6 @@ function VehicleRow({ vehicle, onMaintenanceChange, onToggleMarket, onOpenStatus
         </Stack>
       </Grid>
 
-      {/* MAINTENANCE STATUS */}
-
       <Grid xs={12} sm={6} md={2.5}>
         <TextField
           select
@@ -301,8 +267,6 @@ function VehicleRow({ vehicle, onMaintenanceChange, onToggleMarket, onOpenStatus
           </Box>
         </Stack>
       </Grid>
-
-      {/* SERVICE SCHEDULE */}
 
       <Grid xs={12} sm={6} md={3}>
         <Box
@@ -358,8 +322,6 @@ function VehicleRow({ vehicle, onMaintenanceChange, onToggleMarket, onOpenStatus
         )}
       </Grid>
 
-      {/* ACTIONS */}
-
       <Grid xs={12} md={3}>
         <Stack
           direction="row"
@@ -414,8 +376,6 @@ VehicleRow.propTypes = {
   onOpenStatusDialog: PropTypes.func.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function SummaryTile({ label, value, icon, color }) {
   return (
     <Card sx={{ p: 2.5, height: '100%' }}>
@@ -460,10 +420,6 @@ SummaryTile.propTypes = {
   color: PropTypes.string.isRequired,
 };
 
-// ----------------------------------------------------------------------
-// SERVICE INTERVAL PROGRESS
-// ----------------------------------------------------------------------
-
 function getServiceProgress(maintenance) {
   const last = maintenance?.lastServiceAt ? new Date(maintenance.lastServiceAt).getTime() : null;
 
@@ -477,8 +433,6 @@ function getServiceProgress(maintenance) {
 
   return Math.min(Math.max(Math.round((elapsed / (due - last)) * 100), 0), 100);
 }
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

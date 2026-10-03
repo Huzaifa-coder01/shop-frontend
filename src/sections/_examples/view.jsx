@@ -16,8 +16,6 @@ import { ComponentCard } from './component-card';
 import { ComponentHero } from './component-hero';
 import { muiNav, extraNav, foundationNav } from './config-nav';
 
-// ----------------------------------------------------------------------
-
 export function ComponentsView() {
   return (
     <>
@@ -115,8 +113,6 @@ export function ComponentsView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Grid({ children }) {
   return (

@@ -24,8 +24,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { TableHeadCustom } from 'src/components/table';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function BankingRecentTransitions({ title, subheader, tableData, headLabel, ...other }) {
   return (
     <Card {...other}>
@@ -57,8 +55,6 @@ export function BankingRecentTransitions({ title, subheader, tableData, headLabe
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RowItem({ row }) {
   const theme = useTheme();

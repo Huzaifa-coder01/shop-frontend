@@ -23,8 +23,6 @@ import { Form, Field } from 'src/components/hook-form';
 import { useAuthContext } from 'src/auth/hooks';
 import { signInWithPassword } from 'src/auth/context/supabase';
 
-// ----------------------------------------------------------------------
-
 export const SignInSchema = zod.object({
   email: zod
     .string()
@@ -35,8 +33,6 @@ export const SignInSchema = zod.object({
     .min(1, { message: 'Password is required!' })
     .min(6, { message: 'Password must be at least 6 characters!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function SupabaseSignInView() {
   const router = useRouter();

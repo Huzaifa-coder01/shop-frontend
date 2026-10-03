@@ -10,8 +10,6 @@ import { fNumber } from 'src/utils/format-number';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 function AlertTile({ item, onClick }) {
   return (
     <Box

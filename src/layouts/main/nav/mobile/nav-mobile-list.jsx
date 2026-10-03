@@ -12,8 +12,6 @@ import { NavLi, navSectionClasses, NavSectionVertical } from 'src/components/nav
 
 import { NavItem } from './nav-mobile-item';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data }) {
   const active = useActiveLink(data.path, !!data.children);
 
@@ -27,16 +25,13 @@ export function NavList({ data }) {
 
   const renderNavItem = (
     <NavItem
-      // slots
       path={data.path}
       icon={data.icon}
       title={data.title}
-      // state
       active={active}
       hasChild={!!data.children}
       open={data.children && !!openMenu}
       externalLink={isExternalLink(data.path)}
-      // actions
       onClick={handleToggleMenu}
     />
   );

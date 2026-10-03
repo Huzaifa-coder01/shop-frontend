@@ -10,8 +10,6 @@ import { VerticalLinearStepper } from './vertical-linear-stepper';
 import { HorizontalLinearStepper } from './horizontal-linear-stepper';
 import { LinearAlternativeLabel } from './linear-alternative-label-stepper';
 
-// ----------------------------------------------------------------------
-
 export function StepperView() {
   const DEMO = [
     {

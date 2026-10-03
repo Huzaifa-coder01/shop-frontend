@@ -1,21 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow/Disputes/Compliance: dense off, sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// Per the SRS glossary: "Audit Log – An immutable record of every admin
-// action taken on the platform, including actor, action type, target, and
-// timestamp." There is no create/edit/delete here on purpose — this view
-// is a read-only history, so rows only ever expose a "View Details"
-// action. The role tabs stand in for the module's one meaningful
-// dimension (who did it) instead of a workflow status.
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
+export const ENABLE_SORTING = false;
 
 export const ACTOR_ROLE_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -47,8 +34,6 @@ export const TARGET_TYPE_OPTIONS = [
   { value: 'Feature Flag', label: 'Feature Flag' },
 ];
 
-// ----------------------------------------------------------------------
-
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
   { id: 'id', label: 'Log ID', width: 130 },
@@ -60,8 +45,6 @@ export const TABLE_HEAD = [
   { id: 'ipAddress', label: 'IP Address' },
   { id: 'action', label: 'Actions', width: 90 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const AUDIT_LOG_FILTER_FIELDS = [
   createFilterField.status({
@@ -76,13 +59,6 @@ export const AUDIT_LOG_FILTER_FIELDS = [
     size: 'small',
   }),
 
-  // createFilterField.select({
-  //   key: 'targetType',
-  //   label: 'Target Type',
-  //   options: TARGET_TYPE_OPTIONS,
-  //   size: 'small',
-  // }),
-
   createFilterField.dateRange({
     key: 'dateRange',
     startLabel: 'From',
@@ -91,7 +67,6 @@ export const AUDIT_LOG_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = AUDIT_LOG_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;

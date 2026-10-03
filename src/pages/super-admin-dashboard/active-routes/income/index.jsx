@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CategoryListView } from 'src/sections/active-sections/category-view/view/category-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Income Category | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

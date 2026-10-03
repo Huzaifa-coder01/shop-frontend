@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export function createData(name, calories, fat, carbs, protein, price) {
   return {
     name,

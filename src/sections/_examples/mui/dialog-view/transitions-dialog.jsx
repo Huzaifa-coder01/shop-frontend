@@ -9,11 +9,7 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// ----------------------------------------------------------------------
-
 const Transition = forwardRef((props, ref) => <Slide direction="up" ref={ref} {...props} />);
-
-// ----------------------------------------------------------------------
 
 export function TransitionsDialog() {
   const dialog = useBoolean();

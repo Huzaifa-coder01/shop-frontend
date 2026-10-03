@@ -16,8 +16,6 @@ import { useGetOrderQuery, useGetSettingsQuery } from 'src/store/Reducer/shop-ap
 
 import { OrderSummaryCard } from './order-summary-card';
 
-// ----------------------------------------------------------------------
-
 export function OrderConfirmationView() {
   const { id } = useParams();
   const { data: order, isLoading, isError, error, refetch } = useGetOrderQuery(id);

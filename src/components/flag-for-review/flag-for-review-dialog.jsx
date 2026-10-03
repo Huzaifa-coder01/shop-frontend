@@ -18,8 +18,6 @@ import { Field, Form } from 'src/components/hook-form';
 
 import { FLAG_REVIEW_TYPE_OPTIONS } from './flag-for-review-config';
 
-// ----------------------------------------------------------------------
-
 export const FlagForReviewSchema = zod.object({
   flagType: zod.string().min(1, { message: 'Flag type is required!' }),
   reason: zod.string().min(10, { message: 'Give Compliance at least a short reason (10+ characters).' }),
@@ -27,13 +25,6 @@ export const FlagForReviewSchema = zod.object({
 
 const EMPTY_VALUES = { flagType: '', reason: '' };
 
-// ----------------------------------------------------------------------
-// Shared across every module's "Flag for Review" action (Funds, Virtual
-// Cards, Transactions, ...) so every flag is captured with the same
-// shape. Only collects intent (type + reason) — the backend resolves the
-// flagged entity/user from the record ID the caller sends alongside this
-// payload, so no entity details are captured here.
-// ----------------------------------------------------------------------
 export function FlagForReviewDialog({ open, onClose, onSubmit, recordLabel }) {
   const methods = useForm({
     mode: 'all',

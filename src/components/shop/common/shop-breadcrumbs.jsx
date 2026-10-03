@@ -6,8 +6,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ShopBreadcrumbs({ links, sx }) {
   return (
     <MuiBreadcrumbs aria-label="Breadcrumb" separator={<Iconify icon="eva:arrow-ios-forward-fill" width={14} />} sx={{ typography: 'body2', ...sx }}>

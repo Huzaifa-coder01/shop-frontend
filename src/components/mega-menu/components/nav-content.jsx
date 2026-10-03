@@ -7,8 +7,6 @@ import { MenuCarousel } from './menu-carousel';
 import { MenuMoreLink } from './menu-more-link';
 import { NavUl, navSectionClasses } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export function NavContent({ data, slotProps, singleList }) {
   if (!data.children) {
     return null;

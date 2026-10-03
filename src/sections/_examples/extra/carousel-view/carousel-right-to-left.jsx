@@ -16,8 +16,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselRightToLeft({ data }) {
   const carousel = useCarousel({ direction: 'rtl' });
 

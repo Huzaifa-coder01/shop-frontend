@@ -17,8 +17,6 @@ import { AppLogo } from 'src/components/shop/common';
 import { STORE_NAV } from './nav-config';
 import { isNavActive } from './main-navigation';
 
-// ----------------------------------------------------------------------
-
 const GROUPS = [
   { key: undefined, label: 'Shop' },
   { key: 'Summer', label: 'Summer Fabrics' },

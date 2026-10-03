@@ -16,8 +16,6 @@ import Typography from '@mui/material/Typography';
 
 import { REFERRAL_AUDIENCE_OPTIONS, REFERRAL_REWARD_TYPE_OPTIONS, REFERRAL_STATUS_OPTIONS, REFERRAL_TRIGGER_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const EMPTY_PROGRAMME = {
   name: '',
   description: '',

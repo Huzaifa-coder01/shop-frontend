@@ -2,22 +2,10 @@ import { AmountRangeFilter } from 'src/components/generic-table/amount-range-fil
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 import { GROUPS_DUMMY_DATA } from 'src/sections/_active/groups-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-// Dense-mode behavior. Toggle these two independently when copying this
-// module: SHOW_DENSE_TOGGLE controls whether the "Dense" switch renders
-// next to pagination at all, DEFAULT_DENSE controls the initial state.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
 
-// ----------------------------------------------------------------------
-// Column sorting. Kept off for now, matching the rest of the admin
-// panel's tables (Transactions, Groups, Users all show API/mock order
-// as-is rather than exposing header sorting).
-// ----------------------------------------------------------------------
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
+export const ENABLE_SORTING = false;
 
 export const BOOKING_TYPE_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -52,8 +40,6 @@ export function getBookingStatusValue(row) {
   return String(value).toLowerCase();
 }
 
-// Colour coding used consistently for the Status badge everywhere it
-// appears (table row, detail modal header).
 export const STATUS_COLOR = {
   instant: 'success',
   enquiry: 'warning',
@@ -69,8 +55,6 @@ export const NETWORK_ICON = {
   Visa: 'logos:visa',
   Mastercard: 'logos:mastercard',
 };
-
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
@@ -89,13 +73,6 @@ export const TABLE_HEAD = [
   { id: 'action', label: 'Actions', width: 130 },
 ];
 
-// ----------------------------------------------------------------------
-// Filter fields. `cardType` reuses the tabbed "status" filter type so it
-// renders as tabs (StatusTabsFilterWrapper only checks `field.type`, not
-// the semantic key), while `status` itself is a multi-select dropdown in
-// the toolbar since a card list is filtered to several statuses at once
-// far more often than to a single one.
-// ----------------------------------------------------------------------
 export const BOOKINGS_FILTER_FIELDS = [
   createFilterField.status({
     key: 'cardType',
@@ -133,13 +110,10 @@ export const BOOKINGS_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = BOOKINGS_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
-
-// ----------------------------------------------------------------------
 
 export function getLinkedReference(card) {
   const type = getBookingTypeValue(card);
@@ -162,9 +136,6 @@ export function getBalanceLabel(card) {
   return 'Booking total';
 }
 
-// Groups share the same name strings across the admin panel's mock
-// datasets, so a card's group members can be looked up directly from the
-// Groups module's mock data rather than duplicating a member list here.
 export function getGroupByName(groupName) {
   return GROUPS_DUMMY_DATA.find((group) => group.name === groupName) || null;
 }

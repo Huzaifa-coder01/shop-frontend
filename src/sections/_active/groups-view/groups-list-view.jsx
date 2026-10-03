@@ -28,8 +28,6 @@ import { GROUPS_DUMMY_DATA } from './mocks/mock-data';
 import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, SAMPLE_FILTER_FIELDS, SHOW_DENSE_TOGGLE, TABLE_HEAD } from './groups-config';
 import { GroupsTableRow } from './groups-table-row';
 
-// ----------------------------------------------------------------------
-
 export function GroupsListView() {
   const quickForm = useBoolean();
   const [editingGroup, setEditingGroup] = useState(null);
@@ -75,13 +73,10 @@ export function GroupsListView() {
     errorMessage: 'Failed to delete group',
   });
 
-  // TODO: Swap GROUPS_DUMMY_DATA for `dataList` once the real groups API is wired up.
-  // Apply client-side sorting with memoization (skipped entirely when sorting is disabled)
   const sortedData = useMemo(() => (enableSorting ? applySorting(GROUPS_DUMMY_DATA, table.orderBy, table.order) : GROUPS_DUMMY_DATA), [table.orderBy, table.order, enableSorting]);
 
   const totalRecords = GROUPS_DUMMY_DATA.length;
 
-  // Calculate status counts for tabs
   const getStatusCount = useCallback(
     (status) => {
       const statusCounts = meta?.counts || {};
@@ -93,10 +88,8 @@ export function GroupsListView() {
     [meta]
   );
 
-  // Get status filter field for tabs
   const statusFilterField = useMemo(() => SAMPLE_FILTER_FIELDS.find((f) => f.type === 'status'), []);
 
-  // Get toolbar filter fields (exclude status as it's in tabs)
   const toolbarFilterFields = useMemo(() => SAMPLE_FILTER_FIELDS.filter((f) => f.type !== 'status'), []);
 
   return (
@@ -105,10 +98,8 @@ export function GroupsListView() {
         <CustomBreadcrumbs heading="Cars Management" links={[{ name: 'Dashboard', href: paths.adminDashboard.root }, { name: 'Cars Management' }]} sx={{ mb: { xs: 3, md: 5 } }} />
 
         <Card>
-          {/* Status Tabs Filter - Conditionally Rendered */}
           <StatusTabsFilterWrapper filterField={statusFilterField} value={filters.state.status} onChange={handleFilterChange} getCount={getStatusCount} />
 
-          {/* Flexible Toolbar with Debounced Search */}
           <FlexibleTableToolbar
             filterFields={toolbarFilterFields}
             filterValues={{
@@ -119,7 +110,6 @@ export function GroupsListView() {
             onSearchChange={handleSearchChange}
           />
 
-          {/* Active Filters Display */}
           {canReset && (
             <FlexibleTableFiltersResult
               activeFilters={activeFilters}
@@ -131,7 +121,6 @@ export function GroupsListView() {
           )}
 
           <Box sx={{ position: 'relative' }}>
-            {/* Loading Indicator */}
             {isFetching && (
               <LinearProgress
                 sx={{

@@ -11,11 +11,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 
-// ----------------------------------------------------------------------
-// Decreases apply straight away; increases are sent to maker–checker, so
-// the dialog says which of the two is about to happen.
-// ----------------------------------------------------------------------
-
 export function AdminLimitsDialog({ open, admin, onClose, onSave }) {
   const [refund, setRefund] = useState(0);
   const [payout, setPayout] = useState(0);

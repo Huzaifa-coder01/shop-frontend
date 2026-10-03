@@ -9,8 +9,6 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceWidgetSummary({ title, percent, total, chart, sx, ...other }) {
   const theme = useTheme();
 

@@ -16,8 +16,6 @@ import { Iconify, SocialIcon } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function ProfileFriends({ friends, searchFriends, onSearchFriends }) {
   const dataFiltered = applyFilter({ inputData: friends, query: searchFriends });
 
@@ -68,8 +66,6 @@ export function ProfileFriends({ friends, searchFriends, onSearchFriends }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function FriendCard({ item }) {
   const popover = usePopover();
@@ -143,8 +139,6 @@ function FriendCard({ item }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function applyFilter({ inputData, query }) {
   if (query) {

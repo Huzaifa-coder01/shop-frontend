@@ -20,8 +20,6 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { CountrySelect } from 'src/components/country-select';
 
-// ----------------------------------------------------------------------
-
 export function JobFilters({ open, canReset, onOpen, onClose, filters, options }) {
   const handleFilterEmploymentTypes = useCallback(
     (newValue) => {

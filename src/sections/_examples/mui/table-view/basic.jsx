@@ -6,8 +6,6 @@ import TableBody from '@mui/material/TableBody';
 import { Scrollbar } from 'src/components/scrollbar';
 import { TableHeadCustom } from 'src/components/table';
 
-// ----------------------------------------------------------------------
-
 function createData(name, calories, fat, carbs, protein) {
   return {
     name,
@@ -33,8 +31,6 @@ const TABLE_HEAD = [
   { id: 'carbs', label: 'Carbs (g)', align: 'right' },
   { id: 'protein', label: 'Protein (g)', align: 'right' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function BasicTable() {
   return (

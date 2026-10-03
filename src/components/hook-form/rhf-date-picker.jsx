@@ -6,8 +6,6 @@ import { MobileDateTimePicker } from '@mui/x-date-pickers/MobileDateTimePicker';
 
 import { formatStr } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function RHFDatePicker({ name, slotProps, ...other }) {
   const { control } = useFormContext();
 
@@ -36,8 +34,6 @@ export function RHFDatePicker({ name, slotProps, ...other }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RHFMobileDateTimePicker({ name, slotProps, ...other }) {
   const { control } = useFormContext();

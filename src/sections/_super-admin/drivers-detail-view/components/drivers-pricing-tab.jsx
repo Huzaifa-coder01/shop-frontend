@@ -22,8 +22,6 @@ import { PRICING_REVIEW_STATUS_COLOR } from '../../drivers-view/drivers-config';
 
 import { CATEGORY_PRICING_RULES, getCategoryRule, getPricingBreaches } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function DriversPricingTab({ owner }) {
   const vehicles = owner?.vehicles || [];
 
@@ -33,9 +31,6 @@ export function DriversPricingTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* SUMMARY */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={4}>
@@ -50,10 +45,6 @@ export function DriversPricingTab({ owner }) {
           <SummaryTile label="Outside Category Rules" value={flagged.length} icon="solar:danger-triangle-bold" color="error" />
         </Grid>
       </Grid>
-
-      {/* ============================================================ */}
-      {/* VEHICLE PRICING REVIEW */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader title="Vehicle Pricing Review" subheader="Fares are checked against the platform rule for each vehicle category" />
@@ -74,10 +65,6 @@ export function DriversPricingTab({ owner }) {
           )}
         </Stack>
       </Card>
-
-      {/* ============================================================ */}
-      {/* CATEGORY RULES */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader title="Category Pricing Rules" subheader="Platform-wide bands every vehicle in the category must price within" />
@@ -136,8 +123,6 @@ export function DriversPricingTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function PricingRow({ vehicle }) {
   const pricing = vehicle?.pricing || {};
 
@@ -150,7 +135,6 @@ function PricingRow({ vehicle }) {
   return (
     <Box sx={{ p: 2.5 }}>
       <Grid container spacing={2} alignItems="center">
-        {/* VEHICLE */}
 
         <Grid xs={12} md={3}>
           <Stack direction="row" spacing={2} alignItems="center">
@@ -191,8 +175,6 @@ function PricingRow({ vehicle }) {
           </Stack>
         </Grid>
 
-        {/* FARE COMPONENTS */}
-
         <Grid xs={12} md={6}>
           <Grid container spacing={1.5}>
             <Grid xs={6} sm={4}>
@@ -220,8 +202,6 @@ function PricingRow({ vehicle }) {
             </Grid>
           </Grid>
         </Grid>
-
-        {/* ACTIONS */}
 
         <Grid xs={12} md={3}>
           <Stack
@@ -258,8 +238,6 @@ function PricingRow({ vehicle }) {
           </Box>
         </Grid>
       </Grid>
-
-      {/* BREACHES */}
 
       {breaches.length > 0 && (
         <Stack
@@ -298,8 +276,6 @@ function PricingRow({ vehicle }) {
 PricingRow.propTypes = {
   vehicle: PropTypes.object.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function FareItem({ label, value, band, breached }) {
   return (
@@ -342,8 +318,6 @@ FareItem.propTypes = {
   band: PropTypes.object,
   breached: PropTypes.bool,
 };
-
-// ----------------------------------------------------------------------
 
 function SummaryTile({ label, value, icon, color }) {
   return (
@@ -388,8 +362,6 @@ SummaryTile.propTypes = {
   icon: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatBand(band, key) {
   if (!band) return 'N/A';

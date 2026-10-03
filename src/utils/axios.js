@@ -2,8 +2,6 @@ import axios from 'axios';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 const axiosInstance = axios.create({ baseURL: CONFIG.site.serverUrl });
 
 axiosInstance.interceptors.response.use(
@@ -12,8 +10,6 @@ axiosInstance.interceptors.response.use(
 );
 
 export default axiosInstance;
-
-// ----------------------------------------------------------------------
 
 export const fetcher = async (args) => {
   try {
@@ -27,8 +23,6 @@ export const fetcher = async (args) => {
     throw error;
   }
 };
-
-// ----------------------------------------------------------------------
 
 export const endpoints = {
   chat: '/api/chat',

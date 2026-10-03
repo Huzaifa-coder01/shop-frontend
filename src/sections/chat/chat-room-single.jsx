@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { CollapseButton } from './styles';
 
-// ----------------------------------------------------------------------
-
 export function ChatRoomSingle({ participant }) {
   const collapse = useBoolean(true);
 

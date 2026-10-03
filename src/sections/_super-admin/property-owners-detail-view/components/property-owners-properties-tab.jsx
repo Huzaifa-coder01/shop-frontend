@@ -14,8 +14,6 @@ import { Label } from 'src/components/label';
 
 import { PROPERTY_STATUS_COLOR, QUALITY_SCORE_COLOR } from '../../property-owners-view/property-owners-config';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerPropertiesTab({ owner }) {
   const [properties, setProperties] = useState(owner?.properties || []);
 
@@ -40,11 +38,6 @@ export function PropertyOwnerPropertiesTab({ owner }) {
         <CardHeader
           title="Property Listings"
           subheader={`${properties.length} properties owned by ${owner?.name}`}
-          // action={
-          //   <Button variant="contained" startIcon={<Iconify icon="solar:add-circle-bold" />}>
-          //     Add Property
-          //   </Button>
-          // }
         />
 
         <Stack divider={<Divider />}>
@@ -66,8 +59,6 @@ export function PropertyOwnerPropertiesTab({ owner }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function PropertyRow({ property, onToggleFeatured }) {
   const quality = property?.quality?.score ?? property?.qualityScore ?? 0;
@@ -170,8 +161,6 @@ PropertyRow.propTypes = {
   onToggleFeatured: PropTypes.func.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function Info({ label, value }) {
   return (
     <Box>
@@ -200,8 +189,6 @@ Info.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

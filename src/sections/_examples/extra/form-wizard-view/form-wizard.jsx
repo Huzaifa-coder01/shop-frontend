@@ -13,8 +13,6 @@ import { Form } from 'src/components/hook-form';
 
 import { Stepper, StepOne, StepTwo, StepThree, StepCompleted } from './form-steps';
 
-// ----------------------------------------------------------------------
-
 const steps = ['Step one', 'Step two', 'Step three'];
 
 const StepOneSchema = zod.object({
@@ -42,8 +40,6 @@ const WizardSchema = zod.object({
   stepTwo: StepTwoSchema,
   stepThree: StepThreeSchema,
 });
-
-// ----------------------------------------------------------------------
 
 const defaultValues = {
   stepOne: { firstName: '', lastName: '' },

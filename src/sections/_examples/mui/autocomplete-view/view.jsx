@@ -15,8 +15,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const options = ['Option 1', 'Option 2'];
 
 export function AutocompleteView() {
@@ -354,8 +352,6 @@ export function AutocompleteView() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const top100Films = [
   { title: 'The Shawshank Redemption', year: 1994 },

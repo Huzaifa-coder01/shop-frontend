@@ -20,8 +20,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { EMAIL_TEMPLATE_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 const TEMPLATE_TABLE_HEAD = [
   { id: 'name', label: 'Template', minWidth: 220 },
   { id: 'category', label: 'Category', width: 150 },
@@ -30,13 +28,6 @@ const TEMPLATE_TABLE_HEAD = [
   { id: 'updatedAt', label: 'Last edited', minWidth: 190 },
   { id: 'action', label: 'Actions', width: 150 },
 ];
-
-// ----------------------------------------------------------------------
-// The template library that backs the campaigns above it. Kept on the same
-// screen so an admin can fix a template's copy and send it without
-// navigating away — the editor itself lives in
-// marketing-email-template-editor.jsx.
-// ----------------------------------------------------------------------
 
 export function MarketingEmailTemplateLibrary({ templates, onCreate, onEdit, onDuplicate, onDelete }) {
   return (

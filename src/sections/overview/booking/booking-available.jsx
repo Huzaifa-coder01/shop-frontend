@@ -10,8 +10,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function BookingAvailable({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

@@ -12,8 +12,6 @@ import ListItemText from '@mui/material/ListItemText';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerInvitedItem({ person }) {
   const [permission, setPermission] = useState(person.permission);
 

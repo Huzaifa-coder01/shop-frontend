@@ -8,8 +8,6 @@ import { SimpleTransferList } from './simple-transfer-list';
 import { ScrollToViewTemplate } from '../../component-template';
 import { EnhancedTransferList } from './enhanced-transfer-list';
 
-// ----------------------------------------------------------------------
-
 export function TransferListView() {
   const DEMO = [
     {

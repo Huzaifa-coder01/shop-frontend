@@ -6,8 +6,6 @@ import MenuItem from '@mui/material/MenuItem';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function TourSort({ sort, onSort, sortOptions }) {
   const popover = usePopover();
 

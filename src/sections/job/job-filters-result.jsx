@@ -2,8 +2,6 @@ import Chip from '@mui/material/Chip';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function JobFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveEmploymentTypes = (inputValue) => {
     const newValue = filters.state.employmentTypes.filter((item) => item !== inputValue);

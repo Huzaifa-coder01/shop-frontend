@@ -16,8 +16,6 @@ import { Iconify } from 'src/components/iconify';
 import { Markdown } from 'src/components/markdown';
 import { Lightbox, useLightBox } from 'src/components/lightbox';
 
-// ----------------------------------------------------------------------
-
 export function TourDetailsContent({ tour }) {
   const slides = tour?.images.map((slide) => ({ src: slide })) || [];
 

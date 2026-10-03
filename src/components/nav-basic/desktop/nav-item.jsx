@@ -7,8 +7,6 @@ import ButtonBase from '@mui/material/ButtonBase';
 import { Iconify } from '../../iconify';
 import { useNavItem, stateClasses, sharedStyles, navSectionClasses } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export const NavItem = forwardRef(
   (
     {
@@ -17,7 +15,6 @@ export const NavItem = forwardRef(
       info,
       title,
       caption,
-      //
       open,
       depth,
       render,
@@ -100,8 +97,6 @@ export const NavItem = forwardRef(
   }
 );
 
-// ----------------------------------------------------------------------
-
 const StyledNavItem = styled(ButtonBase, {
   shouldForwardProp: (prop) =>
     prop !== 'active' && prop !== 'open' && prop !== 'disabled' && prop !== 'depth',
@@ -146,9 +141,6 @@ const StyledNavItem = styled(ButtonBase, {
   };
 
   return {
-    /**
-     * Root item
-     */
     ...(rootItem && {
       ...baseStyles.item,
       padding: 'var(--nav-item-root-padding)',
@@ -162,7 +154,6 @@ const StyledNavItem = styled(ButtonBase, {
       [`& .${navSectionClasses.item.title}`]: { ...baseStyles.title },
       [`& .${navSectionClasses.item.arrow}`]: { ...baseStyles.arrow },
       [`& .${navSectionClasses.item.info}`]: { ...baseStyles.info },
-      // State
       ...(active && {
         color: 'var(--nav-item-root-active-color)',
       }),
@@ -171,9 +162,6 @@ const StyledNavItem = styled(ButtonBase, {
       }),
     }),
 
-    /**
-     * Sub item
-     */
     ...(subItem && {
       ...baseStyles.item,
       fontSize: theme.typography.pxToRem(13),
@@ -193,7 +181,6 @@ const StyledNavItem = styled(ButtonBase, {
         marginRight: theme.spacing(-0.5),
       },
       [`& .${navSectionClasses.item.info}`]: { ...baseStyles.info },
-      // State
       ...(active && {
         color: 'var(--nav-item-sub-active-color)',
         backgroundColor: 'var(--nav-item-sub-active-bg)',
@@ -204,9 +191,6 @@ const StyledNavItem = styled(ButtonBase, {
       }),
     }),
 
-    /**
-     * Disabled
-     */
     ...(disabled && sharedStyles.disabled),
   };
 });

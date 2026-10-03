@@ -23,8 +23,6 @@ import { CarouselRightToLeft } from './carousel-right-to-left';
 import { ScrollToViewTemplate } from '../../component-template';
 import { CarouselVariableWidths } from './carousel-variable-widths';
 
-// ----------------------------------------------------------------------
-
 const SLIDES = [...Array(20)].map((_, index) => ({
   id: _mock.id(index),
   title: _mock.postTitle(index),
@@ -56,8 +54,6 @@ const DEMO = [
   { name: 'Animation', component: <CarouselAnimation data={SLIDES.slice(16, 20)} /> },
   { name: 'Customs', component: <CarouselCustoms data={SLIDES.slice(8, 14)} /> },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CarouselView() {
   return (

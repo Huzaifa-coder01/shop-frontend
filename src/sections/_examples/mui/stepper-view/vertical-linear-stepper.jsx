@@ -11,8 +11,6 @@ import StepContent from '@mui/material/StepContent';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 const steps = [
   {
     label: 'Select campaign settings',
@@ -32,8 +30,6 @@ const steps = [
               they're running and how to resolve approval issues.`,
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function VerticalLinearStepper() {
   const [activeStep, setActiveStep] = useState(0);

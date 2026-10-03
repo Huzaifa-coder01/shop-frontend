@@ -6,8 +6,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from '../iconify';
 
-// ----------------------------------------------------------------------
-
 export function UploadBox({ placeholder, error, disabled, sx, ...other }) {
   const { getRootProps, getInputProps, isDragActive, isDragReject } = useDropzone({
     disabled,

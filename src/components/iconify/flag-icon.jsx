@@ -5,8 +5,6 @@ import NoSsr from '@mui/material/NoSsr';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 export const FlagIcon = forwardRef(({ code, sx, ...other }, ref) => {
   const baseStyles = {
     width: 26,

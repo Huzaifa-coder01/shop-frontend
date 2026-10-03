@@ -26,8 +26,6 @@ import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 import { EmptyContent } from 'src/components/empty-content';
 
-// ----------------------------------------------------------------------
-
 const baseColumns = [
   { field: 'id', headerName: 'Id', filterable: false },
   {
@@ -190,8 +188,6 @@ const HIDE_COLUMNS = { id: false };
 
 const HIDE_COLUMNS_TOGGLABLE = ['id', 'actions'];
 
-// ----------------------------------------------------------------------
-
 export function DataGridCustom({ data: rows }) {
   const [filterButtonEl, setFilterButtonEl] = useState(null);
 
@@ -254,8 +250,6 @@ function CustomToolbar({ setFilterButtonEl }) {
     </GridToolbarContainer>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RatingInputValue({ item, applyValue, focusElementRef }) {
   const ratingRef = useRef(null);

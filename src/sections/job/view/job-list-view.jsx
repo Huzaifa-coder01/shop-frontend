@@ -31,8 +31,6 @@ import { JobSearch } from '../job-search';
 import { JobFilters } from '../job-filters';
 import { JobFiltersResult } from '../job-filters-result';
 
-// ----------------------------------------------------------------------
-
 export function JobListView() {
   const openFilters = useBoolean();
 
@@ -147,7 +145,6 @@ export function JobListView() {
 const applyFilter = ({ inputData, filters, sortBy }) => {
   const { employmentTypes, experience, roles, locations, benefits } = filters;
 
-  // Sort by
   if (sortBy === 'latest') {
     inputData = orderBy(inputData, ['createdAt'], ['desc']);
   }
@@ -160,7 +157,6 @@ const applyFilter = ({ inputData, filters, sortBy }) => {
     inputData = orderBy(inputData, ['totalViews'], ['desc']);
   }
 
-  // Filters
   if (employmentTypes.length) {
     inputData = inputData.filter((job) =>
       job.employmentTypes.some((item) => employmentTypes.includes(item))

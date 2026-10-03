@@ -12,11 +12,7 @@ import { bgBlur, varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { fileData } from 'src/components/file-thumbnail';
 
-// ----------------------------------------------------------------------
-
 const classes = { item: 'item', key: 'item__key', value: 'item__value' };
-
-// ----------------------------------------------------------------------
 
 export function ValuesPreview({ sx }) {
   const theme = useTheme();
@@ -132,8 +128,6 @@ function Group({ label, children, sx }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function parseValue(values, value) {
   if (value === 'singleUpload') {

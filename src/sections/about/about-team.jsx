@@ -15,8 +15,6 @@ import { Iconify, SocialIcon } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function AboutTeam() {
   const carousel = useCarousel({
     align: 'start',
@@ -81,8 +79,6 @@ export function AboutTeam() {
     </Container>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function MemberCard({ member }) {
   return (

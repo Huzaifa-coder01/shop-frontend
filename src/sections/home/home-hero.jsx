@@ -26,8 +26,6 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 import { HeroBackground } from './components/hero-background';
 
-// ----------------------------------------------------------------------
-
 const smKey = 'sm';
 const mdKey = 'md';
 const lgKey = 'lg';
@@ -292,8 +290,6 @@ export function HomeHero({ sx, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function MInview({ children, component = m.div }) {
   return (
     <Box component={component} variants={varFade({ distance: 24 }).inUp}>
@@ -301,8 +297,6 @@ function MInview({ children, component = m.div }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function useTransformY(value, distance) {
   const physics = {

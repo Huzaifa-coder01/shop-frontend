@@ -9,8 +9,6 @@ import { ComponentHero } from '../../component-hero';
 import { PickerDateRange } from './picker-date-range';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function PickerView() {
   const DEMO = [
     { name: 'Date', component: <PickerDate /> },

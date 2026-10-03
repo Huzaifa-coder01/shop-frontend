@@ -1,25 +1,13 @@
-// ----------------------------------------------------------------------
-// CAR OWNER STATUS
-// ----------------------------------------------------------------------
-
 export const CAR_OWNER_STATUS = {
   ACTIVE: 'active',
   SUSPENDED: 'suspended',
   BLOCKED: 'blocked',
 };
 
-// ----------------------------------------------------------------------
-// OWNER TYPE
-// ----------------------------------------------------------------------
-
 export const OWNER_TYPE = {
   FLEET: 'fleet',
   INDIVIDUAL: 'individual',
 };
-
-// ----------------------------------------------------------------------
-// VEHICLE STATUS
-// ----------------------------------------------------------------------
 
 export const VEHICLE_STATUS = {
   ACTIVE: 'active',
@@ -30,10 +18,6 @@ export const VEHICLE_STATUS = {
   OFF_MARKET: 'off_market',
 };
 
-// ----------------------------------------------------------------------
-// VEHICLE CATEGORY
-// ----------------------------------------------------------------------
-
 export const VEHICLE_CATEGORY = {
   ECONOMY: 'economy',
   COMFORT: 'comfort',
@@ -42,20 +26,12 @@ export const VEHICLE_CATEGORY = {
   VAN: 'van',
 };
 
-// ----------------------------------------------------------------------
-// DOCUMENT STATUS
-// ----------------------------------------------------------------------
-
 export const DOCUMENT_STATUS = {
   VERIFIED: 'verified',
   PENDING: 'pending',
   REJECTED: 'rejected',
   EXPIRED: 'expired',
 };
-
-// ----------------------------------------------------------------------
-// COMPLIANCE STATUS
-// ----------------------------------------------------------------------
 
 export const COMPLIANCE_STATUS = {
   VALID: 'valid',
@@ -64,10 +40,6 @@ export const COMPLIANCE_STATUS = {
   MISSING: 'missing',
 };
 
-// ----------------------------------------------------------------------
-// MAINTENANCE STATUS
-// ----------------------------------------------------------------------
-
 export const MAINTENANCE_STATUS = {
   OPERATIONAL: 'operational',
   SERVICE_DUE: 'service_due',
@@ -75,19 +47,11 @@ export const MAINTENANCE_STATUS = {
   GROUNDED: 'grounded',
 };
 
-// ----------------------------------------------------------------------
-// PRICING REVIEW STATUS
-// ----------------------------------------------------------------------
-
 export const PRICING_REVIEW_STATUS = {
   APPROVED: 'approved',
   PENDING: 'pending',
   FLAGGED: 'flagged',
 };
-
-// ----------------------------------------------------------------------
-// DRIVER STATUS
-// ----------------------------------------------------------------------
 
 export const DRIVER_STATUS = {
   ACTIVE: 'active',
@@ -96,19 +60,11 @@ export const DRIVER_STATUS = {
   REJECTED: 'rejected',
 };
 
-// ----------------------------------------------------------------------
-// DRIVER ONLINE STATUS
-// ----------------------------------------------------------------------
-
 export const DRIVER_ONLINE_STATUS = {
   ONLINE: 'online',
   ON_TRIP: 'on_trip',
   OFFLINE: 'offline',
 };
-
-// ----------------------------------------------------------------------
-// ASSIGNMENT RULE
-// ----------------------------------------------------------------------
 
 export const ASSIGNMENT_RULE = {
   MANUAL: 'manual',
@@ -116,20 +72,12 @@ export const ASSIGNMENT_RULE = {
   ROUND_ROBIN: 'round_robin',
 };
 
-// ----------------------------------------------------------------------
-// TRIP STATUS
-// ----------------------------------------------------------------------
-
 export const TRIP_STATUS = {
   COMPLETED: 'completed',
   CANCELLED: 'cancelled',
   DISPUTED: 'disputed',
   ONGOING: 'ongoing',
 };
-
-// ----------------------------------------------------------------------
-// OTP EVENT TYPE
-// ----------------------------------------------------------------------
 
 export const OTP_EVENT_TYPE = {
   GENERATED: 'generated',
@@ -139,20 +87,12 @@ export const OTP_EVENT_TYPE = {
   RESENT: 'resent',
 };
 
-// ----------------------------------------------------------------------
-// INCIDENT TYPE
-// ----------------------------------------------------------------------
-
 export const INCIDENT_TYPE = {
   ACCIDENT: 'accident',
   DAMAGE: 'damage',
   SOS: 'sos',
   BREAKDOWN: 'breakdown',
 };
-
-// ----------------------------------------------------------------------
-// INCIDENT SEVERITY
-// ----------------------------------------------------------------------
 
 export const INCIDENT_SEVERITY = {
   LOW: 'low',
@@ -161,23 +101,12 @@ export const INCIDENT_SEVERITY = {
   CRITICAL: 'critical',
 };
 
-// ----------------------------------------------------------------------
-// INCIDENT STATUS
-// ----------------------------------------------------------------------
-
 export const INCIDENT_STATUS = {
   OPEN: 'open',
   INVESTIGATING: 'investigating',
   RESOLVED: 'resolved',
   CLOSED: 'closed',
 };
-
-// ----------------------------------------------------------------------
-// CATEGORY PRICING RULES
-//
-// Platform level rules each vehicle category must respect.
-// Vehicle pricing outside these bands is flagged for review.
-// ----------------------------------------------------------------------
 
 export const CATEGORY_PRICING_RULES = [
   {
@@ -246,10 +175,6 @@ export const CATEGORY_PRICING_RULES = [
     maxVehicleAge: 9,
   },
 ];
-
-// ----------------------------------------------------------------------
-// CAR OWNER MOCK DATA
-// ----------------------------------------------------------------------
 
 export const DRIVER_KPIS = [
   {
@@ -344,10 +269,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
 
     lastActive: '2026-08-31T18:20:00.000Z',
 
-    // --------------------------------------------------------------
-    // FLEET PERFORMANCE
-    // --------------------------------------------------------------
-
     performance: {
       averageRating: 4.8,
 
@@ -366,10 +287,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
       last30DaysTrips: 388,
     },
 
-    // --------------------------------------------------------------
-    // EARNINGS
-    // --------------------------------------------------------------
-
     earnings: {
       currency: 'GBP',
 
@@ -381,10 +298,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
 
       commissionRate: 20,
     },
-
-    // --------------------------------------------------------------
-    // DRIVER ASSIGNMENT RULES
-    // --------------------------------------------------------------
 
     assignment: {
       mode: ASSIGNMENT_RULE.NEAREST,
@@ -407,10 +320,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
 
       lastUpdatedBy: 'Operations Admin',
     },
-
-    // --------------------------------------------------------------
-    // VEHICLES
-    // --------------------------------------------------------------
 
     vehicles: [
       {
@@ -795,10 +704,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
       },
     ],
 
-    // --------------------------------------------------------------
-    // DRIVERS
-    // --------------------------------------------------------------
-
     drivers: [
       {
         _id: 'driver001',
@@ -1163,10 +1068,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
       },
     ],
 
-    // --------------------------------------------------------------
-    // TRIPS (AUDIT)
-    // --------------------------------------------------------------
-
     trips: [
       {
         _id: 'trip001',
@@ -1300,10 +1201,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
       },
     ],
 
-    // --------------------------------------------------------------
-    // INCIDENTS
-    // --------------------------------------------------------------
-
     incidents: [
       {
         _id: 'incident001',
@@ -1371,10 +1268,6 @@ export const CAR_OWNERS_DUMMY_DATA = [
         resolution: 'Insurance settled in full. Vehicle repaired and re-inspected before returning to the market.',
       },
     ],
-
-    // --------------------------------------------------------------
-    // ADMIN NOTES
-    // --------------------------------------------------------------
 
     adminNotes: [
       { _id: 'note001', text: 'Fleet owner moved to nearest-driver assignment after dispatch trial.', createdBy: 'Operations Admin', createdAt: '2026-08-12T11:06:00.000Z' },
@@ -2859,26 +2752,11 @@ export const CAR_OWNERS_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// EXPIRY THRESHOLD
-//
-// Documents expiring inside this window are surfaced as
-// "expiring soon" and are queued for auto suspension.
-// ----------------------------------------------------------------------
-
 export const EXPIRY_WARNING_DAYS = 30;
-
-// ----------------------------------------------------------------------
-// OWNER LOOKUP
-// ----------------------------------------------------------------------
 
 export function getCarOwnerById(id) {
   return CAR_OWNERS_DUMMY_DATA.find((owner) => owner._id === id);
 }
-
-// ----------------------------------------------------------------------
-// VEHICLE HELPERS
-// ----------------------------------------------------------------------
 
 export function getAllVehicles(owners = CAR_OWNERS_DUMMY_DATA) {
   return owners.flatMap((owner) =>
@@ -2896,10 +2774,6 @@ export function getPendingVehicles(owners = CAR_OWNERS_DUMMY_DATA) {
   return getAllVehicles(owners).filter((vehicle) => vehicle.status === VEHICLE_STATUS.PENDING || vehicle.status === VEHICLE_STATUS.CHANGES_REQUESTED);
 }
 
-// ----------------------------------------------------------------------
-// DRIVER HELPERS
-// ----------------------------------------------------------------------
-
 export function getAllDrivers(owners = CAR_OWNERS_DUMMY_DATA) {
   return owners.flatMap((owner) =>
     (owner.drivers || []).map((driver) => ({
@@ -2915,10 +2789,6 @@ export function getPendingDrivers(owners = CAR_OWNERS_DUMMY_DATA) {
   return getAllDrivers(owners).filter((driver) => driver.status === DRIVER_STATUS.PENDING);
 }
 
-// ----------------------------------------------------------------------
-// TRIP / INCIDENT HELPERS
-// ----------------------------------------------------------------------
-
 export function getAllTrips(owners = CAR_OWNERS_DUMMY_DATA) {
   return owners.flatMap((owner) => (owner.trips || []).map((trip) => ({ ...trip, ownerId: owner._id, ownerName: owner.name })));
 }
@@ -2926,12 +2796,6 @@ export function getAllTrips(owners = CAR_OWNERS_DUMMY_DATA) {
 export function getAllIncidents(owners = CAR_OWNERS_DUMMY_DATA) {
   return owners.flatMap((owner) => (owner.incidents || []).map((incident) => ({ ...incident, ownerId: owner._id, ownerName: owner.name })));
 }
-
-// ----------------------------------------------------------------------
-// DAYS UNTIL EXPIRY
-//
-// Returns null when there is no expiry date on the document.
-// ----------------------------------------------------------------------
 
 export function getDaysUntilExpiry(expiresAt, from = new Date()) {
   if (!expiresAt) {
@@ -2946,10 +2810,6 @@ export function getDaysUntilExpiry(expiresAt, from = new Date()) {
 
   return Math.ceil((target.getTime() - new Date(from).getTime()) / (1000 * 60 * 60 * 24));
 }
-
-// ----------------------------------------------------------------------
-// COMPLIANCE STATUS FROM AN EXPIRY DATE
-// ----------------------------------------------------------------------
 
 export function resolveComplianceStatus(expiresAt, from = new Date()) {
   const days = getDaysUntilExpiry(expiresAt, from);
@@ -2968,13 +2828,6 @@ export function resolveComplianceStatus(expiresAt, from = new Date()) {
 
   return COMPLIANCE_STATUS.VALID;
 }
-
-// ----------------------------------------------------------------------
-// VEHICLE COMPLIANCE SUMMARY
-//
-// Flattens the compliance block into rows the tracking tab renders,
-// and works out whether auto suspension should have fired.
-// ----------------------------------------------------------------------
 
 export function getVehicleComplianceItems(vehicle, from = new Date()) {
   const compliance = vehicle?.compliance || {};
@@ -3006,10 +2859,6 @@ export function getVehicleComplianceItems(vehicle, from = new Date()) {
   });
 }
 
-// ----------------------------------------------------------------------
-// AUTO SUSPENSION CHECK
-// ----------------------------------------------------------------------
-
 export function shouldAutoSuspend(vehicle, from = new Date()) {
   if (!vehicle?.compliance?.autoSuspend) {
     return false;
@@ -3017,10 +2866,6 @@ export function shouldAutoSuspend(vehicle, from = new Date()) {
 
   return getVehicleComplianceItems(vehicle, from).some((item) => item.status === COMPLIANCE_STATUS.EXPIRED);
 }
-
-// ----------------------------------------------------------------------
-// PRICING RULE LOOKUP + BREACH DETECTION
-// ----------------------------------------------------------------------
 
 export function getCategoryRule(category) {
   return CATEGORY_PRICING_RULES.find((rule) => rule.category === category);
@@ -3059,10 +2904,6 @@ export function getPricingBreaches(vehicle) {
 
   return breaches;
 }
-
-// ----------------------------------------------------------------------
-// FLEET SUMMARY FOR A SINGLE OWNER
-// ----------------------------------------------------------------------
 
 export function getFleetSummary(owner, from = new Date()) {
   const vehicles = owner?.vehicles || [];
@@ -3106,10 +2947,6 @@ export function getFleetSummary(owner, from = new Date()) {
     openIncidents: (owner?.incidents || []).filter((incident) => incident.status === INCIDENT_STATUS.OPEN || incident.status === INCIDENT_STATUS.INVESTIGATING).length,
   };
 }
-
-// ----------------------------------------------------------------------
-// DIRECTORY LEVEL STATS
-// ----------------------------------------------------------------------
 
 export function getCarOwnerStats(owners = CAR_OWNERS_DUMMY_DATA, from = new Date()) {
   const summaries = owners.map((owner) => getFleetSummary(owner, from));

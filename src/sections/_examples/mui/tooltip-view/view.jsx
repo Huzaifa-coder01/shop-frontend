@@ -18,15 +18,11 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const LONG_TEXT = `
 Aliquam eget finibus ante, non facilisis lectus. Sed vitae dignissim est, vel aliquam tellus.
 Praesent non nunc mollis, fermentum neque at, semper arcu.
 Nullam eget est sed sem iaculis gravida eget vitae justo.
 `;
-
-// ----------------------------------------------------------------------
 
 const CustomWidthTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -35,8 +31,6 @@ const CustomWidthTooltip = styled(({ className, ...props }) => (
 const NoMaxWidthTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
 ))({ [`& .${tooltipClasses.tooltip}`]: { maxWidth: 'none' } });
-
-// ----------------------------------------------------------------------
 
 export function TooltipView() {
   const DEMO = [

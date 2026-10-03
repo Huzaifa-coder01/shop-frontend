@@ -1,10 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// ----------------------------------------------------------------------
-// Shopper conveniences remembered on this device: recently viewed products
-// and the last checkout details (so returning customers don't retype them).
-// ----------------------------------------------------------------------
-
 const MAX_RECENT = 12;
 
 const browsingSlice = createSlice({

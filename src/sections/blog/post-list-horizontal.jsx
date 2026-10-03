@@ -4,8 +4,6 @@ import Pagination, { paginationClasses } from '@mui/material/Pagination';
 import { PostItemSkeleton } from './post-skeleton';
 import { PostItemHorizontal } from './post-item-horizontal';
 
-// ----------------------------------------------------------------------
-
 export function PostListHorizontal({ posts, loading }) {
   const renderLoading = <PostItemSkeleton variant="horizontal" />;
 

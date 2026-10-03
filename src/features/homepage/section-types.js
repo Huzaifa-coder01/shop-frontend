@@ -1,5 +1,3 @@
-// UI metadata for homepage CMS section types.
-
 export const HOMEPAGE_SECTION_TYPES = {
   announcement: { label: 'Announcement Bar', icon: 'solar:bell-bing-bold-duotone' },
   hero: { label: 'Hero Banner', icon: 'solar:gallery-wide-bold-duotone' },

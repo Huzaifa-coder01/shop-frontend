@@ -24,8 +24,6 @@ import { CurrencyFormDialog } from './components/currency-form-dialog';
 import { CurrencyStatsCards } from './components/currency-stats-cards';
 import { CurrencyTableRow } from './components/currency-table-row';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'currency', label: 'Currency', minWidth: 360 },
   { id: 'symbol', label: 'Symbol', width: 120 },
@@ -50,8 +48,6 @@ const DEFAULT_CURRENCY = {
   enabled: true,
   isDefault: false,
 };
-
-// ----------------------------------------------------------------------
 
 export default function CurrencyView() {
   const formDialog = useBoolean();

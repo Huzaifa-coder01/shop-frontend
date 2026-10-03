@@ -17,8 +17,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { FILTER_PARAMS, filterProducts } from 'src/features/products/filter-utils';
 
-// ----------------------------------------------------------------------
-
 const GROUPS = [
   { key: 'seasons', label: 'Season', options: SEASONS.map((v) => ({ id: v, label: v })) },
   { key: 'suitTypes', label: 'Suit Type', options: SUIT_TYPES.map((v) => ({ id: v, label: v })) },

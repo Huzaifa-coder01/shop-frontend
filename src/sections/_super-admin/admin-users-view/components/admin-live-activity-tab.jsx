@@ -24,8 +24,6 @@ import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 import { ACTIVITY_TYPE_ICON, DEPARTMENT_MAP, getEffectiveStatus, trend } from '../admin-users-config';
 import { LIVE_ACTIVITY_POOL, getActivity, pushActivity, ADMINS_PREVIOUS_PERIOD } from '../mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const LIVE_INTERVAL_MS = 6000;
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
@@ -42,8 +40,6 @@ const PULSE_SX = {
 };
 
 export const isOnline = (admin) => admin.sessions?.length > 0 && getEffectiveStatus(admin) === 'Active';
-
-// ----------------------------------------------------------------------
 
 export function AdminLiveActivityTab({ admins, roles, currentAdmin, onForceLogout }) {
   const [feed, setFeed] = useState(getActivity);

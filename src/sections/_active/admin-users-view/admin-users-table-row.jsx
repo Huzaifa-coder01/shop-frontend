@@ -31,28 +31,12 @@ function PermissionsCell({ permissions }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// Row actions are intentionally minimal: View, Edit, Reset Password.
-// Suspend/Reactivate and Remove live only in the detail modal (status is
-// already editable there via the quick form's Status field). Super Admin
-// rows are view-only — no more than one Super Admin can exist and their
-// record can never be edited, so Edit + Reset Password are hidden.
-// ----------------------------------------------------------------------
-
 export const AdminUsersTableRow = memo(({ row, serialNumber, onViewRow, onEditRow, onResetPasswordRow }) => {
   const isSuperAdmin = row.role === 'Super Admin';
 
   const actions = [
     { key: 'view', icon: 'solar:eye-bold', tooltip: 'View Details', onClick: onViewRow },
     { key: 'edit', icon: 'solar:pen-bold', tooltip: 'Edit User', onClick: onEditRow, hidden: isSuperAdmin },
-    // {
-    //   key: 'reset-password',
-    //   icon: 'solar:key-minimalistic-square-bold',
-    //   tooltip: 'Reset Password',
-    //   color: 'info',
-    //   onClick: onResetPasswordRow,
-    //   hidden: isSuperAdmin,
-    // },
   ];
 
   return (

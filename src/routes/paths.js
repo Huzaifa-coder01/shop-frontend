@@ -2,8 +2,6 @@ import { paramCase } from 'src/utils/change-case';
 
 import { _id, _postTitles } from 'src/_mock/assets';
 
-// ----------------------------------------------------------------------
-
 const MOCK_ID = _id[1];
 
 const MOCK_TITLE = _postTitles[2];
@@ -16,8 +14,6 @@ const ROOTS = {
   SUPER_ADMIN_DASHBOARD: '/super-admin-dashboard',
   ADMIN: '/admin',
 };
-
-// ----------------------------------------------------------------------
 
 export const paths = {
   comingSoon: '/coming-soon',
@@ -48,7 +44,6 @@ export const paths = {
     details: (title) => `/post/${paramCase(title)}`,
     demo: { details: `/post/${paramCase(MOCK_TITLE)}` },
   },
-  // NEW INSAF CLOTH HOUSE - public store
   shop: {
     root: '/',
     products: '/products',
@@ -61,7 +56,6 @@ export const paths = {
     trackOrder: '/track-order',
     search: (query) => (query ? `/search?q=${encodeURIComponent(query)}` : '/search'),
   },
-  // NEW INSAF CLOTH HOUSE - admin panel
   admin: {
     root: ROOTS.ADMIN,
     products: {
@@ -86,7 +80,6 @@ export const paths = {
     reports: `${ROOTS.ADMIN}/reports`,
     settings: `${ROOTS.ADMIN}/settings`,
   },
-  // AUTH
   auth: {
     amplify: {
       signIn: `${ROOTS.AUTH}/amplify/sign-in`,
@@ -135,7 +128,6 @@ export const paths = {
       verify: `${ROOTS.AUTH_DEMO}/centered/verify`,
     },
   },
-  // DASHBOARD
   dashboard: {
     root: ROOTS.DASHBOARD,
     mail: `${ROOTS.DASHBOARD}/mail`,
@@ -151,11 +143,6 @@ export const paths = {
     income: `${ROOTS.DASHBOARD}/category/income`,
     expense: `${ROOTS.DASHBOARD}/category/expense`,
     profile: `${ROOTS.DASHBOARD}/profile`,
-    // category: {
-    //   app: `${ROOTS.DASHBOARD}/app`,
-    //   income: `${ROOTS.DASHBOARD}/income`,
-    //   expense: `${ROOTS.DASHBOARD}/expense`,
-    // },
 
     general: {
       app: `${ROOTS.DASHBOARD}/app`,
@@ -237,16 +224,8 @@ export const paths = {
       },
     },
   },
-  // ADMIN DASHBOARD
   adminDashboard: {
     root: `${ROOTS.ADMIN_DASHBOARD}`,
-    // mail: `${ROOTS.ADMIN_DASHBOARD}/mail`,
-    // chat: `${ROOTS.ADMIN_DASHBOARD}/chat`,
-    // blank: `${ROOTS.ADMIN_DASHBOARD}/blank`,
-    // kanban: `${ROOTS.ADMIN_DASHBOARD}/kanban`,
-    // calendar: `${ROOTS.ADMIN_DASHBOARD}/calendar`,
-    // fileManager: `${ROOTS.ADMIN_DASHBOARD}/file-manager`,
-    // permission: `${ROOTS.ADMIN_DASHBOARD}/permission`,
     profile: `${ROOTS.ADMIN_DASHBOARD}/profile`,
 
     customers: `${ROOTS.ADMIN_DASHBOARD}/customers`,
@@ -278,17 +257,6 @@ export const paths = {
       emailCampaigns: `${ROOTS.ADMIN_DASHBOARD}/marketing/email-campaigns`,
       featuredListings: `${ROOTS.ADMIN_DASHBOARD}/marketing/featured-listings`,
     },
-    // // analytics: `${ROOTS.ADMIN_DASHBOARD}/analytics`,
-    // // currency: `${ROOTS.ADMIN_DASHBOARD}/currency`,
-    // // modes: `${ROOTS.ADMIN_DASHBOARD}/modes`,
-    // adminUsers: `${ROOTS.ADMIN_DASHBOARD}/admin-users`,
-
-    // feesRevenue: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/fees-revenue`,
-    //   feeConfiguration: `${ROOTS.ADMIN_DASHBOARD}/fees-revenue/fee-configuration`,
-    //   revenueReports: `${ROOTS.ADMIN_DASHBOARD}/fees-revenue/revenue-reports`,
-    //   payout: `${ROOTS.ADMIN_DASHBOARD}/fees-revenue/payout`,
-    // },
 
     settings: {
       root: `${ROOTS.ADMIN_DASHBOARD}/settings`,
@@ -297,97 +265,9 @@ export const paths = {
       privacy: `${ROOTS.ADMIN_DASHBOARD}/settings/privacy`,
       about: `${ROOTS.ADMIN_DASHBOARD}/settings/about`,
     },
-
-    // sample: `${ROOTS.ADMIN_DASHBOARD}/sample`,
-    // general: {
-    //   app: `${ROOTS.ADMIN_DASHBOARD}/app`,
-    //   ecommerce: `${ROOTS.ADMIN_DASHBOARD}/ecommerce`,
-    //   analytics: `${ROOTS.ADMIN_DASHBOARD}/analytics`,
-    //   banking: `${ROOTS.ADMIN_DASHBOARD}/banking`,
-    //   booking: `${ROOTS.ADMIN_DASHBOARD}/booking`,
-    //   file: `${ROOTS.ADMIN_DASHBOARD}/file`,
-    //   course: `${ROOTS.ADMIN_DASHBOARD}/course`,
-    // },
-    // user: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/user`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/user/new`,
-    //   list: `${ROOTS.ADMIN_DASHBOARD}/user/list`,
-    //   cards: `${ROOTS.ADMIN_DASHBOARD}/user/cards`,
-    //   profile: `${ROOTS.ADMIN_DASHBOARD}/user/profile`,
-    //   account: `${ROOTS.ADMIN_DASHBOARD}/user/account`,
-    //   edit: (id) => `${ROOTS.ADMIN_DASHBOARD}/user/${id}/edit`,
-    //   demo: {
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/user/${MOCK_ID}/edit`,
-    //   },
-    // },
-    // product: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/product`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/product/new`,
-    //   details: (id) => `${ROOTS.ADMIN_DASHBOARD}/product/${id}`,
-    //   edit: (id) => `${ROOTS.ADMIN_DASHBOARD}/product/${id}/edit`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/product/${MOCK_ID}`,
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/product/${MOCK_ID}/edit`,
-    //   },
-    // },
-    // invoice: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/invoice`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/invoice/new`,
-    //   details: (id) => `${ROOTS.ADMIN_DASHBOARD}/invoice/${id}`,
-    //   edit: (id) => `${ROOTS.ADMIN_DASHBOARD}/invoice/${id}/edit`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/invoice/${MOCK_ID}`,
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/invoice/${MOCK_ID}/edit`,
-    //   },
-    // },
-    // post: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/post`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/post/new`,
-    //   details: (title) => `${ROOTS.ADMIN_DASHBOARD}/post/${paramCase(title)}`,
-    //   edit: (title) => `${ROOTS.ADMIN_DASHBOARD}/post/${paramCase(title)}/edit`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/post/${paramCase(MOCK_TITLE)}`,
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/post/${paramCase(MOCK_TITLE)}/edit`,
-    //   },
-    // },
-    // order: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/order`,
-    //   details: (id) => `${ROOTS.ADMIN_DASHBOARD}/order/${id}`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/order/${MOCK_ID}`,
-    //   },
-    // },
-    // job: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/job`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/job/new`,
-    //   details: (id) => `${ROOTS.ADMIN_DASHBOARD}/job/${id}`,
-    //   edit: (id) => `${ROOTS.ADMIN_DASHBOARD}/job/${id}/edit`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/job/${MOCK_ID}`,
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/job/${MOCK_ID}/edit`,
-    //   },
-    // },
-    // tour: {
-    //   root: `${ROOTS.ADMIN_DASHBOARD}/tour`,
-    //   new: `${ROOTS.ADMIN_DASHBOARD}/tour/new`,
-    //   details: (id) => `${ROOTS.ADMIN_DASHBOARD}/tour/${id}`,
-    //   edit: (id) => `${ROOTS.ADMIN_DASHBOARD}/tour/${id}/edit`,
-    //   demo: {
-    //     details: `${ROOTS.ADMIN_DASHBOARD}/tour/${MOCK_ID}`,
-    //     edit: `${ROOTS.ADMIN_DASHBOARD}/tour/${MOCK_ID}/edit`,
-    //   },
-    // },
   },
-  // SUPER ADMIN DASHBOARD
   superAdminDashboard: {
     root: `${ROOTS.SUPER_ADMIN_DASHBOARD}`,
-    // mail: `${ROOTS.SUPER_ADMIN_DASHBOARD}/mail`,
-    // chat: `${ROOTS.SUPER_ADMIN_DASHBOARD}/chat`,
-    // blank: `${ROOTS.SUPER_ADMIN_DASHBOARD}/blank`,
-    // kanban: `${ROOTS.SUPER_ADMIN_DASHBOARD}/kanban`,
-    // calendar: `${ROOTS.SUPER_ADMIN_DASHBOARD}/calendar`,
-    // fileManager: `${ROOTS.SUPER_ADMIN_DASHBOARD}/file-manager`,
-    // permission: `${ROOTS.SUPER_ADMIN_DASHBOARD}/permission`,
     profile: `${ROOTS.SUPER_ADMIN_DASHBOARD}/profile`,
 
     backups: `${ROOTS.SUPER_ADMIN_DASHBOARD}/backups`,

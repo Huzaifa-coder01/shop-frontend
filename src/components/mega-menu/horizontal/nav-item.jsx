@@ -7,8 +7,6 @@ import ButtonBase from '@mui/material/ButtonBase';
 import { Iconify } from '../../iconify';
 import { useNavItem, stateClasses, sharedStyles, navSectionClasses } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export const NavItem = forwardRef(
   (
     {
@@ -16,7 +14,6 @@ export const NavItem = forwardRef(
       icon,
       info,
       title,
-      //
       open,
       render,
       active,
@@ -84,8 +81,6 @@ export const NavItem = forwardRef(
   }
 );
 
-// ----------------------------------------------------------------------
-
 const StyledNavItem = styled(ButtonBase, {
   shouldForwardProp: (prop) => prop !== 'active' && prop !== 'open' && prop !== 'disabled',
 })(({ active, open, disabled, theme }) => ({
@@ -111,7 +106,6 @@ const StyledNavItem = styled(ButtonBase, {
   },
   [`& .${navSectionClasses.item.arrow}`]: { ...sharedStyles.arrow },
   [`& .${navSectionClasses.item.info}`]: { ...sharedStyles.info },
-  // State
   ...(active && {
     color: 'var(--nav-item-active-color)',
   }),

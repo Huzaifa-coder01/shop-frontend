@@ -4,8 +4,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { StatCard } from './stat-card';
 
-// ----------------------------------------------------------------------
-
 export function CustomerWalletTab({ user }) {
   const payments = user?.payments || [];
 

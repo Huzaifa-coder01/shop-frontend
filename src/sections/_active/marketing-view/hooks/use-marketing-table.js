@@ -6,15 +6,6 @@ import { useTable } from 'src/components/table';
 
 import { buildDefaultFilters, DEFAULT_DENSE } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-// Every Marketing tab is the same client-side list: filter the in-memory
-// rows, paginate them, and feed the status tabs a per-option count. Rather
-// than repeat that six times, each tab supplies its own rows, filter
-// fields and `matcher` predicate and gets the wired state back. Swapping a
-// tab to a real endpoint later means replacing `rows` and the predicate,
-// not the table plumbing.
-// ----------------------------------------------------------------------
-
 export function useMarketingTable({ rows, filterFields, matcher, statusKey = 'status', defaultOrderBy = 'id', loadingDelay = 400 }) {
   const defaultFilters = useMemo(() => buildDefaultFilters(filterFields), [filterFields]);
 

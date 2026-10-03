@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------------
-// Security and risk mock data — the side of System Health that watches
-// people rather than machines: suspicious logins, the incident log, the
-// fraud rules that score transactions, and the blacklist.
-//
-// References line up with the rest of the panel: the same cities, the
-// same gateways, the same admins.
-// ----------------------------------------------------------------------
-
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -14,10 +5,6 @@ const DAY = 24 * HOUR;
 const minutesAgo = (value) => new Date(Date.now() - value * MINUTE).toISOString();
 const hoursAgo = (value) => new Date(Date.now() - value * HOUR).toISOString();
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
-
-// ----------------------------------------------------------------------
-// 10. LOGIN ANOMALIES — impossible travel and new device
-// ----------------------------------------------------------------------
 
 export const LOGIN_ANOMALIES = [
   {
@@ -124,10 +111,6 @@ export const LOGIN_ANOMALIES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 11. INCIDENT LOG
-// ----------------------------------------------------------------------
-
 export const INCIDENTS = [
   {
     id: 'INC-0412',
@@ -209,10 +192,6 @@ export const INCIDENTS = [
     resolution: 'Range rate-limited at the edge, affected passwords force-reset, and a velocity rule added to the fraud engine.',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 12. FRAUD RULE ENGINE — thresholds, velocity and risk scoring
-// ----------------------------------------------------------------------
 
 export const FRAUD_RULES = [
   {
@@ -308,17 +287,12 @@ export const FRAUD_RULES = [
   },
 ];
 
-// A transaction is held once its accumulated risk points cross this line
 export const RISK_THRESHOLDS = { review: 40, block: 70 };
 
 export const RISK_DISTRIBUTION = {
   categories: ['0–19', '20–39', '40–59', '60–79', '80–100'],
   counts: [18420, 3240, 486, 142, 38],
 };
-
-// ----------------------------------------------------------------------
-// 13. BLACKLIST — users, devices and payment methods
-// ----------------------------------------------------------------------
 
 export const BLACKLIST = [
   {
@@ -389,10 +363,6 @@ export const BLACKLIST = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-
 let anomalies = [...LOGIN_ANOMALIES];
 let incidents = [...INCIDENTS];
 let fraudRules = [...FRAUD_RULES];
@@ -403,14 +373,10 @@ export const getIncidents = () => incidents;
 export const getFraudRules = () => fraudRules;
 export const getBlacklist = () => blacklist;
 
-// --- 10. login anomalies ---
-
 export function resolveAnomaly(anomalyId, status, actor = 'Super Admin') {
   anomalies = anomalies.map((item) => (item.id === anomalyId ? { ...item, status, reviewedBy: actor } : item));
   return anomalies;
 }
-
-// --- 11. incidents ---
 
 export function resolveIncident(incidentId, resolution, actor = 'Super Admin') {
   const now = new Date().toISOString();
@@ -426,14 +392,10 @@ export function resolveIncident(incidentId, resolution, actor = 'Super Admin') {
   return incidents;
 }
 
-// --- 12. fraud rules ---
-
 export function toggleFraudRule(ruleId) {
   fraudRules = fraudRules.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule));
   return fraudRules;
 }
-
-// --- 13. blacklist ---
 
 export function removeFromBlacklist(entryId) {
   blacklist = blacklist.filter((entry) => entry.id !== entryId);

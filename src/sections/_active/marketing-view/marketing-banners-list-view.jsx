@@ -21,8 +21,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { BANNER_FILTER_FIELDS, BANNER_TABLE_HEAD } from './marketing-config';
 import { MARKETING_BANNER_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesBannerFilters(banner, filterState) {
   if (filterState.status !== 'all' && banner.status !== filterState.status) return false;
 
@@ -34,20 +32,12 @@ function matchesBannerFilters(banner, filterState) {
     if (!haystack.includes(query)) return false;
   }
 
-  // A banner matches the range if its live window overlaps it at all,
-  // rather than requiring the start date alone to fall inside.
   const { startDate, endDate } = filterState.dateRange || {};
   if (startDate && dayjs(banner.endDate).isBefore(dayjs(startDate).startOf('day'))) return false;
   if (endDate && dayjs(banner.startDate).isAfter(dayjs(endDate).endOf('day'))) return false;
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Banner & promotion manager for the app home screens. Admins create a
-// banner, point it at a placement and audience, schedule its live window,
-// order it with a priority, and pause it without deleting it.
-// ----------------------------------------------------------------------
 
 export function MarketingBannersListView() {
   const [banners, setBanners] = useState(MARKETING_BANNER_DUMMY_DATA);

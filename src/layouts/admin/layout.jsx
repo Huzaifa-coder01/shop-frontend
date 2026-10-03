@@ -12,8 +12,6 @@ import { useGetReviewsQuery, useGetDashboardQuery } from 'src/store/Reducer/shop
 import { AdminHeader } from './admin-header';
 import { AdminSidebar, ADMIN_SIDEBAR_WIDTH } from './admin-sidebar';
 
-// ----------------------------------------------------------------------
-
 function useAdminBadges() {
   const { data: dashboard } = useGetDashboardQuery();
   const { data: pendingReviews } = useGetReviewsQuery({ status: 'Pending' });
@@ -30,12 +28,10 @@ export function AdminLayout({ children }) {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-      {/* Desktop: persistent sidebar */}
       <Drawer variant="permanent" open sx={{ display: { xs: 'none', lg: 'block' } }} PaperProps={{ sx: { width: ADMIN_SIDEBAR_WIDTH, border: 'none' } }}>
         <AdminSidebar badges={badges} />
       </Drawer>
 
-      {/* Mobile & tablet: temporary drawer */}
       <Drawer
         variant="temporary"
         open={nav.value}

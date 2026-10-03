@@ -7,8 +7,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { STORE_NAV } from './nav-config';
 
-// ----------------------------------------------------------------------
-
 export const isNavActive = (pathname, href) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
 
 export function MainNavigation() {

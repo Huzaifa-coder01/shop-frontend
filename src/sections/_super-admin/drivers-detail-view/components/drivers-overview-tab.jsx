@@ -16,8 +16,6 @@ import { ASSIGNMENT_MODE_META, CAR_OWNER_STATUS_COLOR, COMPLIANCE_STATUS_COLOR, 
 
 import { getFleetSummary, VEHICLE_STATUS } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function DriversOverviewTab({ owner }) {
   const vehicles = owner?.vehicles || [];
 
@@ -26,10 +24,6 @@ export function DriversOverviewTab({ owner }) {
   const assignmentMeta = ASSIGNMENT_MODE_META[owner?.assignment?.mode];
 
   const complianceStatus = summary.expiredDocuments > 0 ? 'expired' : summary.expiringDocuments > 0 ? 'expiring_soon' : 'valid';
-
-  // --------------------------------------------------------------------
-  // FLEET BREAKDOWN BY CATEGORY
-  // --------------------------------------------------------------------
 
   const categoryBreakdown = vehicles.reduce((accumulator, vehicle) => {
     const key = vehicle?.category || 'unknown';
@@ -41,7 +35,6 @@ export function DriversOverviewTab({ owner }) {
 
   return (
     <Grid container spacing={3}>
-      {/* LEFT */}
 
       <Grid xs={12} md={5}>
         <Stack spacing={3}>
@@ -83,8 +76,6 @@ export function DriversOverviewTab({ owner }) {
             </Stack>
           </Card>
 
-          {/* FLEET HEALTH */}
-
           <Card>
             <CardHeader title="Fleet Health" subheader="Share of the fleet available to riders right now" />
 
@@ -100,8 +91,6 @@ export function DriversOverviewTab({ owner }) {
           </Card>
         </Stack>
       </Grid>
-
-      {/* RIGHT */}
 
       <Grid xs={12} md={7}>
         <Stack spacing={3}>
@@ -127,8 +116,6 @@ export function DriversOverviewTab({ owner }) {
               <MetricCard title="Open Incidents" value={summary.openIncidents} subtitle="Accidents, damage and SOS" icon="solar:danger-triangle-bold" />
             </Grid>
           </Grid>
-
-          {/* PERFORMANCE */}
 
           <Card>
             <CardHeader title="Fleet Performance" subheader="Rolling performance across every driver on the account" />
@@ -159,8 +146,6 @@ export function DriversOverviewTab({ owner }) {
               </Grid>
             </Grid>
           </Card>
-
-          {/* FLEET COMPOSITION */}
 
           <Card>
             <CardHeader title="Fleet Composition" subheader="Vehicles by status and category" />
@@ -220,8 +205,6 @@ export function DriversOverviewTab({ owner }) {
             </Stack>
           </Card>
 
-          {/* COMPLIANCE SNAPSHOT */}
-
           <Card>
             <CardHeader title="Compliance Snapshot" subheader="Registration, insurance, MOT and licence expiry" />
 
@@ -252,8 +235,6 @@ export function DriversOverviewTab({ owner }) {
     </Grid>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Row({ icon, label, value }) {
   return (
@@ -289,8 +270,6 @@ Row.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function MetricCard({ title, value, subtitle, icon }) {
   return (
@@ -352,8 +331,6 @@ MetricCard.propTypes = {
   icon: PropTypes.string.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function PerformanceItem({ icon, label, value }) {
   return (
     <Stack direction="row" spacing={1.5} alignItems="center">
@@ -394,8 +371,6 @@ PerformanceItem.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function ProgressRow({ label, value, total, color = 'primary' }) {
   const percentage = total ? Math.round((value / total) * 100) : 0;
@@ -440,8 +415,6 @@ ProgressRow.propTypes = {
   color: PropTypes.string,
 };
 
-// ----------------------------------------------------------------------
-
 function StatusRow({ label, value, status }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between">
@@ -463,8 +436,6 @@ StatusRow.propTypes = {
   value: PropTypes.number,
   status: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

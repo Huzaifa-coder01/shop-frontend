@@ -24,8 +24,6 @@ import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 import { fUsd } from '../commission-master-config';
 import { ESCROW_LEDGER } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'id', label: 'Entry', minWidth: 130 },
   { id: 'date', label: 'Date', minWidth: 170 },
@@ -88,8 +86,6 @@ function matchesFilters(row, state) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
 
 export function EscrowLedgerTab() {
   const table = useTable({ defaultRowsPerPage: 10, defaultDense: true });

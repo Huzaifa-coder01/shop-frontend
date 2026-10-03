@@ -3,11 +3,8 @@ export const languages = ['en', 'fr', 'vi', 'cn', 'ar'];
 export const defaultNS = 'common';
 export const cookieName = 'i18next';
 
-// ----------------------------------------------------------------------
-
 export function i18nOptions(lng = fallbackLng, ns = defaultNS) {
   return {
-    // debug: true,
     lng,
     fallbackLng,
     ns,
@@ -16,8 +13,6 @@ export function i18nOptions(lng = fallbackLng, ns = defaultNS) {
     supportedLngs: languages,
   };
 }
-
-// ----------------------------------------------------------------------
 
 export const changeLangMessages = {
   en: {

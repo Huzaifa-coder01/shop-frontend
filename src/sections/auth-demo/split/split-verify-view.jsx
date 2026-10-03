@@ -15,8 +15,6 @@ import { EmailInboxIcon } from 'src/assets/icons';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const VerifySchema = zod.object({
   code: zod
     .string()
@@ -27,8 +25,6 @@ export const VerifySchema = zod.object({
     .min(1, { message: 'Email is required!' })
     .email({ message: 'Email must be a valid email address!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function SplitVerifyView() {
   const defaultValues = { code: '', email: '' };

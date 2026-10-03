@@ -15,8 +15,6 @@ import {
   CarouselArrowBasicButtons,
 } from '../../carousel';
 
-// ----------------------------------------------------------------------
-
 export function MenuCarousel({ slides, displayCount = 8, sx }) {
   const carousel = useCarousel({ slidesToShow: displayCount, slidesToScroll: displayCount });
 

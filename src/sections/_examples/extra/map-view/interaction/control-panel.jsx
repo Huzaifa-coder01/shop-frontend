@@ -7,8 +7,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 const StyledRow = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
@@ -18,15 +16,11 @@ const StyledRow = styled('div')(({ theme }) => ({
   '&:not(:last-of-type)': { marginBottom: theme.spacing(1) },
 }));
 
-// ----------------------------------------------------------------------
-
 const camelPattern = /(^|[A-Z])[a-z]*/g;
 
 function formatSettingName(name) {
   return name.match(camelPattern)?.join(' ');
 }
-
-// ----------------------------------------------------------------------
 
 export function ControlPanel({ settings, onChange }) {
   const renderSetting = (name, value) => {

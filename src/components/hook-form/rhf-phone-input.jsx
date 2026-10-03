@@ -2,8 +2,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { PhoneInput } from '../phone-input';
 
-// ----------------------------------------------------------------------
-
 export function RHFPhoneInput({ name, helperText, ...other }) {
   const { control, setValue } = useFormContext();
 

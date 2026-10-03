@@ -25,8 +25,6 @@ import { FeeConfigurationStatsCards } from './components/fee-configuration-stats
 import { FeeConfigurationTableRow } from './components/fee-configuration-table-row';
 import { DEFAULT_DENSE, DEFAULT_FEE_CONFIG, INITIAL_FEE_CONFIGS, SHOW_DENSE_TOGGLE, TRANSACTION_TYPES } from './fee-configuration-config';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'transactionType', label: 'Transaction type', minWidth: 280 },
   { id: 'feeType', label: 'Fee type', width: 140 },

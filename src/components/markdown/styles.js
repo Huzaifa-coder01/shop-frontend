@@ -6,8 +6,6 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { markdownClasses } from './classes';
 
-// ----------------------------------------------------------------------
-
 const MARGIN = '0.75em';
 
 export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
@@ -15,9 +13,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
     marginTop: 0,
     marginBottom: MARGIN,
   },
-  /**
-   * Heading & Paragraph
-   */
   h1: { ...theme.typography.h1, marginTop: 40, marginBottom: 8 },
   h2: { ...theme.typography.h2, marginTop: 40, marginBottom: 8 },
   h3: { ...theme.typography.h3, marginTop: 24, marginBottom: 8 },
@@ -25,9 +20,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
   h5: { ...theme.typography.h5, marginTop: 24, marginBottom: 8 },
   h6: { ...theme.typography.h6, marginTop: 24, marginBottom: 8 },
   p: { ...theme.typography.body1, marginBottom: '1.25rem' },
-  /**
-   * Hr Divider
-   */
   hr: {
     flexShrink: 0,
     borderWidth: 0,
@@ -38,18 +30,12 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
     borderBottomWidth: 'thin',
     borderColor: theme.vars.palette.divider,
   },
-  /**
-   * Image
-   */
   [`& .${markdownClasses.content.image}`]: {
     width: '100%',
     height: 'auto',
     maxWidth: '100%',
     margin: 'auto auto 1.25em',
   },
-  /**
-   * List
-   */
   '& ul': {
     listStyleType: 'disc',
   },
@@ -60,9 +46,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
       '& > p': { margin: 0, display: 'inline-block' },
     },
   },
-  /**
-   * Blockquote
-   */
   '& blockquote': {
     lineHeight: 1.5,
     fontSize: '1.5em',
@@ -91,9 +74,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
       color: theme.vars.palette.text.disabled,
     },
   },
-  /**
-   * Code inline
-   */
   [`& .${markdownClasses.content.codeInline}`]: {
     padding: theme.spacing(0.25, 0.5),
     color: theme.vars.palette.text.secondary,
@@ -101,9 +81,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
     borderRadius: theme.shape.borderRadius / 2,
     backgroundColor: varAlpha(theme.vars.palette.grey['500Channel'], 0.2),
   },
-  /**
-   * Code Block
-   */
   [`& .${markdownClasses.content.codeBlock}`]: {
     position: 'relative',
     '& pre': {
@@ -116,9 +93,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
       '& code': { fontSize: theme.typography.body2.fontSize },
     },
   },
-  /**
-   * Table
-   */
   table: {
     width: '100%',
     borderCollapse: 'collapse',
@@ -126,9 +100,6 @@ export const StyledRoot = styled(ReactMarkdown)(({ theme }) => ({
     'th, td': { padding: theme.spacing(1), border: `1px solid ${theme.vars.palette.divider}` },
     'tbody tr:nth-of-type(odd)': { backgroundColor: theme.vars.palette.background.neutral },
   },
-  /**
-   * Checkbox
-   */
   input: {
     '&[type=checkbox]': {
       position: 'relative',

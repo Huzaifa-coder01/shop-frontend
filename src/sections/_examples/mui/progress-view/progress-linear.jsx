@@ -3,11 +3,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['inherit', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
-
-// ----------------------------------------------------------------------
 
 export function ProgressLinear({ progress, buffer }) {
   return (

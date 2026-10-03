@@ -23,8 +23,6 @@ import { NavSectionVertical, NavSectionVerticalItem } from 'src/components/nav-s
 
 import { NAV_ITEMS } from './data';
 
-// ----------------------------------------------------------------------
-
 const defaultConfig = {
   gap: 4,
   icon: 24,
@@ -35,8 +33,6 @@ const defaultConfig = {
   hiddenSubheader: false,
   padding: '4px 8px 4px 12px',
 };
-
-// ----------------------------------------------------------------------
 
 export function NavVertical() {
   const [config, setConfig] = useState(defaultConfig);
@@ -131,8 +127,6 @@ export function NavVertical() {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
   return (
     <Stack
@@ -161,7 +155,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         )}
       </Box>
 
-      {/* Gap */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Gap</Typography>
         <ToggleButtonGroup
@@ -182,7 +175,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Size */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Icon</Typography>
         <ToggleButtonGroup
@@ -203,7 +195,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Radius */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Radius</Typography>
         <ToggleButtonGroup
@@ -224,7 +215,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Role */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Role</Typography>
         <ToggleButtonGroup
@@ -245,7 +235,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Root Height */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Item Root Height</Typography>
         <ToggleButtonGroup
@@ -266,7 +255,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Sub Height */}
       <Stack spacing={1}>
         <Typography variant="subtitle2">Item Sub Height</Typography>
         <ToggleButtonGroup
@@ -287,7 +275,6 @@ function ControlsPanel({ config, onChangeConfig, canReset, onReset }) {
         </ToggleButtonGroup>
       </Stack>
 
-      {/* Padding */}
       <TextField
         label="Item Padding"
         value={config.padding || ''}

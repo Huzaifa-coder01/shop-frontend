@@ -2,8 +2,6 @@ import { styled } from '@mui/material/styles';
 
 import { bgBlur, varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export const StyledControlPanel = styled('div')(({ theme }) => ({
   ...bgBlur({ color: varAlpha(theme.vars.palette.grey['900Channel'], 0.8) }),
   zIndex: 9,

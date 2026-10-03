@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCarouselAutoScroll(mainApi) {
   const [isPlaying, setIsPlaying] = useState(false);
 

@@ -10,8 +10,6 @@ import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 
-// ----------------------------------------------------------------------
-
 export function RHFSelect({
   name,
   native,
@@ -52,8 +50,6 @@ export function RHFSelect({
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RHFMultiSelect({
   name,

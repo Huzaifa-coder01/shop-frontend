@@ -4,8 +4,6 @@ import ButtonBase from '@mui/material/ButtonBase';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function WalktourProgressBar({ onGoStep, totalSteps, currentStep }) {
   const theme = useTheme();
 

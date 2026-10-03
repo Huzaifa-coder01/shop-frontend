@@ -19,8 +19,6 @@ import { EmptyState } from 'src/components/shop/common';
 
 import { useCreateReviewMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const ReviewSchema = zod.object({
   customerName: zod.string().trim().min(2, 'Please enter your name'),
   rating: zod.number().min(1, 'Please choose a rating'),

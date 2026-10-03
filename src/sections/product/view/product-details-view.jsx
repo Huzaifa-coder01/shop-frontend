@@ -27,8 +27,6 @@ import { ProductDetailsToolbar } from '../product-details-toolbar';
 import { ProductDetailsCarousel } from '../product-details-carousel';
 import { ProductDetailsDescription } from '../product-details-description';
 
-// ----------------------------------------------------------------------
-
 const SUMMARY = [
   {
     title: '100% original',
@@ -46,8 +44,6 @@ const SUMMARY = [
     icon: 'solar:shield-check-bold',
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function ProductDetailsView({ product, error, loading }) {
   const tabs = useTabs('description');

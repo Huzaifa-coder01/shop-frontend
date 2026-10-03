@@ -4,8 +4,6 @@ import { NavSectionMini } from 'src/components/nav-section';
 
 import { NAV_ITEMS } from './data';
 
-// ----------------------------------------------------------------------
-
 export function NavMini() {
   return (
     <Paper

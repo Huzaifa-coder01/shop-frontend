@@ -1,21 +1,7 @@
-// ----------------------------------------------------------------------
-// Integrations mock data — only the records this module owns outright.
-//
-// Gateways come from Commission Master, and credentials, webhooks and
-// rate limits come from System Health, so this file deliberately holds
-// just the two areas nothing else tracks: API clients / devices, and the
-// encryption keys protecting data at rest.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const minutesAgo = (value) => new Date(Date.now() - value * 60 * 1000).toISOString();
-
-// ----------------------------------------------------------------------
-// 5. API CLIENTS — the partner integrations from the rate-limit rules
-// carry the same identifiers, so a throttled client is traceable here.
-// ----------------------------------------------------------------------
 
 export const API_CLIENTS = [
   {
@@ -148,11 +134,6 @@ export const API_CLIENTS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 5. DEVICES — hardware registered against the platform, as opposed to
-// the software clients above.
-// ----------------------------------------------------------------------
-
 export const DEVICES = [
   {
     id: 'DEV-4401',
@@ -227,10 +208,6 @@ export const DEVICES = [
     registeredAt: daysAgo(48),
   },
 ];
-
-// ----------------------------------------------------------------------
-// 6. ENCRYPTION KEYS
-// ----------------------------------------------------------------------
 
 export const ENCRYPTION_KEYS = [
   {
@@ -341,10 +318,6 @@ export const KEY_ROTATION_LOG = [
   { id: 'KRL-488', keyId: 'KEY-06', alias: 'media-at-rest', version: 5, rotatedBy: 'System', rotatedAt: daysAgo(120), reason: 'Scheduled auto-rotation' },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-
 let clients = [...API_CLIENTS];
 let devices = [...DEVICES];
 let keys = [...ENCRYPTION_KEYS];
@@ -360,8 +333,6 @@ export const getApiClients = () => clients;
 export const getDevices = () => devices;
 export const getEncryptionKeys = () => keys;
 export const getKeyRotationLog = () => keyLog;
-
-// --- API clients ---
 
 export function setClientStatus(clientId, status) {
   clients = clients.map((client) => (client.id === clientId ? { ...client, status } : client));
@@ -395,14 +366,10 @@ export function saveApiClient(client) {
   return clients;
 }
 
-// --- devices ---
-
 export function setDeviceStatus(deviceId, status) {
   devices = devices.map((device) => (device.id === deviceId ? { ...device, status } : device));
   return devices;
 }
-
-// --- encryption keys ---
 
 export function rotateEncryptionKey(keyId, actor = 'Super Admin', reason = 'Manual rotation') {
   const target = keys.find((key) => key.id === keyId);
@@ -427,11 +394,3 @@ export function toggleKeyAutoRotate(keyId) {
   return keys;
 }
 
-// ----------------------------------------------------------------------
-// THE REGISTER
-//
-// One row per integration, whatever kind it is. Each adapter maps its
-// source record onto the shared shape the table and modal read, and
-// keeps `raw` so the modal can show the type-specific detail without
-// every type needing its own column.
-// ----------------------------------------------------------------------

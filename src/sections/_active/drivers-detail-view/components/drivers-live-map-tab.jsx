@@ -20,18 +20,12 @@ import { DRIVER_ONLINE_STATUS_COLOR, DRIVER_STATUS_COLOR } from '../../drivers-v
 
 import { DRIVER_ONLINE_STATUS } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-// STATUS FILTERS
-// ----------------------------------------------------------------------
-
 const STATUS_FILTERS = [
   { value: 'all', label: 'All Drivers', color: 'default', icon: 'solar:users-group-rounded-bold' },
   { value: DRIVER_ONLINE_STATUS.ONLINE, label: 'Online', color: 'success', icon: 'solar:wi-fi-router-bold' },
   { value: DRIVER_ONLINE_STATUS.ON_TRIP, label: 'On Trip', color: 'info', icon: 'solar:map-arrow-square-bold' },
   { value: DRIVER_ONLINE_STATUS.OFFLINE, label: 'Offline', color: 'default', icon: 'solar:moon-sleep-bold' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function DriversLiveMapTab({ owner }) {
   const drivers = useMemo(() => owner?.drivers || [], [owner]);
@@ -41,13 +35,6 @@ export function DriversLiveMapTab({ owner }) {
   const [selectedId, setSelectedId] = useState(null);
 
   const visibleDrivers = useMemo(() => (filter === 'all' ? drivers : drivers.filter((driver) => driver.onlineStatus === filter)), [drivers, filter]);
-
-  // --------------------------------------------------------------------
-  // MAP BOUNDS
-  //
-  // Latitude / longitude are projected into the plot area so the
-  // pins keep their relative positions without a tile provider.
-  // --------------------------------------------------------------------
 
   const bounds = useMemo(() => {
     const points = drivers.map((driver) => driver?.location).filter((location) => location?.lat && location?.lng);
@@ -64,7 +51,6 @@ export function DriversLiveMapTab({ owner }) {
     const minLng = Math.min(...lngs);
     const maxLng = Math.max(...lngs);
 
-    // A flat padding keeps a single driver away from the very edge.
     const latPad = (maxLat - minLat) * 0.25 || 0.02;
     const lngPad = (maxLng - minLng) * 0.25 || 0.02;
 
@@ -97,9 +83,6 @@ export function DriversLiveMapTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* STATUS TILES */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         {STATUS_FILTERS.map((status) => (
@@ -149,9 +132,6 @@ export function DriversLiveMapTab({ owner }) {
       </Grid>
 
       <Grid container spacing={3}>
-        {/* ========================================================== */}
-        {/* MAP */}
-        {/* ========================================================== */}
 
         <Grid xs={12} md={8}>
           <Card sx={{ height: '100%' }}>
@@ -255,10 +235,6 @@ export function DriversLiveMapTab({ owner }) {
           </Card>
         </Grid>
 
-        {/* ========================================================== */}
-        {/* DRIVER LIST */}
-        {/* ========================================================== */}
-
         <Grid xs={12} md={4}>
           <Card sx={{ height: '100%' }}>
             <CardHeader title="Driver Status" subheader="Tap a driver to highlight them on the map" />
@@ -337,8 +313,6 @@ export function DriversLiveMapTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function LegendDot({ color, label }) {
   return (
     <Stack direction="row" spacing={0.75} alignItems="center">
@@ -367,8 +341,6 @@ LegendDot.propTypes = {
   color: PropTypes.string.isRequired,
   label: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

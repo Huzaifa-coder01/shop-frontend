@@ -8,8 +8,6 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { kanbanClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export const StyledRoot = styled(Stack)(({ theme }) => ({
   flexShrink: 0,
   height: '100%',

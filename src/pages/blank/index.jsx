@@ -5,8 +5,6 @@ import Typography from '@mui/material/Typography';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Blank - ${CONFIG.site.name}` };
 
 export default function Page() {

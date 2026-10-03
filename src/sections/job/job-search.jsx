@@ -13,8 +13,6 @@ import { useRouter } from 'src/routes/hooks';
 import { Iconify } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';
 
-// ----------------------------------------------------------------------
-
 export function JobSearch({ search, onSearch }) {
   const router = useRouter();
 

@@ -9,16 +9,12 @@ import { Iconify } from 'src/components/iconify';
 
 import { CANCELLATION_REFUND_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const formatCurrency = (value) =>
   new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value);
-
-// ----------------------------------------------------------------------
 
 export function AppCancellationRefund() {
   return (
@@ -81,8 +77,6 @@ export function AppCancellationRefund() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RateItem({ title, value, target, icon, color }) {
   const isGood = value <= target;

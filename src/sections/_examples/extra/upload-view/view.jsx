@@ -18,8 +18,6 @@ import { Upload, UploadBox, UploadAvatar } from 'src/components/upload';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function UploadView() {
   const preview = useBoolean();
 

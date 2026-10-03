@@ -1,10 +1,3 @@
-// ----------------------------------------------------------------------
-// Placeholder FAQ content for the Spiltz mobile app, editable here until
-// this is wired up to a real content API. Covers the core concepts admins
-// most often get asked about: groups, Instant vs Fund mode, virtual cards,
-// fees, refunds/disputes, and wallet security.
-// ----------------------------------------------------------------------
-
 export const FAQS_DATA = [
   {
     id: 'faq-1',

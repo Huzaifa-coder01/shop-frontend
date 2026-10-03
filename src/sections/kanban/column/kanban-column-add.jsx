@@ -14,8 +14,6 @@ import { createColumn } from 'src/actions/kanban';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function KanbanColumnAdd({ sx, ...other }) {
   const [columnName, setColumnName] = useState('');
 

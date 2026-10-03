@@ -33,8 +33,6 @@ import {
   _countryNames,
 } from './assets';
 
-// ----------------------------------------------------------------------
-
 const { assetURL } = CONFIG.site;
 
 export const _mock = {
@@ -42,7 +40,6 @@ export const _mock = {
   time: (index) => fSub({ days: index, hours: index }),
   boolean: (index) => _booleans[index],
   role: (index) => _roles[index],
-  // Text
   courseNames: (index) => _courseNames[index],
   fileNames: (index) => _fileNames[index],
   eventNames: (index) => _eventNames[index],
@@ -53,17 +50,14 @@ export const _mock = {
   productName: (index) => _productNames[index],
   sentence: (index) => _sentences[index],
   description: (index) => _descriptions[index],
-  // Contact
   email: (index) => _emails[index],
   phoneNumber: (index) => _phoneNumbers[index],
   fullAddress: (index) => _fullAddress[index],
-  // Name
   firstName: (index) => _firstNames[index],
   lastName: (index) => _lastNames[index],
   fullName: (index) => _fullNames[index],
   companyNames: (index) => _companyNames[index],
   countryNames: (index) => _countryNames[index],
-  // Number
   number: {
     percent: (index) => _percents[index],
     rating: (index) => _ratings[index],
@@ -73,7 +67,6 @@ export const _mock = {
     nativeM: (index) => _nativeM[index],
     nativeL: (index) => _nativeL[index],
   },
-  // Image
   image: {
     cover: (index) => `${assetURL}/assets/images/cover/cover-${index + 1}.webp`,
     avatar: (index) => `${assetURL}/assets/images/avatar/avatar-${index + 1}.webp`,

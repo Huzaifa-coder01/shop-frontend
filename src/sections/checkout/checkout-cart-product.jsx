@@ -15,8 +15,6 @@ import { ColorPreview } from 'src/components/color-utils';
 
 import { IncrementerButton } from '../product/components/incrementer-button';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutCartProduct({ row, onDelete, onDecrease, onIncrease }) {
   return (
     <TableRow>

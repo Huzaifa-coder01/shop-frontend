@@ -12,8 +12,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselCustoms({ data }) {
   const carousel = useCarousel({
     align: 'start',

@@ -20,9 +20,6 @@ import {
 import { getCouponError, calculateTotals } from './pricing';
 import { getEffectivePrice } from '../products/product-utils';
 
-// ----------------------------------------------------------------------
-
-/** Lightweight: no data subscriptions — safe to use inside every product card */
 export function useCartActions() {
   const dispatch = useDispatch();
 
@@ -33,7 +30,6 @@ export function useCartActions() {
         return;
       }
       dispatch(addToCart({ productId: product.id, color: color ?? product.color, quantity, maxQuantity: product.stock }));
-      // Show the mini cart so shoppers see what they added and can check out quickly
       if (!silent) dispatch(openCartDrawer());
     },
     [dispatch]
@@ -41,8 +37,6 @@ export function useCartActions() {
 
   return { add };
 }
-
-// ----------------------------------------------------------------------
 
 export function useCart() {
   const dispatch = useDispatch();
@@ -64,7 +58,6 @@ export function useCart() {
     [cart.items, productMap]
   );
 
-  // Drop items whose product was deleted or unpublished
   useEffect(() => {
     if (!products) return;
     const stale = cart.items.filter((item) => !productMap.has(String(item.productId))).map((item) => item.key);

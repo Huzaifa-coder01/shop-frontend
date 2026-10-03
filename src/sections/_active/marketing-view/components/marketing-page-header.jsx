@@ -6,11 +6,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// Title / description / primary action row that sits above each list
-// view table, so every Marketing surface introduces itself the same way.
-// ----------------------------------------------------------------------
-
 export function MarketingPageHeader({ title, description, actionLabel, actionIcon = 'mingcute:add-line', onAction, children }) {
   return (
     <Box

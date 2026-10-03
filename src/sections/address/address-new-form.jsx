@@ -14,8 +14,6 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const NewAddressSchema = zod.object({
   city: zod.string().min(1, { message: 'City is required!' }),
   state: zod.string().min(1, { message: 'State is required!' }),
@@ -26,7 +24,6 @@ export const NewAddressSchema = zod.object({
   country: schemaHelper.objectOrNull({
     message: { required_error: 'Country is required!' },
   }),
-  // Not required
   primary: zod.boolean(),
   addressType: zod.string(),
 });

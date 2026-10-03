@@ -10,8 +10,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function AnalyticsTrafficBySite({ title, subheader, list, ...other }) {
   const theme = useTheme();
 

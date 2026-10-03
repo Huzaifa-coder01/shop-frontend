@@ -17,8 +17,6 @@ import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 import { STATUS_COLOR, getDriverCoverage, getZoneCounts, trend } from '../cities-config';
 import { CITIES_PREVIOUS_PERIOD } from '../mocks/mock-cities';
 
-// ----------------------------------------------------------------------
-
 const GRID_BACKGROUND = `
   linear-gradient(rgba(145,158,171,0.15) 1px, transparent 1px),
   linear-gradient(90deg, rgba(145,158,171,0.15) 1px, transparent 1px)
@@ -47,12 +45,9 @@ function project(cities) {
   return points.map((city) => ({
     city,
     x: PADDING + ((city.coordinates.lng - minLng) / spanLng) * usable,
-    // latitude grows north, screen y grows down
     y: PADDING + ((maxLat - city.coordinates.lat) / spanLat) * usable,
   }));
 }
-
-// ----------------------------------------------------------------------
 
 export function CitiesCoverageMapTab({ cities, countryById, onSelectCity }) {
   const placed = useMemo(() => project(cities), [cities]);

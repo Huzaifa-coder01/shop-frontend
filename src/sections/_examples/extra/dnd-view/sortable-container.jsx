@@ -30,13 +30,9 @@ import Button from '@mui/material/Button';
 import { itemClasses } from './classes';
 import ItemBase from './sortable-item-base';
 
-// ----------------------------------------------------------------------
-
 const dropAnimationConfig = {
   sideEffects: defaultDropAnimationSideEffects({ styles: { active: { opacity: '0.5' } } }),
 };
-
-// ----------------------------------------------------------------------
 
 export function SortableContainer({ itemCount = 12, swap = false, layout = 'grid' }) {
   const createItems = [...Array(itemCount)].map((_, index) => index + 1);
@@ -155,11 +151,7 @@ export function SortableContainer({ itemCount = 12, swap = false, layout = 'grid
   );
 }
 
-// ----------------------------------------------------------------------
-
 const animateLayoutChanges = (args) => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
-
-// ----------------------------------------------------------------------
 
 export function SortableGridItem({ id, index, onRemove, getNewIndex }) {
   const {

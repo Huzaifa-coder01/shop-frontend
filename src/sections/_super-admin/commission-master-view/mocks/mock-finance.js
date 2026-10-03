@@ -1,14 +1,3 @@
-// ----------------------------------------------------------------------
-// Finance mock data — revenue, escrow, commission, fees, payouts,
-// refunds, disputes, gateways, reconciliation and withholdings.
-//
-// Figures tie back to the rest of the panel on purpose: the current month
-// matches the dashboard's $1,842,500 Platform GMV, commission matches the
-// sum of city commissions in Cities & Zones, and payout batch PB-0913 and
-// refund REF-20931 are the same items sitting in the Admins & Roles
-// maker–checker queue.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 const daysAgo = (days) => new Date(Date.now() - days * DAY).toISOString();
 const daysFromNow = (days) => new Date(Date.now() + days * DAY).toISOString();
@@ -31,10 +20,6 @@ const forwardMonthLabels = (count) => {
   });
 };
 
-// ----------------------------------------------------------------------
-// REVENUE & GMV
-// ----------------------------------------------------------------------
-
 const GMV_SERIES = [980000, 1035000, 1092000, 1140000, 1218000, 1295000, 1340000, 1425000, 1510000, 1615000, 1728000, 1842500];
 
 const buildMonth = (label, gmv, overrides = {}) => ({
@@ -53,12 +38,10 @@ export const MONTHLY_REVENUE = GMV_SERIES.map((gmv, index) =>
   buildMonth(
     monthLabels(GMV_SERIES.length)[index],
     gmv,
-    // the closing month is pinned to the figures the rest of the panel shows
     index === GMV_SERIES.length - 1 ? { commission: 221448, bookingFees: 8152 } : {}
   )
 );
 
-// Projection for the next two quarters, with a confidence band
 export const REVENUE_FORECAST = {
   categories: forwardMonthLabels(6),
   gmv: [1935000, 2032000, 2134000, 2241000, 2353000, 2471000],
@@ -66,10 +49,6 @@ export const REVENUE_FORECAST = {
   high: [2012000, 2134000, 2283000, 2443000, 2612000, 2792000],
   assumption: 'Assumes 5.2% month-on-month GMV growth, commission steady at 12.0% and no new city launches.',
 };
-
-// ----------------------------------------------------------------------
-// ESCROW LEDGER
-// ----------------------------------------------------------------------
 
 const ledger = (id, daysBack, city, category, type, bookingRef, gross, commission, status, gateway) => ({
   id,
@@ -104,10 +83,6 @@ export const ESCROW_LEDGER = [
   ledger('ESC-40204', 14, 'Lahore', 'Stays', 'Release', 'BK-20551', 1320, 158, 'Released', 'Stripe'),
 ];
 
-// ----------------------------------------------------------------------
-// COMMISSION RULES
-// ----------------------------------------------------------------------
-
 export const COMMISSION_RULES = [
   {
     id: 'CR-001',
@@ -119,7 +94,6 @@ export const COMMISSION_RULES = [
     minFee: 2,
     enabled: true,
     effectiveFrom: daysAgo(620),
-    // superseded by CR-007, the approved Q4 rate
     effectiveTo: daysFromNow(14),
     note: 'Platform baseline. Every booking falls back to this.',
     createdBy: 'Sarah Whitfield',
@@ -203,7 +177,6 @@ export const COMMISSION_RULES = [
     value: 12.5,
     minFee: 2,
     enabled: true,
-    // takes over from CR-001 in two weeks
     effectiveFrom: daysFromNow(14),
     effectiveTo: null,
     note: 'Approved Q4 rate rise. Replaces the 12% baseline.',
@@ -224,10 +197,6 @@ export const COMMISSION_RULES = [
     createdBy: 'Sarah Whitfield',
   },
 ];
-
-// ----------------------------------------------------------------------
-// COMMISSION CHANGE HISTORY
-// ----------------------------------------------------------------------
 
 export const COMMISSION_HISTORY = [
   {
@@ -316,10 +285,6 @@ export const COMMISSION_HISTORY = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// FEES & TAX
-// ----------------------------------------------------------------------
-
 export const FEE_CONFIG = {
   serviceFeePct: 4,
   serviceFeeCap: 60,
@@ -335,14 +300,6 @@ export const FEE_CONFIG = {
     { id: 'TAX-TR-VAT', name: 'Türkiye VAT', country: 'TR', rate: 20, appliesTo: 'commission', registrationId: 'TR-4471209', enabled: false },
   ],
 };
-
-// ----------------------------------------------------------------------
-// PAYOUT AUTHORITY
-// ----------------------------------------------------------------------
-// Thresholds are per platform role — anything above `singlePayout` needs a
-// second administrator, which is the same maker–checker rule the Admins
-// module enforces.
-// ----------------------------------------------------------------------
 
 export const PAYOUT_THRESHOLDS = [
   { id: 'PT-1', roleId: 'ROLE-SUPER', roleName: 'Super Admin', singlePayout: 250000, dailyTotal: 1000000, requiresSecondApproval: false },
@@ -409,13 +366,6 @@ export const PAYOUT_SCHEDULES = [
   { id: 'PS-2', name: 'Every two weeks — UAE', cadence: 'biweekly', day: 'Monday', cutoff: '17:00 GST', cities: 'Dubai', autoRelease: false, nextRun: daysFromNow(3) },
   { id: 'PS-3', name: 'Monthly — long-stay hosts', cadence: 'monthly', day: '1st', cutoff: '12:00 PKT', cities: 'All cities', autoRelease: true, nextRun: daysFromNow(12) },
 ];
-
-// ----------------------------------------------------------------------
-// REFUNDS & GOODWILL CREDITS
-// ----------------------------------------------------------------------
-// `requesterLimit` is the admin's own refund authority — anything above it
-// lands here for a super admin to decide.
-// ----------------------------------------------------------------------
 
 export const REFUND_REQUESTS = [
   {
@@ -491,10 +441,6 @@ export const REFUND_REQUESTS = [
     decisionNote: 'Outside the goodwill policy — offer a partial credit instead.',
   },
 ];
-
-// ----------------------------------------------------------------------
-// CHARGEBACKS & DISPUTES
-// ----------------------------------------------------------------------
 
 export const DISPUTES = [
   {
@@ -575,10 +521,6 @@ export const DISPUTES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// GATEWAYS
-// ----------------------------------------------------------------------
-
 export const GATEWAYS = [
   {
     id: 'GW-STRIPE',
@@ -641,10 +583,6 @@ export const GATEWAYS = [
     healthy: true,
   },
 ];
-
-// ----------------------------------------------------------------------
-// RECONCILIATION
-// ----------------------------------------------------------------------
 
 export const RECONCILIATION_RUNS = [
   {
@@ -762,10 +700,6 @@ export const UNMATCHED_ITEMS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// WITHHELD FUNDS, PENALTIES & DEDUCTIONS
-// ----------------------------------------------------------------------
-
 export const WITHHOLDINGS = [
   {
     id: 'WH-2210',
@@ -852,13 +786,6 @@ export const WITHHOLDINGS = [
     appliedBy: 'Faisal Mirza',
   },
 ];
-
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-// ----------------------------------------------------------------------
-// Same pattern as the other super admin modules: tabs read and write here
-// so edits survive while you move around. Swap for the finance API later.
-// ----------------------------------------------------------------------
 
 let rulesStore = COMMISSION_RULES;
 let historyStore = COMMISSION_HISTORY;

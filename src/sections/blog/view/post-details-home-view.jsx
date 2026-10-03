@@ -26,8 +26,6 @@ import { PostCommentList } from '../post-comment-list';
 import { PostCommentForm } from '../post-comment-form';
 import { PostDetailsHero } from '../post-details-hero';
 
-// ----------------------------------------------------------------------
-
 export function PostDetailsHomeView({ post, latestPosts, loading, error }) {
   if (loading) {
     return <PostDetailsSkeleton />;

@@ -22,8 +22,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { TableHeadCustom } from 'src/components/table';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function BookingDetails({ title, subheader, headLabel, tableData, ...other }) {
   return (
     <Card {...other}>
@@ -55,8 +53,6 @@ export function BookingDetails({ title, subheader, headLabel, tableData, ...othe
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function RowItem({ row }) {
   const theme = useTheme();

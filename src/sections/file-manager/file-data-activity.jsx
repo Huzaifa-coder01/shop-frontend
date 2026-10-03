@@ -8,8 +8,6 @@ import { fData } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartSelect } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function FileDataActivity({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

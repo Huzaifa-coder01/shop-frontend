@@ -12,13 +12,6 @@ import { Label } from 'src/components/label';
 
 import { STATUS_COLOR, countCommissionOverrides, fUsd, getEffectiveCityStatus, getStatusReason } from './cities-config';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-// A city can only be launched once its checklist is complete, and never
-// while its country is paused or still planned.
-// ----------------------------------------------------------------------
-
 export const CitiesTableRow = memo(({ row, country, serialNumber, onViewRow, onEditRow, onLaunchRow, onPauseRow }) => {
   const status = getEffectiveCityStatus(row, country);
   const reason = getStatusReason(row, country);

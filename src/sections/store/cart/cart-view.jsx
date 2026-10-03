@@ -15,8 +15,6 @@ import { EmptyState, ErrorState, LoadingState, ShopBreadcrumbs } from 'src/compo
 
 import { useCart } from 'src/features/cart/use-cart';
 
-// ----------------------------------------------------------------------
-
 export function CartView() {
   const cart = useCart();
   const hasStockIssue = cart.lines.some((line) => line.quantity > line.product.stock);

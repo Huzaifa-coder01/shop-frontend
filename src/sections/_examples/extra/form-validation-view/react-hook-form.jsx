@@ -22,8 +22,6 @@ import { Form, Field } from 'src/components/hook-form';
 import { FormSchema } from './schema';
 import { ValuesPreview } from './values-preview';
 
-// ----------------------------------------------------------------------
-
 const OPTIONS = [
   { value: 'option 1', label: 'Option 1' },
   { value: 'option 2', label: 'Option 2' },
@@ -40,34 +38,24 @@ export const defaultValues = {
   email: '',
   fullName: '',
   phoneNumber: '',
-  //
   editor: '',
   autocomplete: null,
-  //
   password: '',
   confirmPassword: '',
-  //
   startDate: today(),
   endDate: null,
-  //
   singleUpload: '',
   multiUpload: [],
-  //
   singleSelect: '',
   multiSelect: [],
-  //
   singleCountry: '',
   multiCountry: [],
-  //
   rating: 0,
   radioGroup: '',
-  //
   switch: false,
   multiSwitch: [],
-  //
   checkbox: false,
   multiCheckbox: [],
-  //
   slider: 8,
   sliderRange: [15, 80],
 };
@@ -355,8 +343,6 @@ export function ReactHookForm({ debug }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function Block({ sx, children, label = 'RHFTextField' }) {
   return (
     <Stack spacing={1} sx={{ width: 1, ...sx }}>
@@ -375,8 +361,6 @@ function Block({ sx, children, label = 'RHFTextField' }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Grid2({ children, sx, ...other }) {
   return (

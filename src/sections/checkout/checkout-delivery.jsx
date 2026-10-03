@@ -9,8 +9,6 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutDelivery({ options, onApplyShipping, ...other }) {
   const { control } = useFormContext();
 

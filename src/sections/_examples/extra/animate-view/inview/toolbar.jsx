@@ -6,8 +6,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function Toolbar({ isText, isMulti, onChangeText, onChangeMulti, onRefresh, ...other }) {
   return (
     <Stack direction="row" alignItems="center" {...other}>

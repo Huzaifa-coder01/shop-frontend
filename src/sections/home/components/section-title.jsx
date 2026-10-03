@@ -9,8 +9,6 @@ import { varAlpha, textGradient } from 'src/theme/styles';
 
 import { varFade } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function SectionTitle({ title, caption, slotProps, txtGradient, description, ...other }) {
   const theme = useTheme();
 
@@ -57,8 +55,6 @@ export function SectionTitle({ title, caption, slotProps, txtGradient, descripti
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function SectionCaption({ title, variants, sx }) {
   return (

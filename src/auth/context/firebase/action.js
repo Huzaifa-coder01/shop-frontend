@@ -9,8 +9,6 @@ import {
 
 import { AUTH, GOOGLE_PROVIDER, GITHUB_PROVIDER, TWITTER_PROVIDER } from './firebase';
 
-// ----------------------------------------------------------------------
-
 export async function signInWithPassword({ email, password }) {
   try {
     await signInWithEmailAndPassword(AUTH, email, password);
@@ -19,8 +17,6 @@ export async function signInWithPassword({ email, password }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signInWithGoogle() {
   try {
@@ -31,8 +27,6 @@ export async function signInWithGoogle() {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function signInWithGithub() {
   try {
     await signInWithPopup(AUTH, GITHUB_PROVIDER);
@@ -42,8 +36,6 @@ export async function signInWithGithub() {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function signInWithTwitter() {
   try {
     await signInWithPopup(AUTH, TWITTER_PROVIDER);
@@ -52,8 +44,6 @@ export async function signInWithTwitter() {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signUp({ email, password, firstName, lastName }) {
   try {
@@ -68,8 +58,6 @@ export async function signUp({ email, password, firstName, lastName }) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function signOut() {
   try {
     await _signOut(AUTH);
@@ -78,8 +66,6 @@ export async function signOut() {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function sendPasswordResetEmail({ email }) {
   try {

@@ -12,17 +12,11 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['standard', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const SIZES = ['small', 'medium', 'large'];
 
-// ----------------------------------------------------------------------
-
 const blockProps = { gap: 3, flexDirection: 'column' };
-
-// ----------------------------------------------------------------------
 
 export function PaginationView() {
   const [page, setPage] = useState(2);

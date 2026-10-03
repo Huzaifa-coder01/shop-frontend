@@ -23,13 +23,10 @@ import { useConfirm, adminCardSx, AdminPageHeader } from 'src/components/shop/ad
 
 import { useGetSettingsQuery, useUpdateSettingsMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const pkr = { InputProps: { startAdornment: <InputAdornment position="start">PKR</InputAdornment> } };
 const url = zod.union([zod.literal(''), zod.string().trim().url('Enter a full URL starting with https://')]);
 const phone = zod.string().trim().min(7, 'Enter a valid phone number');
 
-// Each tab edits one settings group with its own schema & fields
 const GROUPS = [
   {
     key: 'store',

@@ -4,8 +4,6 @@ import FormHelperText from '@mui/material/FormHelperText';
 
 import { Upload, UploadBox, UploadAvatar } from '../upload';
 
-// ----------------------------------------------------------------------
-
 export function RHFUploadAvatar({ name, ...other }) {
   const { control, setValue } = useFormContext();
 
@@ -36,8 +34,6 @@ export function RHFUploadAvatar({ name, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function RHFUploadBox({ name, ...other }) {
   const { control } = useFormContext();
 
@@ -51,8 +47,6 @@ export function RHFUploadBox({ name, ...other }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RHFUpload({ name, multiple, helperText, ...other }) {
   const { control, setValue } = useFormContext();

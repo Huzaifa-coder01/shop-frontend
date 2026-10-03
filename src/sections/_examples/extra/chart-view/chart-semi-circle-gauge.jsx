@@ -4,8 +4,6 @@ import { fData } from 'src/utils/format-number';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function ChartSemiCircleGauge({ chart }) {
   const theme = useTheme();
 

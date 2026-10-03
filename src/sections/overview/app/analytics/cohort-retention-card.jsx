@@ -12,12 +12,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { COHORT_RETENTION } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// A cohort table rather than a chart: each row is the month a customer
-// first booked, each column how many of them were still booking N months
-// later. Colour carries the value so the shape reads before the numbers.
-// ----------------------------------------------------------------------
-
 const CELL = { width: 68, height: 44 };
 
 export function CohortRetentionCard({ sx, ...other }) {

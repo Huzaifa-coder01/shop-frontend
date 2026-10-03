@@ -19,20 +19,12 @@ import { INCIDENT_SEVERITY_COLOR, INCIDENT_STATUS_COLOR, INCIDENT_TYPE_COLOR } f
 
 import { INCIDENT_STATUS, INCIDENT_TYPE } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-// TYPE ICONS
-// ----------------------------------------------------------------------
-
 const TYPE_ICON = {
   [INCIDENT_TYPE.ACCIDENT]: 'solar:danger-triangle-bold',
   [INCIDENT_TYPE.DAMAGE]: 'solar:hammer-bold',
   [INCIDENT_TYPE.SOS]: 'solar:siren-rounded-bold',
   [INCIDENT_TYPE.BREAKDOWN]: 'solar:wrench-bold',
 };
-
-// ----------------------------------------------------------------------
-// FILTER OPTIONS
-// ----------------------------------------------------------------------
 
 const TYPE_OPTIONS = [
   { value: 'all', label: 'All Types' },
@@ -49,8 +41,6 @@ const STATUS_OPTIONS = [
   { value: INCIDENT_STATUS.RESOLVED, label: 'Resolved' },
   { value: INCIDENT_STATUS.CLOSED, label: 'Closed' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function DriversIncidentsTab({ owner }) {
   const incidents = useMemo(() => owner?.incidents || [], [owner]);
@@ -74,9 +64,6 @@ export function DriversIncidentsTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* SUMMARY */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
@@ -95,10 +82,6 @@ export function DriversIncidentsTab({ owner }) {
           <SummaryTile label="Estimated Cost" value={`£${totalCost.toLocaleString('en-GB')}`} icon="solar:wallet-money-bold" color="info" />
         </Grid>
       </Grid>
-
-      {/* ============================================================ */}
-      {/* INCIDENT LOG */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader
@@ -149,15 +132,12 @@ export function DriversIncidentsTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function IncidentRow({ incident }) {
   const color = INCIDENT_TYPE_COLOR[incident.type] || 'default';
 
   return (
     <Box sx={{ p: 2.5 }}>
       <Grid container spacing={2}>
-        {/* TYPE + REFERENCE */}
 
         <Grid xs={12} md={4}>
           <Stack direction="row" spacing={2} alignItems="flex-start">
@@ -205,8 +185,6 @@ function IncidentRow({ incident }) {
             </Box>
           </Stack>
         </Grid>
-
-        {/* DETAIL */}
 
         <Grid xs={12} md={5}>
           <Box sx={{ typography: 'body2' }}>{incident.description}</Box>
@@ -261,8 +239,6 @@ function IncidentRow({ incident }) {
             </Box>
           )}
         </Grid>
-
-        {/* COST + ACTIONS */}
 
         <Grid xs={12} md={3}>
           <Stack
@@ -334,8 +310,6 @@ IncidentRow.propTypes = {
   incident: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function SummaryTile({ label, value, icon, color }) {
   return (
     <Card sx={{ p: 2.5, height: '100%' }}>
@@ -379,8 +353,6 @@ SummaryTile.propTypes = {
   icon: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

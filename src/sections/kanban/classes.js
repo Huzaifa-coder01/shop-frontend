@@ -1,5 +1,3 @@
-// ----------------------------------------------------------------------
-
 export const kanbanClasses = {
   item: 'mnl__kanban__item',
   column: 'mnl__kanban__column',

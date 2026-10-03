@@ -1,8 +1,5 @@
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
-// Define more types here
 const FORMAT_PDF = ['pdf'];
 const FORMAT_TEXT = ['txt'];
 const FORMAT_PHOTOSHOP = ['psd'];
@@ -16,8 +13,6 @@ const FORMAT_IMG = ['jpg', 'jpeg', 'gif', 'bmp', 'png', 'svg', 'webp'];
 const FORMAT_VIDEO = ['m4v', 'avi', 'mpg', 'mp4', 'webm'];
 
 const iconUrl = (icon) => `${CONFIG.site.basePath}/assets/icons/files/${icon}.svg`;
-
-// ----------------------------------------------------------------------
 
 export function fileFormat(fileUrl) {
   let format;
@@ -65,8 +60,6 @@ export function fileFormat(fileUrl) {
   return format;
 }
 
-// ----------------------------------------------------------------------
-
 export function fileThumb(fileUrl) {
   let thumb;
 
@@ -113,22 +106,15 @@ export function fileThumb(fileUrl) {
   return thumb;
 }
 
-// ----------------------------------------------------------------------
-
 export function fileTypeByUrl(fileUrl) {
   return (fileUrl && fileUrl.split('.').pop()) || '';
 }
-
-// ----------------------------------------------------------------------
 
 export function fileNameByUrl(fileUrl) {
   return fileUrl.split('/').pop();
 }
 
-// ----------------------------------------------------------------------
-
 export function fileData(file) {
-  // From url
   if (typeof file === 'string') {
     return {
       preview: file,
@@ -141,7 +127,6 @@ export function fileData(file) {
     };
   }
 
-  // From file
   return {
     name: file.name,
     size: file.size,

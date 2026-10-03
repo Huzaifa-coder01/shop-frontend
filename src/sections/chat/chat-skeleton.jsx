@@ -2,8 +2,6 @@ import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
 import LinearProgress from '@mui/material/LinearProgress';
 
-// ----------------------------------------------------------------------
-
 export function ChatNavItemSkeleton({ sx, amount = 6, ...other }) {
   return [...Array(amount)].map((_, index) => (
     <Stack
@@ -24,8 +22,6 @@ export function ChatNavItemSkeleton({ sx, amount = 6, ...other }) {
   ));
 }
 
-// ----------------------------------------------------------------------
-
 export function ChatHeaderSkeleton({ sx, ...other }) {
   return (
     <Stack direction="row" alignItems="center" sx={{ width: 1, ...sx }} {...other}>
@@ -40,8 +36,6 @@ export function ChatHeaderSkeleton({ sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function ChatRoomSkeleton({ sx, ...other }) {
   return (

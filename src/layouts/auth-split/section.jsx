@@ -5,8 +5,6 @@ import Typography from '@mui/material/Typography';
 import { CONFIG } from 'src/config-global';
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function Section({ sx, layoutQuery, ...other }) {
   const theme = useTheme();
 

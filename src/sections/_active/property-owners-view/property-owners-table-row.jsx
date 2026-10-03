@@ -18,8 +18,6 @@ import { fDisplayDate, fToNow } from 'src/utils/format-time';
 
 import { PAYOUT_STATUS_COLOR, QUALITY_SCORE_COLOR, VERIFICATION_STATUS_COLOR } from './property-owners-config';
 
-// ----------------------------------------------------------------------
-
 function getQualityLevel(score = 0) {
   if (score >= 90) return 'excellent';
   if (score >= 75) return 'good';
@@ -27,8 +25,6 @@ function getQualityLevel(score = 0) {
 
   return 'poor';
 }
-
-// ----------------------------------------------------------------------
 
 export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
   const router = useRouter();
@@ -79,7 +75,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
         cursor: 'pointer',
       }}
     >
-      {/* Serial */}
 
       <TableCell
         sx={{
@@ -88,8 +83,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
       >
         {serialNumber}
       </TableCell>
-
-      {/* Owner */}
 
       <TableCell
         sx={{
@@ -125,8 +118,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Properties */}
-
       <TableCell align="center">
         <Stack alignItems="center" spacing={0.25}>
           <Typography variant="subtitle2">{properties.length}</Typography>
@@ -136,8 +127,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
           </Typography>
         </Stack>
       </TableCell>
-
-      {/* Performance */}
 
       <TableCell>
         <Stack spacing={0.5}>
@@ -165,15 +154,11 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Verification */}
-
       <TableCell>
         <Label variant="soft" color={VERIFICATION_STATUS_COLOR[row?.verification?.status] || 'default'}>
           {row?.verification?.status ? row.verification.status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()) : 'Not Started'}
         </Label>
       </TableCell>
-
-      {/* Payout */}
 
       <TableCell>
         <Stack spacing={0.25}>
@@ -188,8 +173,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
           )}
         </Stack>
       </TableCell>
-
-      {/* Quality */}
 
       <TableCell>
         <Stack spacing={0.5}>
@@ -212,8 +195,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
           />
         </Stack>
       </TableCell>
-
-      {/* Earnings */}
 
       <TableCell
         sx={{
@@ -242,8 +223,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
         </Stack>
       </TableCell>
 
-      {/* Last Active */}
-
       <TableCell
         sx={{
           whiteSpace: 'nowrap',
@@ -251,8 +230,6 @@ export const PropertyOwnersTableRow = memo(({ row, serialNumber }) => {
       >
         {row?.lastActive ? fToNow(row.lastActive) : 'N/A'}
       </TableCell>
-
-      {/* Actions */}
 
       <TableCell onClick={(event) => event.stopPropagation()}>
         <GenericTableRowActions actions={actions} />

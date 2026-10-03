@@ -30,8 +30,6 @@ import { CommissionMasterStatsCards } from './commission-master-stats-cards';
 import { EXPORT_DATASETS, EXPORT_FORMATS, computeMonthTotals, fUsd } from '../commission-master-config';
 import { ESCROW_LEDGER, MONTHLY_REVENUE, WITHHOLDINGS, getDisputes, getPayoutBatches, getRefundRequests } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const HISTORY_HEAD = [
   { id: 'file', label: 'File', minWidth: 300 },
   { id: 'dataset', label: 'Dataset', minWidth: 180 },
@@ -56,11 +54,6 @@ function downloadCsv(rows, fileName) {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
-
-// ----------------------------------------------------------------------
-// Each dataset produces plain rows; the format then decides the column
-// names, because Xero, QuickBooks and Sage each want their own headers.
-// ----------------------------------------------------------------------
 
 function buildRows(dataset) {
   if (dataset === 'revenue') {
@@ -139,7 +132,6 @@ function buildRows(dataset) {
   }));
 }
 
-// Map the plain rows onto each package's expected headers
 function applyFormat(rows, format, datasetLabel) {
   if (format === 'xero') {
     return rows.map((row) => ({
@@ -177,8 +169,6 @@ function applyFormat(rows, format, datasetLabel) {
   return rows;
 }
 
-// ----------------------------------------------------------------------
-
 export function FinanceExportTab() {
   const [dataset, setDataset] = useState('revenue');
   const [format, setFormat] = useState('csv');
@@ -188,8 +178,6 @@ export function FinanceExportTab() {
   const datasetMeta = EXPORT_DATASETS.find((item) => item.value === dataset);
   const formatMeta = EXPORT_FORMATS.find((item) => item.value === format);
 
-  // Filter on the plain rows: once formatted, the amount column is named
-  // differently per package (QuickBooks splits it into Debit/Credit).
   const rows = buildRows(dataset).filter((row) => includeZero || Number(row.amount ?? 0) !== 0);
   const preview = applyFormat(rows, format, datasetMeta?.label ?? dataset);
 
@@ -210,7 +198,6 @@ export function FinanceExportTab() {
 
   const previewHeaders = preview.length ? Object.keys(preview[0]) : [];
 
-  // Signed total of the rows currently selected for export
   const selectionValue = rows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
 
   const kpis = [

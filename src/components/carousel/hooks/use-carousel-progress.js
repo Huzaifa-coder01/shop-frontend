@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCarouselProgress(mainApi) {
   const [scrollProgress, setScrollProgress] = useState(0);
 

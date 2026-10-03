@@ -56,8 +56,6 @@ const TABLE_HEAD = [
   { id: 'protein', label: 'Protein (g)', align: 'center' },
 ];
 
-// ----------------------------------------------------------------------
-
 export function SortingSelectingTable() {
   const table = useTable({ defaultOrderBy: 'calories' });
 

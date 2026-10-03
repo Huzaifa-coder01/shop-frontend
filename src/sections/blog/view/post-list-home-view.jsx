@@ -17,8 +17,6 @@ import { PostList } from '../post-list';
 import { PostSort } from '../post-sort';
 import { PostSearch } from '../post-search';
 
-// ----------------------------------------------------------------------
-
 export function PostListHomeView({ posts, loading }) {
   const [sortBy, setSortBy] = useState('latest');
 

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { MarketingReferralsListView } from 'src/sections/_active/marketing-view/marketing-referrals-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Referral Programme | Marketing - ${CONFIG.site.name}` };
 
 export default function Page() {

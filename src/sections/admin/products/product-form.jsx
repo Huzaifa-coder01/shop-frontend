@@ -28,8 +28,6 @@ import { getProductStatus } from 'src/features/products/product-utils';
 
 import { toPayload, EMPTY_PRODUCT, ProductSchema, toFormValues } from './product-schema';
 
-// ----------------------------------------------------------------------
-
 const TAG_SUGGESTIONS = ['printed', 'embroidered', 'eid', 'wedding', 'formal', 'daily wear', 'festive', 'shawl', 'replica', 'block print', 'chikankari'];
 
 function FormSection({ title, subtitle, children }) {
@@ -67,7 +65,6 @@ export function ProductForm({ product, collections = [], onSubmit, onCancel, sub
   const values = useWatch({ control });
   const fabricOptions = values.season ? FABRICS_BY_SEASON[values.season] : [];
 
-  // Live preview of how the product card will look in the store
   const preview = useMemo(
     () => ({
       id: product?.id ?? 'preview',
@@ -227,7 +224,6 @@ export function ProductForm({ product, collections = [], onSubmit, onCancel, sub
           </FormSection>
         </Stack>
 
-        {/* Sidebar */}
         <Stack spacing={3} sx={{ position: { lg: 'sticky' }, top: { lg: 88 } }}>
           <FormSection title="Status & visibility">
             <Field.Select name="status" label="Status" helperText={values.status === 'Draft' ? 'Hidden from the store until published' : 'Visible to shoppers'}>
@@ -288,7 +284,6 @@ export function ProductForm({ product, collections = [], onSubmit, onCancel, sub
         </Stack>
       </Box>
 
-      {/* Sticky action bar */}
       <Box
         sx={{
           position: 'sticky',

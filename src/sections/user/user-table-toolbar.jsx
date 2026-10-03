@@ -15,8 +15,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function UserTableToolbar({ filters, options, onResetPage }) {
   const popover = usePopover();
 

@@ -6,8 +6,6 @@ import Typography from '@mui/material/Typography';
 
 import { Map, MapPopup, MapControl } from 'src/components/map';
 
-// ----------------------------------------------------------------------
-
 export function MapHighlightByFilter({ ...other }) {
   const theme = useTheme();
 

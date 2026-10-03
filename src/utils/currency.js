@@ -1,7 +1,3 @@
-// ----------------------------------------------------------------------
-// PKR formatting. Always use these helpers so prices look identical everywhere.
-// ----------------------------------------------------------------------
-
 const pkrFormatter = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
 
 export function fPKR(value) {

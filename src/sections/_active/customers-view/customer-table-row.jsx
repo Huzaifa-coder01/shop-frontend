@@ -15,8 +15,6 @@ import { fDisplayDate, fToNow } from 'src/utils/format-time';
 
 import { KYC_STATUS_COLOR, RISK_COLOR, STATUS_COLOR } from './customer-config';
 
-// ----------------------------------------------------------------------
-
 export const CustomersTableRow = memo(
   ({ row, serialNumber, isEditing, onEditRow, onDeleteRow }) => {
     const router = useRouter();
@@ -32,7 +30,6 @@ export const CustomersTableRow = memo(
 
     return (
       <TableRow hover tabIndex={-1} onClick={() => router.push(paths.adminDashboard.customerDetails(row._id))} sx={{ cursor: 'pointer' }}>
-        {/* Serial */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -41,7 +38,6 @@ export const CustomersTableRow = memo(
           {serialNumber}
         </TableCell>
 
-        {/* Customer */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -76,7 +72,6 @@ export const CustomersTableRow = memo(
           </Stack>
         </TableCell>
 
-        {/* Phone */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -85,21 +80,18 @@ export const CustomersTableRow = memo(
           {row?.phone || 'N/A'}
         </TableCell>
 
-        {/* Status */}
         <TableCell>
           <Label variant="soft" color={STATUS_COLOR[row?.status] || 'default'}>
             {row?.status || 'N/A'}
           </Label>
         </TableCell>
 
-        {/* KYC */}
         <TableCell>
           <Label variant="soft" color={KYC_STATUS_COLOR[row?.kycStatus] || 'default'}>
             {row?.kycStatus ? row.kycStatus.replace('_', ' ') : 'N/A'}
           </Label>
         </TableCell>
 
-        {/* Risk */}
         <TableCell>
           <Stack spacing={0.25}>
             <Label variant="soft" color={RISK_COLOR[row?.riskLevel] || 'default'}>
@@ -120,10 +112,8 @@ export const CustomersTableRow = memo(
           </Stack>
         </TableCell>
 
-        {/* Bookings */}
         <TableCell align="center">{row?.totalBookings ?? 0}</TableCell>
 
-        {/* Total Spent */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -136,7 +126,6 @@ export const CustomersTableRow = memo(
           })}
         </TableCell>
 
-        {/* Joined */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -145,7 +134,6 @@ export const CustomersTableRow = memo(
           {row?.joinedAt ? fDisplayDate(row.joinedAt) : 'N/A'}
         </TableCell>
 
-        {/* Last Active */}
         <TableCell
           sx={{
             whiteSpace: 'nowrap',
@@ -154,7 +142,6 @@ export const CustomersTableRow = memo(
           {row?.lastActive ? fToNow(row.lastActive) : 'N/A'}
         </TableCell>
 
-        {/* Actions */}
         <TableCell onClick={(event) => event.stopPropagation()}>
           <GenericTableRowActions actions={actions} />
         </TableCell>

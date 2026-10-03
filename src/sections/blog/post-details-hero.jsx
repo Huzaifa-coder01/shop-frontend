@@ -17,8 +17,6 @@ import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { Iconify, SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PostDetailsHero({ title, author, coverUrl, createdAt }) {
   const theme = useTheme();
 

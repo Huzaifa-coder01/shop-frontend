@@ -23,8 +23,6 @@ import { BackupDetailModal } from './components/backup-detail-modal';
 import { getBackupItems, runBackupAction } from './mocks/backups-register';
 import { toggleSchedule } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(item, filterState) {
   if (filterState.type !== 'all' && item.type !== filterState.type) return false;
 
@@ -38,12 +36,6 @@ function matchesFilters(item, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Backups is one register over several groups of jobs, so the list
-// re-reads `getBackupItems()` after every change rather than holding its
-// own copy — running a schedule adds the copy it produced straight away.
-// ----------------------------------------------------------------------
 
 export function BackupsListView() {
   const table = useTable({ defaultOrderBy: 'name', defaultOrder: 'asc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

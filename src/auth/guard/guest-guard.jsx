@@ -8,8 +8,6 @@ import { SplashScreen } from 'src/components/loading-screen';
 
 import { useAuthContext } from '../hooks';
 
-// ----------------------------------------------------------------------
-
 export function GuestGuard({ children }) {
   const router = useRouter();
 

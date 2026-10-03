@@ -5,8 +5,6 @@ import { getCurrentUser, fetchUserAttributes } from 'aws-amplify/auth';
 import { AuthContext } from '../auth-context';
 import { AmplifyConfig } from './amplify-config';
 
-// ----------------------------------------------------------------------
-
 export function AuthProvider({ children }) {
   const [state, setState] = useState({ user: null, loading: true });
 

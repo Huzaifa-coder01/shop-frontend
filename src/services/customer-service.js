@@ -3,11 +3,6 @@ import dayjs from 'dayjs';
 import { notFound, mockRequest } from './api';
 import { totalGrowth, createdBetween, percentChange } from './kpi-utils';
 
-// ----------------------------------------------------------------------
-// Customers — GET /customers · GET /customers/:id · PATCH /customers/:id
-// Order statistics are aggregated from orders (cancelled orders excluded from spend).
-// ----------------------------------------------------------------------
-
 function withStats(customer, orders) {
   const own = orders.filter((o) => o.customerId === customer.id);
   const valid = own.filter((o) => o.status !== 'Cancelled');
@@ -21,7 +16,6 @@ function withStats(customer, orders) {
 }
 
 export const customerService = {
-  /** KPI cards for the customers page (GET /customers/summary) */
   summary: () =>
     mockRequest((db) => {
       const customers = db.customers.map((c) => withStats(c, db.orders));

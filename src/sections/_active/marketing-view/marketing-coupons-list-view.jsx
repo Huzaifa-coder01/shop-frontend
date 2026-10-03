@@ -21,8 +21,6 @@ import { useMarketingTable } from './hooks/use-marketing-table';
 import { COUPON_FILTER_FIELDS, COUPON_TABLE_HEAD } from './marketing-config';
 import { MARKETING_COUPON_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesCouponFilters(coupon, filterState) {
   if (filterState.status !== 'all' && coupon.status !== filterState.status) return false;
 
@@ -41,13 +39,6 @@ function matchesCouponFilters(coupon, filterState) {
   return true;
 }
 
-// ----------------------------------------------------------------------
-// Derives the status a code should carry from its own limits and dates, so
-// a coupon that runs out of redemptions or passes its expiry reports that
-// without an admin having to set it by hand. A code an admin has switched
-// off stays Disabled regardless.
-// ----------------------------------------------------------------------
-
 function deriveCouponStatus(coupon) {
   if (coupon.status === 'Disabled') return 'Disabled';
   if (dayjs().isAfter(dayjs(coupon.expiryDate))) return 'Expired';
@@ -55,10 +46,6 @@ function deriveCouponStatus(coupon) {
   if (dayjs().isBefore(dayjs(coupon.startDate))) return 'Scheduled';
   return 'Active';
 }
-
-// ----------------------------------------------------------------------
-// Coupon & discount codes with usage limits and expiry.
-// ----------------------------------------------------------------------
 
 export function MarketingCouponsListView() {
   const [coupons, setCoupons] = useState(MARKETING_COUPON_DUMMY_DATA);

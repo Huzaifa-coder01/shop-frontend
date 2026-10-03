@@ -21,8 +21,6 @@ import { useSubscribeNewsletterMutation } from 'src/store/Reducer/shop-api';
 import { countCategoryProducts } from 'src/features/products/catalog-pages';
 import { productsForCollection, selectProductsBySource } from 'src/features/products/filter-utils';
 
-// ----------------------------------------------------------------------
-
 const FABRIC_SLUGS = {
   Lawn: 'lawn',
   Cotton: 'cotton',
@@ -40,8 +38,6 @@ export function SectionShell({ children, tone = 'default', id, labelledBy, sx })
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function HomeCategories({ section, data }) {
   const categories = data.categories.filter((c) => c.enabled);
@@ -65,8 +61,6 @@ export function HomeCategories({ section, data }) {
     </SectionShell>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function SpotlightLayout({ banner, products, reverse }) {
   return (
@@ -132,8 +126,6 @@ export function HomeSeason({ section, data }) {
     </SectionShell>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function HomeProductRail({ section, data }) {
   const { content } = section;

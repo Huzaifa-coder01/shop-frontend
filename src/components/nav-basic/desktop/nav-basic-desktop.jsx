@@ -6,8 +6,6 @@ import { NavUl } from '../../nav-section';
 import { navBasicClasses } from '../classes';
 import { navBasicCssVars } from '../css-vars';
 
-// ----------------------------------------------------------------------
-
 export function NavBasicDesktop({
   sx,
   data,

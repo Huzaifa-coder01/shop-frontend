@@ -26,8 +26,6 @@ import { SearchNotFound } from 'src/components/search-not-found';
 import { ResultItem } from './result-item';
 import { groupItems, applyFilter, getAllItems } from './utils';
 
-// ----------------------------------------------------------------------
-
 export function Searchbar({ data: navItems = [], sx, ...other }) {
   const theme = useTheme();
 
@@ -118,7 +116,6 @@ export function Searchbar({ data: navItems = [], sx, ...other }) {
       {...other}
     >
       <IconButton disableRipple>
-        {/* https://icon-sets.iconify.design/eva/search-fill/ */}
         <SvgIcon sx={{ width: 20, height: 20 }}>
           <path
             fill="currentColor"

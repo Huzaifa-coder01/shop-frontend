@@ -15,12 +15,6 @@ import { Label } from 'src/components/label';
 import { AppModuleLink } from '../app-module-link';
 import { DATA_ACCESS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-// Two ways out of the platform: a file you download, or an API you read
-// from. The API is read-only by design, which is worth stating on the
-// card rather than leaving to documentation.
-// ----------------------------------------------------------------------
-
 const fGb = (value) => (value >= 1024 ? `${(value / 1024).toFixed(1)} TB` : `${value} GB`);
 
 export function DataAccessCard({ sx, ...other }) {

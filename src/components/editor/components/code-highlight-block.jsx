@@ -4,8 +4,6 @@ import { NodeViewContent, NodeViewWrapper } from '@tiptap/react';
 
 import { editorClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export function CodeHighlightBlock({
   node: {
     attrs: { language: defaultLanguage },

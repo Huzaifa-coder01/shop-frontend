@@ -13,8 +13,6 @@ import { OrderDetailsItems } from '../order-details-item';
 import { OrderDetailsToolbar } from '../order-details-toolbar';
 import { OrderDetailsHistory } from '../order-details-history';
 
-// ----------------------------------------------------------------------
-
 export function OrderDetailsView({ order }) {
   const [status, setStatus] = useState(order?.status);
 

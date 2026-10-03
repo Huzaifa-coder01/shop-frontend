@@ -23,8 +23,6 @@ import { bgBlur, varAlpha, bgGradient, hideScrollY } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function AboutTestimonials() {
   const theme = useTheme();
 

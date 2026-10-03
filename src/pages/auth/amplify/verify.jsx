@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AmplifyVerifyView } from 'src/sections/auth/amplify';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Verify | Amplify - ${CONFIG.site.name}` };
 
 export default function Page() {

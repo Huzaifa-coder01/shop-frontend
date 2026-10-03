@@ -11,13 +11,9 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['default', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const STATUS = ['alway', 'online', 'busy', 'offline'];
-
-// ----------------------------------------------------------------------
 
 export function BadgeView() {
   const DEMO = [

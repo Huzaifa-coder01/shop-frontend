@@ -12,8 +12,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CourseReminders({ title, list, ...other }) {
   const theme = useTheme();
 

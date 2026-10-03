@@ -7,8 +7,6 @@ import { useGetProduct } from 'src/actions/product';
 
 import { ProductEditView } from 'src/sections/product/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Product edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

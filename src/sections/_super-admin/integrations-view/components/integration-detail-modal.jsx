@@ -21,8 +21,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 import { ACTION_META, SEVERITY_COLOR, TYPE_COLOR, TYPE_ICON, ageColor, fCount, fPct, getAgePct, getDaysSince } from '../integrations-config';
 import { canRevoke, revokeLabel } from '../mocks/integrations-register';
 
-// ----------------------------------------------------------------------
-
 function Section({ title, children }) {
   return (
     <Box>
@@ -46,12 +44,6 @@ function Fact({ label, value, color }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
-// The per-type detail. Every integration shares the header and the key
-// age; only this part differs, which is why the list needs no extra
-// columns and the module needs no extra pages.
-// ----------------------------------------------------------------------
 
 function TypeDetail({ item }) {
   const raw = item.raw || {};
@@ -288,8 +280,6 @@ function TypeDetail({ item }) {
 
   return null;
 }
-
-// ----------------------------------------------------------------------
 
 export function IntegrationDetailModal({ integration, open, onClose, onAction, onRevoke }) {
   if (!integration) return null;

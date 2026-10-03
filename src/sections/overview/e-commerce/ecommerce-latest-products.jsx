@@ -9,8 +9,6 @@ import { fCurrency } from 'src/utils/format-number';
 import { Scrollbar } from 'src/components/scrollbar';
 import { ColorPreview } from 'src/components/color-utils';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceLatestProducts({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>

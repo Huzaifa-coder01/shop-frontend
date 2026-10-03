@@ -32,8 +32,6 @@ import {
 } from './bookings-config';
 import { BookingsTableRow } from './bookings-table-row';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(card, filterState) {
   const mappedType = getBookingTypeValue(card);
 
@@ -60,13 +58,6 @@ function matchesFilters(card, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over MOCK_BOOKINGS. Filter state shape
-// and handler names deliberately mirror the Transactions module (which
-// mirrors `useDataTable`) so swapping this view over to a real
-// `virtual-cards-api` + useDataTable later is a rewire, not a rewrite.
-// ----------------------------------------------------------------------
 
 export function BookingsListView() {
   const table = useTable({ defaultOrderBy: 'issuedAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

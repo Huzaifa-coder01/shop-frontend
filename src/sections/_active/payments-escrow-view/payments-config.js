@@ -1,21 +1,10 @@
 import { AmountRangeFilter } from 'src/components/generic-table/amount-range-filter';
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode behavior. Toggle these two independently when copying this
-// module: SHOW_DENSE_TOGGLE controls whether the "Dense" switch renders
-// next to pagination at all, DEFAULT_DENSE controls the initial state.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
 
-// ----------------------------------------------------------------------
-// Column sorting. Set to false for modules where the API result order
-// should be shown as-is (e.g. already sorted, or sorting doesn't apply).
-// ----------------------------------------------------------------------
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
+export const ENABLE_SORTING = false;
 
 export const PAYMENT_TYPE_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -35,8 +24,6 @@ export const PAYMENT_STATUS_OPTIONS = [
   { value: 'Failed', label: 'Failed' },
 ];
 
-// Colour coding used consistently for the Status badge everywhere it
-// appears (table row, detail modal header, per-member breakdown).
 export const STATUS_COLOR = {
   Held: 'warning',
   Releasable: 'info',
@@ -48,8 +35,6 @@ export const STATUS_COLOR = {
 };
 
 export const PAYMENT_METHODS = ['Stripe', 'Bank Transfer', 'Wallet', 'Manual'];
-
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 80 },
@@ -68,13 +53,6 @@ export const TABLE_HEAD = [
   { id: 'action', label: 'Actions', width: 130 },
 ];
 
-// ----------------------------------------------------------------------
-// Filter fields. `type` reuses the tabbed "status" filter type so it
-// renders as tabs (StatusTabsFilterWrapper only checks `field.type`, not
-// the semantic key), while `status` itself is a multi-select dropdown in
-// the toolbar since a payment list is filtered to several statuses
-// at once far more often than to a single one.
-// ----------------------------------------------------------------------
 export const PAYMENT_FILTER_FIELDS = [
   createFilterField.status({
     key: 'type',
@@ -112,13 +90,10 @@ export const PAYMENT_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = PAYMENT_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
-
-// ----------------------------------------------------------------------
 
 export function getMembersProgressLabel(payment) {
   const total = payment.members?.length || 0;

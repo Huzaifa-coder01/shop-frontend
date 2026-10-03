@@ -6,13 +6,9 @@ import { Iconify } from 'src/components/iconify';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['inherit', 'primary', 'secondary', 'info', 'success', 'warning', 'error'];
 
 const SIZES = ['small', 'medium', 'large'];
-
-// ----------------------------------------------------------------------
 
 export function ButtonVariants({ variant = 'text' }) {
   return (

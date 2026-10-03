@@ -37,8 +37,6 @@ import { UserTableFiltersResult } from '../category-table-filters-result';
 import { WalletTableRow } from '../category-table-row';
 import { formatDateForAPI } from 'src/utils/format-date-for-api';
 
-// ----------------------------------------------------------------------
-
 const STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   ...WALLET_STATUS_OPTIONS.map((option) => ({
@@ -63,26 +61,21 @@ const TABLE_HEAD = [
 const ROWS_PER_PAGE_OPTIONS = [5, 10, 25, 50];
 const DEFAULT_ROWS_PER_PAGE = 10;
 
-// ----------------------------------------------------------------------
-
 export function CategoryListView({ categoryType }) {
   const table = useTable({ defaultRowsPerPage: DEFAULT_ROWS_PER_PAGE });
   const confirm = useBoolean();
 
-  // Filter state
   const filters = useSetState({
     name: '',
     status: 'all',
     date: null,
   });
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ROWS_PER_PAGE);
   const [searchQuery, setSearchQuery] = useState('');
   const [itemToDelete, setItemToDelete] = useState(null);
 
-  // Single API Query - Fetch data with all filters
   const {
     data: responseData,
     isLoading,
@@ -100,10 +93,8 @@ export function CategoryListView({ categoryType }) {
     }
   );
 
-  // Delete mutation
   const [deleteItem, { isLoading: isDeleting }] = useDeleteWalletMutation();
 
-  // Debounced search handler
   const debouncedSearch = useDebouncedCallback(
     (searchValue) => {
       setSearchQuery(searchValue);
@@ -113,7 +104,6 @@ export function CategoryListView({ categoryType }) {
     []
   );
 
-  // Handle search input change
   const handleSearchChange = useCallback(
     (event) => {
       const value = event.target.value;
@@ -123,7 +113,6 @@ export function CategoryListView({ categoryType }) {
     [filters, debouncedSearch]
   );
 
-  // Handle date change
   const handleDateChange = useCallback(
     (newDate) => {
       filters.setState({ date: newDate });
@@ -132,7 +121,6 @@ export function CategoryListView({ categoryType }) {
     [filters]
   );
 
-  // Handle status filter change
   const handleFilterStatus = useCallback(
     (event, newValue) => {
       filters.setState({ status: newValue });
@@ -141,7 +129,6 @@ export function CategoryListView({ categoryType }) {
     [filters]
   );
 
-  // Handle pagination change
   const handlePageChange = useCallback((event, newPage) => {
     setCurrentPage(newPage);
   }, []);
@@ -151,7 +138,6 @@ export function CategoryListView({ categoryType }) {
     setCurrentPage(0);
   }, []);
 
-  // Handle delete row
   const handleDeleteRow = useCallback(
     (id, name) => {
       setItemToDelete({ id, name });
@@ -160,7 +146,6 @@ export function CategoryListView({ categoryType }) {
     [confirm]
   );
 
-  // Handle confirm delete
   const handleConfirmDelete = useCallback(async () => {
     if (!itemToDelete) return;
 
@@ -175,7 +160,6 @@ export function CategoryListView({ categoryType }) {
     }
   }, [deleteItem, itemToDelete, confirm]);
 
-  // Handle cancel delete
   const handleCancelDelete = useCallback(() => {
     if (!isDeleting) {
       confirm.onFalse();
@@ -183,12 +167,10 @@ export function CategoryListView({ categoryType }) {
     }
   }, [confirm, isDeleting]);
 
-  // Handle reset page
   const handleResetPage = useCallback(() => {
     setCurrentPage(0);
   }, []);
 
-  // Handle remove keyword filter
   const handleRemoveKeyword = useCallback(() => {
     filters.setState({ name: '' });
     setSearchQuery('');
@@ -196,19 +178,16 @@ export function CategoryListView({ categoryType }) {
     setCurrentPage(0);
   }, [filters, debouncedSearch]);
 
-  // Handle remove status filter
   const handleRemoveStatus = useCallback(() => {
     filters.setState({ status: 'all' });
     setCurrentPage(0);
   }, [filters]);
 
-  // Handle remove date filter
   const handleRemoveDate = useCallback(() => {
     filters.setState({ date: null });
     setCurrentPage(0);
   }, [filters]);
 
-  // Handle reset all filters
   const handleResetFilters = useCallback(() => {
     filters.setState({ name: '', status: 'all', date: null });
     setSearchQuery('');
@@ -216,7 +195,6 @@ export function CategoryListView({ categoryType }) {
     setCurrentPage(0);
   }, [filters, debouncedSearch]);
 
-  // Memoized calculations
   const dataList = useMemo(() => responseData?.data || [], [responseData?.data]);
   const totalRecords = useMemo(
     () => responseData?.total_length || 0,
@@ -227,13 +205,11 @@ export function CategoryListView({ categoryType }) {
     [responseData?.meta?.counts]
   );
 
-  // Apply client-side sorting
   const sortedData = useMemo(
     () => applySorting(dataList, table.orderBy, table.order),
     [dataList, table.orderBy, table.order]
   );
 
-  // Check if filters are active
   const canReset = useMemo(
     () =>
       filters.state.name !== '' ||
@@ -242,13 +218,11 @@ export function CategoryListView({ categoryType }) {
     [filters.state.name, filters.state.status, filters.state.date]
   );
 
-  // Check if no data found
   const notFound = useMemo(
     () => !isLoading && !isFetching && sortedData.length === 0,
     [isLoading, isFetching, sortedData.length]
   );
 
-  // Calculate status counts for tabs
   const getStatusCount = useCallback(
     (status) => {
       if (status === 'all') {

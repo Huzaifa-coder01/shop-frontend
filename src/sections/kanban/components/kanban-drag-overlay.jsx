@@ -10,8 +10,6 @@ const dropAnimation = {
   sideEffects: defaultDropAnimationSideEffects({ styles: { active: { opacity: '0.5' } } }),
 };
 
-// ----------------------------------------------------------------------
-
 export function KanbanDragOverlay({ columns, tasks, activeId, sx }) {
   const columnIds = columns.map((column) => column.id);
 
@@ -38,8 +36,6 @@ export function KanbanDragOverlay({ columns, tasks, activeId, sx }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function ColumnOverlay({ column, tasks, sx }) {
   return (
     <ColumnBase
@@ -52,8 +48,6 @@ export function ColumnOverlay({ column, tasks, sx }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function TaskItemOverlay({ task, sx }) {
   return <ItemBase task={task} sx={sx} stateProps={{ dragOverlay: true }} />;

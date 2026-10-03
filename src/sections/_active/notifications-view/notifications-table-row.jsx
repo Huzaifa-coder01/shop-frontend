@@ -32,7 +32,6 @@ export const NotificationsTableRow = memo(({ row, serialNumber, onViewRow, onEdi
   const actions = [
     { key: 'view', icon: 'solar:eye-bold', tooltip: 'View Details', onClick: onViewRow },
     { key: 'edit', icon: 'solar:pen-bold', tooltip: 'Edit Template', onClick: onEditRow },
-    // { key: 'test', icon: 'solar:plain-bold', tooltip: 'Send Test', color: 'info', onClick: onSendTestRow },
     { key: 'broadcast', icon: 'mage:megaphone-a-fill', tooltip: 'Send Broadcast', color: 'success', onClick: onSendBroadcastRow, hidden: !isActive },
     {
       key: 'archive',

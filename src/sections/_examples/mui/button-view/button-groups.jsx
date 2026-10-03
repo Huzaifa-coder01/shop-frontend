@@ -4,15 +4,11 @@ import ButtonGroup from '@mui/material/ButtonGroup';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['inherit', 'primary', 'secondary', 'success', 'error', 'info', 'warning'];
 
 const SIZES = ['small', 'medium', 'large'];
 
 const VARIANTS = ['contained', 'outlined', 'text', 'soft'];
-
-// ----------------------------------------------------------------------
 
 export function ButtonGroups() {
   return (

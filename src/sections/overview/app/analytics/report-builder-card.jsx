@@ -26,8 +26,6 @@ import { TableHeadCustom } from 'src/components/table';
 import { AppModuleLink } from '../app-module-link';
 import { REPORT_DIMENSIONS, REPORT_METRICS, SAVED_REPORTS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Saved view', minWidth: 280 },
   { id: 'breakdown', label: 'Breakdown', minWidth: 240 },
@@ -36,8 +34,6 @@ const TABLE_HEAD = [
   { id: 'next', label: 'Next run', minWidth: 140 },
   { id: 'enabled', label: 'On', align: 'center', minWidth: 80 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function ReportBuilderCard({ sx, ...other }) {
   const [reports, setReports] = useState(SAVED_REPORTS);

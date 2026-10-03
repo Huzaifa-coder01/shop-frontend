@@ -10,8 +10,6 @@ import { fNumber } from 'src/utils/format-number';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function BookingCheckInWidgets({ chart, ...other }) {
   const theme = useTheme();
 

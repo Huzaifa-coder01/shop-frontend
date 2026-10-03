@@ -23,8 +23,6 @@ import { EcommerceWidgetSummary } from '../ecommerce-widget-summary';
 import { EcommerceLatestProducts } from '../ecommerce-latest-products';
 import { EcommerceCurrentBalance } from '../ecommerce-current-balance';
 
-// ----------------------------------------------------------------------
-
 export function OverviewEcommerceView() {
   const { user } = useMockedUser();
 

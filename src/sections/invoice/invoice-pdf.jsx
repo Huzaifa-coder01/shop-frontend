@@ -4,8 +4,6 @@ import { Page, View, Text, Font, Image, Document, StyleSheet } from '@react-pdf/
 import { fDate } from 'src/utils/format-time';
 import { fCurrency } from 'src/utils/format-number';
 
-// ----------------------------------------------------------------------
-
 Font.register({
   family: 'Roboto',
   fonts: [{ src: '/fonts/Roboto-Regular.ttf' }, { src: '/fonts/Roboto-Bold.ttf' }],
@@ -15,7 +13,6 @@ const useStyles = () =>
   useMemo(
     () =>
       StyleSheet.create({
-        // layout
         page: {
           fontSize: 9,
           lineHeight: 1.6,
@@ -38,18 +35,15 @@ const useStyles = () =>
           flexDirection: 'row',
           justifyContent: 'space-between',
         },
-        // margin
         mb4: { marginBottom: 4 },
         mb8: { marginBottom: 8 },
         mb40: { marginBottom: 40 },
-        // text
         h3: { fontSize: 16, fontWeight: 700 },
         h4: { fontSize: 13, fontWeight: 700 },
         body1: { fontSize: 10 },
         subtitle1: { fontSize: 10, fontWeight: 700 },
         body2: { fontSize: 9 },
         subtitle2: { fontSize: 9, fontWeight: 700 },
-        // table
         table: { display: 'flex', width: '100%' },
         row: {
           padding: '10px 0 8px 0',
@@ -67,8 +61,6 @@ const useStyles = () =>
       }),
     []
   );
-
-// ----------------------------------------------------------------------
 
 export function InvoicePDF({ invoice, currentStatus }) {
   const {

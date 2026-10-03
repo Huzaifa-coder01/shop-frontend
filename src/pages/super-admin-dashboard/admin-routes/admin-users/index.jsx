@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AdminCustomersListView } from 'src/sections/_super-admin/admin-users-view/admin-users-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Admin & Roles - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -25,8 +25,6 @@ import { BarList, KpiGrid, ChartCard, DataTable, SeriesTable, adminCardSx, Trend
 import { useAdminSession } from 'src/features/admin/use-admin-session';
 import { useGetMessagesQuery, useGetDashboardQuery, useMarkMessageReadMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const QUICK_ACTIONS = [
   { label: 'Add Product', icon: 'solar:add-square-bold-duotone', href: paths.admin.products.new },
   { label: 'Update Banner', icon: 'solar:gallery-wide-bold-duotone', href: paths.admin.banners },
@@ -142,7 +140,6 @@ export function DashboardView() {
 
   return (
     <>
-      {/* Welcome */}
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} sx={{ mb: 4 }}>
         <Box>
           <Typography variant="h4" component="h1">
@@ -162,11 +159,9 @@ export function DashboardView() {
         </Stack>
       </Stack>
 
-      {/* KPIs — AppKpiCard, three per row */}
       <KpiGrid items={kpiItems} loading={isLoading} sx={{ mb: 3 }} />
 
       <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(12, 1fr)' } }}>
-        {/* Sales overview */}
         <Box sx={{ gridColumn: { lg: 'span 8' } }}>
           <ChartCard
             title="Sales Overview"
@@ -177,7 +172,6 @@ export function DashboardView() {
           </ChartCard>
         </Box>
 
-        {/* Quick actions */}
         <Box sx={{ gridColumn: { lg: 'span 4' } }}>
           <SectionCard title="Quick Actions">
             <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: 'repeat(2, 1fr)', px: 3, pb: 3 }}>
@@ -206,7 +200,6 @@ export function DashboardView() {
           </SectionCard>
         </Box>
 
-        {/* Recent orders */}
         <Box sx={{ gridColumn: { lg: 'span 8' } }}>
           <DataTable
             ariaLabel="Recent orders"
@@ -244,7 +237,6 @@ export function DashboardView() {
           />
         </Box>
 
-        {/* Top collections */}
         <Box sx={{ gridColumn: { lg: 'span 4' } }}>
           <ChartCard
             title="Top Selling Collections"
@@ -257,7 +249,6 @@ export function DashboardView() {
           </ChartCard>
         </Box>
 
-        {/* Low stock */}
         <Box sx={{ gridColumn: { lg: 'span 6' } }}>
           <SectionCard title="Low Stock Products" action={viewAll(`${paths.admin.products.root}?status=Low Stock`)}>
             <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />} sx={{ px: 3, pb: 2 }}>
@@ -290,7 +281,6 @@ export function DashboardView() {
           </SectionCard>
         </Box>
 
-        {/* Messages */}
         <Box sx={{ gridColumn: { lg: 'span 6' } }}>
           <SectionCard title="Recent Customer Messages" action={<Chip size="small" label={`${messages.filter((m) => !m.read).length} unread`} />}>
             <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />} sx={{ px: 3, pb: 2 }}>

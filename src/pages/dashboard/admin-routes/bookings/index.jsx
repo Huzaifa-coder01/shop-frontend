@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { BookingsListView } from 'src/sections/_active/bookings-view/bookings-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Bookings - ${CONFIG.site.name}` };
 
 export default function Page() {

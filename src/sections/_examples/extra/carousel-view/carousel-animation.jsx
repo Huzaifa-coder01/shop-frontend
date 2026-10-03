@@ -13,8 +13,6 @@ import { Carousel, useCarousel, CarouselArrowNumberButtons } from 'src/component
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselAnimation({ data }) {
   const carousel = useCarousel();
 

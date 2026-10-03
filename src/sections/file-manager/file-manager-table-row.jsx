@@ -33,8 +33,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { FileManagerShareDialog } from './file-manager-share-dialog';
 import { FileManagerFileDetails } from './file-manager-file-details';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerTableRow({ row, selected, onSelectRow, onDeleteRow }) {
   const theme = useTheme();
 

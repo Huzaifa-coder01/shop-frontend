@@ -7,8 +7,6 @@ import { fNumber, fPercent } from 'src/utils/format-number';
 import { Iconify } from 'src/components/iconify';
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function AppWidgetSummary({ title, percent, total, chart, sx, ...other }) {
   const theme = useTheme();
 

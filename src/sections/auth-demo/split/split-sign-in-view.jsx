@@ -18,8 +18,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { Form, Field } from 'src/components/hook-form';
 import { Iconify, SocialIcon } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export const SignInSchema = zod.object({
   email: zod
     .string()
@@ -30,8 +28,6 @@ export const SignInSchema = zod.object({
     .min(1, { message: 'Password is required!' })
     .min(6, { message: 'Password must be at least 6 characters!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function SplitSignInView() {
   const password = useBoolean();

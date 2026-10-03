@@ -8,8 +8,6 @@ import { CONFIG } from 'src/config-global';
 
 import { imageClasses } from './classes';
 
-// ----------------------------------------------------------------------
-
 const ImageWrapper = styled(Box)({
   overflow: 'hidden',
   position: 'relative',
@@ -32,14 +30,11 @@ const Overlay = styled('span')({
   position: 'absolute',
 });
 
-// ----------------------------------------------------------------------
-
 export const Image = forwardRef(
   (
     {
       ratio,
       disabledEffect = false,
-      //
       alt,
       src,
       delayTime,
@@ -53,7 +48,6 @@ export const Image = forwardRef(
       visibleByDefault,
       wrapperClassName,
       useIntersectionObserver,
-      //
       slotProps,
       sx,
       ...other

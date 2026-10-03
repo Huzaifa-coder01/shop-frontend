@@ -7,8 +7,6 @@ import { PaymentSummary } from '../payment-summary';
 import { PaymentMethods } from '../payment-methods';
 import { PaymentBillingAddress } from '../payment-billing-address';
 
-// ----------------------------------------------------------------------
-
 export function PaymentView() {
   return (
     <Container sx={{ pt: 5, pb: 10 }}>

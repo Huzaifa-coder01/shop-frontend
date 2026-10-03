@@ -8,8 +8,6 @@ import Typography from '@mui/material/Typography';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PaymentSummary({ sx, ...other }) {
   const renderPrice = (
     <Stack direction="row" justifyContent="flex-end">

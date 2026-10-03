@@ -3,8 +3,6 @@ import Pagination from '@mui/material/Pagination';
 
 import { PostCommentItem } from './post-comment-item';
 
-// ----------------------------------------------------------------------
-
 export function PostCommentList({ comments = [] }) {
   return (
     <>

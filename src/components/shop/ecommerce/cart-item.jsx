@@ -19,8 +19,6 @@ import { CART_MAX_QUANTITY } from 'src/store/slices/cart-slice';
 
 import { ProductMedia, QuantitySelector } from '../common';
 
-// ----------------------------------------------------------------------
-
 function CartItemBase({ line, onQuantityChange, onRemove, compact = false }) {
   const { product, quantity, color, subtotal, key } = line;
   const maxQuantity = Math.min(CART_MAX_QUANTITY, product.stock);

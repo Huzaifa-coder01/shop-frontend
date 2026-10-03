@@ -45,8 +45,6 @@ export const UpdatePasswordSchema = zod
     path: ['confirmPassword'],
   });
 
-// ----------------------------------------------------------------------
-
 export function AmplifyUpdatePasswordView() {
   const router = useRouter();
 

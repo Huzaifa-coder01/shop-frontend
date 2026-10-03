@@ -23,8 +23,6 @@ import { CustomerPaymentsTab } from './components/customer-payments-tab';
 import { CustomerWalletTab } from './components/customer-wallet-tab';
 import { CustomerTicketsTab } from './components/customer-tickets-tab';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   {
     value: 'overview',
@@ -62,8 +60,6 @@ const TABS = [
     icon: <Iconify icon="solar:chat-round-line-bold" width={20} />,
   },
 ];
-
-// ----------------------------------------------------------------------
 
 const CustomersDetailView = () => {
   const { id } = useParams();

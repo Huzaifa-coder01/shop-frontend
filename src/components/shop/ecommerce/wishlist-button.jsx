@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 import { useWishlist } from 'src/features/cart/use-wishlist';
 import { selectIsWishlisted } from 'src/store/slices/wishlist-slice';
 
-// ----------------------------------------------------------------------
-
 function WishlistButtonBase({ product, size = 'medium', sx }) {
   const { toggle } = useWishlist();
   const active = useSelector(selectIsWishlisted(product.id));

@@ -1,7 +1,5 @@
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function ChartScatter({ chart }) {
   const chartOptions = useChart({
     chart: {

@@ -28,11 +28,7 @@ import { SampleQuickForm } from './components/sample-quick-form';
 import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, SAMPLE_FILTER_FIELDS, SHOW_DENSE_TOGGLE, TABLE_HEAD } from './sample-config';
 import { SampleTableRow } from './sample-table-row';
 
-// ----------------------------------------------------------------------
-
 export function SampleListView() {
-  // Single shared modal for both creating and editing a sample.
-  // `editingSample` is null in create mode, or the row being edited.
   const quickForm = useBoolean();
   const [editingSample, setEditingSample] = useState(null);
 
@@ -84,10 +80,8 @@ export function SampleListView() {
     errorMessage: 'Failed to delete sample',
   });
 
-  // Apply client-side sorting with memoization (skipped entirely when sorting is disabled)
   const sortedData = useMemo(() => (enableSorting ? applySorting(dataList, table.orderBy, table.order) : dataList), [dataList, table.orderBy, table.order, enableSorting]);
 
-  // Calculate status counts for tabs
   const getStatusCount = useCallback(
     (status) => {
       const statusCounts = meta?.counts || {};
@@ -99,10 +93,8 @@ export function SampleListView() {
     [meta]
   );
 
-  // Get status filter field for tabs
   const statusFilterField = useMemo(() => SAMPLE_FILTER_FIELDS.find((f) => f.type === 'status'), []);
 
-  // Get toolbar filter fields (exclude status as it's in tabs)
   const toolbarFilterFields = useMemo(() => SAMPLE_FILTER_FIELDS.filter((f) => f.type !== 'status'), []);
 
   return (
@@ -120,10 +112,8 @@ export function SampleListView() {
         />
 
         <Card>
-          {/* Status Tabs Filter - Conditionally Rendered */}
           <StatusTabsFilterWrapper filterField={statusFilterField} value={filters.state.status} onChange={handleFilterChange} getCount={getStatusCount} />
 
-          {/* Flexible Toolbar with Debounced Search */}
           <FlexibleTableToolbar
             filterFields={toolbarFilterFields}
             filterValues={{
@@ -134,7 +124,6 @@ export function SampleListView() {
             onSearchChange={handleSearchChange}
           />
 
-          {/* Active Filters Display */}
           {canReset && (
             <FlexibleTableFiltersResult
               activeFilters={activeFilters}
@@ -146,7 +135,6 @@ export function SampleListView() {
           )}
 
           <Box sx={{ position: 'relative' }}>
-            {/* Loading Indicator */}
             {isFetching && (
               <LinearProgress
                 sx={{

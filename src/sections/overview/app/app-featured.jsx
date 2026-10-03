@@ -10,8 +10,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Image } from 'src/components/image';
 import { Carousel, useCarousel, CarouselDotButtons, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function AppFeatured({ list, sx, ...other }) {
   const carousel = useCarousel({ loop: true }, [Autoplay({ playOnInit: true, delay: 8000 })]);
 
@@ -34,8 +32,6 @@ export function AppFeatured({ list, sx, ...other }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function CarouselItem({ item, ...other }) {
   return (

@@ -3,8 +3,6 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { isEqual } from 'src/utils/helper';
 import { localStorageGetItem } from 'src/utils/storage-available';
 
-// ----------------------------------------------------------------------
-
 export function useLocalStorage(key, initialState) {
   const [state, set] = useState(initialState);
 
@@ -69,8 +67,6 @@ export function useLocalStorage(key, initialState) {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export function getStorage(key) {
   try {
     const result = localStorageGetItem(key);
@@ -85,8 +81,6 @@ export function getStorage(key) {
   return null;
 }
 
-// ----------------------------------------------------------------------
-
 export function setStorage(key, value) {
   try {
     const serializedValue = JSON.stringify(value);
@@ -95,8 +89,6 @@ export function setStorage(key, value) {
     console.error('Error while setting storage:', error);
   }
 }
-
-// ----------------------------------------------------------------------
 
 export function removeStorage(key) {
   try {

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AdminComingSoonView } from 'src/sections/coming-soon/admin-coming-soon-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Payment Failures & Refunds - ${CONFIG.site.name}` };
 
 export default function Page() {

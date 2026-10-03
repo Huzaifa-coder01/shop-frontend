@@ -26,8 +26,6 @@ import { MOCK_PAYOUTS } from './mocks/mockPayouts';
 import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, SHOW_DENSE_TOGGLE, TABLE_HEAD, PAYOUT_FILTER_FIELDS } from './payouts-config';
 import { PayoutTableRow } from './payouts-table-row';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(payout, filterState) {
   if (filterState.type !== 'all' && payout.type !== filterState.type) return false;
 
@@ -60,14 +58,6 @@ function belongsToUser(payout, userName) {
   return (payout.members || []).some((member) => member.name === userName);
 }
 
-// ----------------------------------------------------------------------
-// Client-side filter/sort/paginate over MOCK_PAYOUTS. Filter state
-// shape and handler names deliberately mirror `useDataTable` (filters.state,
-// handleFilterChange, table.page/rowsPerPage, etc.) so swapping this view
-// over to a real `payouts-api` + useDataTable later is a rewire, not
-// a rewrite.
-// ----------------------------------------------------------------------
-
 export function PayoutListView({ embedded = false, scopeToUserName = null, hideInitiatedBy = false }) {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
   const filters = useSetState(DEFAULT_FILTERS);
@@ -76,7 +66,6 @@ export function PayoutListView({ embedded = false, scopeToUserName = null, hideI
   const detailModal = useBoolean();
   const [selectedPayout, setSelectedPayment] = useState(null);
 
-  // Held locally so releasing or holding a payout updates the row
   const [payouts, setPayouts] = useState(MOCK_PAYOUTS);
 
   const scopedPayouts = useMemo(() => (scopeToUserName ? payouts.filter((payout) => belongsToUser(payout, scopeToUserName)) : payouts), [payouts, scopeToUserName]);
@@ -160,8 +149,6 @@ export function PayoutListView({ embedded = false, scopeToUserName = null, hideI
     [detailModal]
   );
 
-  // Decisions are applied to local state so the row reflects them straight
-  // away. Swap for the payouts API call once it exists.
   const setRowStatus = useCallback((row, status) => {
     setPayouts((current) => current.map((payout) => (payout.id === row.id ? { ...payout, status } : payout)));
   }, []);
@@ -289,9 +276,6 @@ PayoutListView.propTypes = {
   // can be dropped inside another page's own layout — e.g. a detail-page
   // tab.
   embedded: PropTypes.bool,
-  // Scopes the table to payouts where this name is either the
-  // initiator or a member. See `belongsToUser` above for the mock-data
-  // name-matching caveat.
   scopeToUserName: PropTypes.string,
   hideInitiatedBy: PropTypes.bool,
 };

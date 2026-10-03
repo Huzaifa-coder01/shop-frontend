@@ -5,8 +5,6 @@ import { AccountBillingPayment } from './account-billing-payment';
 import { AccountBillingHistory } from './account-billing-history';
 import { AccountBillingAddress } from './account-billing-address';
 
-// ----------------------------------------------------------------------
-
 export function AccountBilling({ cards, plans, invoices, addressBook }) {
   return (
     <Grid container spacing={5} disableEqualOverflow>

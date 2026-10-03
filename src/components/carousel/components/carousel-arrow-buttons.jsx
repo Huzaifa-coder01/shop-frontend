@@ -8,15 +8,12 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { carouselClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export function CarouselArrowBasicButtons({
   options,
   slotProps,
   totalSlides,
   selectedIndex,
 
-  //
   onClickPrev,
 
   onClickNext,
@@ -62,15 +59,12 @@ export function CarouselArrowBasicButtons({
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function CarouselArrowNumberButtons({
   options,
   slotProps,
   totalSlides,
   selectedIndex,
 
-  //
   onClickPrev,
 
   onClickNext,
@@ -129,8 +123,6 @@ export function CarouselArrowNumberButtons({
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function CarouselArrowFloatButtons({
   options,
   slotProps,
@@ -175,8 +167,6 @@ export function CarouselArrowFloatButtons({
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function ArrowButton({ sx, svgIcon, svgSize, options, variant, ...other }) {
   const arrowPrev = variant === 'prev';

@@ -5,8 +5,6 @@ import { fIsAfter } from 'src/utils/format-time';
 
 import { schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const FormSchema = zod
   .object({
     fullName: zod
@@ -42,19 +40,14 @@ export const FormSchema = zod
       message: { required_error: 'Single country is required!' },
     }),
     multiCountry: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
-    //
     singleSelect: zod.string().min(1, { message: 'Single select is required!' }),
     multiSelect: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
-    //
     rating: zod.number().min(1, { message: 'Rating is required!' }),
     radioGroup: zod.string().min(1, { message: 'Choose at least one option!' }),
-    //
     checkbox: schemaHelper.boolean({ message: { required_error: 'Checkbox is required!' } }),
     switch: schemaHelper.boolean({ message: { required_error: 'Switch is required!' } }),
-    //
     multiCheckbox: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
     multiSwitch: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-    //
     slider: zod.number().min(10, { message: 'Mininum value is >= 10' }),
     sliderRange: zod
       .number()
@@ -62,7 +55,6 @@ export const FormSchema = zod
       .refine((data) => data[0] >= 20 && data[1] <= 80, {
         message: 'Range must be between 20 and 80',
       }),
-    //
     singleUpload: schemaHelper.file({ message: { required_error: 'Single upload is required!' } }),
     multiUpload: schemaHelper.files({ message: { required_error: 'Multi upload is required!' } }),
   })

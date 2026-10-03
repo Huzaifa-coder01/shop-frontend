@@ -1,7 +1,5 @@
 import { flattenArray } from 'src/utils/helper';
 
-// ----------------------------------------------------------------------
-
 export function getAllItems({ data }) {
   const reduceItems = data.map((list) => handleLoop(list.items, list.subheader)).flat();
 
@@ -18,8 +16,6 @@ export function getAllItems({ data }) {
   return items;
 }
 
-// ----------------------------------------------------------------------
-
 export function applyFilter({ inputData, query }) {
   if (query) {
     inputData = inputData.filter(
@@ -31,8 +27,6 @@ export function applyFilter({ inputData, query }) {
 
   return inputData;
 }
-
-// ----------------------------------------------------------------------
 
 export function splitPath(array, key) {
   let stack = array.map((item) => ({ path: [item.title], currItem: item }));
@@ -55,8 +49,6 @@ export function splitPath(array, key) {
   }
   return null;
 }
-
-// ----------------------------------------------------------------------
 
 export function handleLoop(array, subheader) {
   return array?.map((list) => ({

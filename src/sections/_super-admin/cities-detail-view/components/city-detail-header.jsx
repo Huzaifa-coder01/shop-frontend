@@ -15,8 +15,6 @@ import { Label } from 'src/components/label';
 import { STATUS_COLOR, fUsd, getDriverCoverage, getEffectiveCityStatus, getStatusReason } from '../../cities-view/cities-config';
 import { getReadiness } from '../../cities-view/mocks/mock-cities';
 
-// ----------------------------------------------------------------------
-
 function Meta({ label, value }) {
   return (
     <Box>
@@ -27,8 +25,6 @@ function Meta({ label, value }) {
 }
 
 Meta.propTypes = { label: PropTypes.string, value: PropTypes.node };
-
-// ----------------------------------------------------------------------
 
 export function CityDetailHeader({ city, country, onEdit, onLaunch, onPause }) {
   const status = getEffectiveCityStatus(city, country);

@@ -7,8 +7,6 @@ import { fToNow } from 'src/utils/format-time';
 import { Image } from 'src/components/image';
 import { Lightbox, useLightBox } from 'src/components/lightbox';
 
-// ----------------------------------------------------------------------
-
 export function KanbanDetailsCommentList({ comments }) {
   const slides = comments
     .filter((comment) => comment.messageType === 'image')

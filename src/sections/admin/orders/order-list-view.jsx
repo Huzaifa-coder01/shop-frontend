@@ -24,8 +24,6 @@ import { DataTable, RowActions, StatusTabs, TableToolbar, AdminPageHeader } from
 import { itemCount, getOrderActions } from 'src/features/orders/order-actions';
 import { useGetOrdersQuery, useUpdateOrderStatusMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const ALL = 'all';
 
 const DATE_RANGES = [

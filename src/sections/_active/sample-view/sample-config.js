@@ -1,21 +1,10 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 import { DATE_FORMAT_PRESETS } from 'src/utils/date-formatter';
 
-// ----------------------------------------------------------------------
-// Dense-mode behavior. Toggle these two independently when copying this
-// module: SHOW_DENSE_TOGGLE controls whether the "Dense" switch renders
-// next to pagination at all, DEFAULT_DENSE controls the initial state.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = true; // true, false
-export const DEFAULT_DENSE = false; // true, false
+export const SHOW_DENSE_TOGGLE = true;
+export const DEFAULT_DENSE = false;
 
-// ----------------------------------------------------------------------
-// Column sorting. Set to false for modules where the API result order
-// should be shown as-is (e.g. already sorted, or sorting doesn't apply).
-// ----------------------------------------------------------------------
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
+export const ENABLE_SORTING = false;
 
 export const SAMPLE_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -32,8 +21,6 @@ export const TABLE_HEAD = [
   { id: 'status', label: 'Status' },
   { id: 'action', label: 'Action', width: 100 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const TIME_PERIOD_OPTIONS = [
   { value: 'all', label: 'All Time' },
@@ -70,27 +57,24 @@ export const SAMPLE_FILTER_FIELDS = [
     ],
   }),
 
-  // Date Range filter
   createFilterField.dateRange({
     key: 'dateRange',
     startLabel: 'Start Date',
     endLabel: 'End Date',
-    displayFormat: DATE_FORMAT_PRESETS.UK, // Shows in chips: "05/12/2025"
-    apiFormat: DATE_FORMAT_PRESETS.ISO, // Sends to API: "2025-12-05"
+    displayFormat: DATE_FORMAT_PRESETS.UK,
+    apiFormat: DATE_FORMAT_PRESETS.ISO,
     outputFormat: 'flat',
   }),
 
-  // Single date filter
   createFilterField.date({
     key: 'date',
     label: 'Created Date',
     placeholder: 'Select date',
-    displayFormat: DATE_FORMAT_PRESETS.UK, // Shows in chips: "05/12/2025" (DD/MM/YYYY)
-    apiFormat: DATE_FORMAT_PRESETS.ISO, // Sends to API: "2025-12-05"
+    displayFormat: DATE_FORMAT_PRESETS.UK,
+    apiFormat: DATE_FORMAT_PRESETS.ISO,
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = SAMPLE_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;

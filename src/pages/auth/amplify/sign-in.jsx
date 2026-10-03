@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AmplifySignInView } from 'src/sections/auth/amplify';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Sign in | Amplify - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -29,8 +29,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 
 import { APPROVAL_STATUS_COLOR, APPROVAL_TYPE_ICON, MAKER_CHECKER_RULES, fUsd, formatLimit } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'request', label: 'Request', minWidth: 170 },
   { id: 'maker', label: 'Maker', minWidth: 170 },
@@ -56,8 +54,6 @@ export function getApprovalBlockReason(request, currentAdmin) {
 
   return null;
 }
-
-// ----------------------------------------------------------------------
 
 export function AdminApprovalsTab({ approvals, admins, roles, currentAdmin, onDecide }) {
   const [filter, setFilter] = useState('Pending');

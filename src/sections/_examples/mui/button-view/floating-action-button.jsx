@@ -8,8 +8,6 @@ import { varHover } from 'src/components/animate';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = [
   'default',
   'inherit',
@@ -22,8 +20,6 @@ const COLORS = [
 ];
 
 const SIZES = ['small', 'medium', 'large'];
-
-// ----------------------------------------------------------------------
 
 export function FloatingActionButton() {
   return (

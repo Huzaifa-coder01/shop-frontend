@@ -5,8 +5,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from '../../iconify';
 
-// ----------------------------------------------------------------------
-
 export function SingleFilePreview({ file }) {
   const fileName = typeof file === 'string' ? file : file.name;
 
@@ -37,8 +35,6 @@ export function SingleFilePreview({ file }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function DeleteButton({ sx, ...other }) {
   return (

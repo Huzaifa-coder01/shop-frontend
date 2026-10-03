@@ -7,8 +7,6 @@ import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carous
 
 import { IndexLabel, PlayButton } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselAutoplay({ data }) {
   const carousel = useCarousel({ loop: true }, [Autoplay({ playOnInit: false, delay: 2000 })]);
 

@@ -10,8 +10,6 @@ import { categoryHref } from 'src/features/products/catalog-pages';
 
 import { Media } from '../common';
 
-// ----------------------------------------------------------------------
-
 function CategoryCardBase({ category, count }) {
   return (
     <CardActionArea

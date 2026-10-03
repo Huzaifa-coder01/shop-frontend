@@ -36,8 +36,6 @@ import { WalletTableFiltersResult } from '../wallet-table-filters-result';
 import { WalletTableRow } from '../wallet-table-row';
 import { WalletTableToolbar } from '../wallet-table-toolbar';
 
-// ----------------------------------------------------------------------
-
 const STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   ...WALLET_STATUS_OPTIONS.map((option) => ({
@@ -61,26 +59,21 @@ const TABLE_HEAD = [
 
 const DEFAULT_ROWS_PER_PAGE = 10;
 
-// ----------------------------------------------------------------------
-
 export function WalletListView() {
   const table = useTable({ defaultRowsPerPage: DEFAULT_ROWS_PER_PAGE });
   const confirm = useBoolean();
 
-  // Filter state
   const filters = useSetState({
     name: '',
     status: 'all',
     date: undefined,
   });
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ROWS_PER_PAGE);
   const [searchQuery, setSearchQuery] = useState('');
   const [itemToDelete, setItemToDelete] = useState(null);
 
-  // Single API Query - Fetch data with all filters
   const {
     data: responseData,
     isLoading,
@@ -98,10 +91,8 @@ export function WalletListView() {
     }
   );
 
-  // Delete mutation
   const [deleteItem, { isLoading: isDeleting }] = useDeleteWalletMutation();
 
-  // Debounced search
   const debouncedSearch = useDebouncedCallback(
     (searchValue) => {
       setSearchQuery(searchValue);
@@ -111,7 +102,6 @@ export function WalletListView() {
     []
   );
 
-  // Handle search input change
   const handleSearchChange = useCallback(
     (event) => {
       const value = event.target.value;
@@ -121,7 +111,6 @@ export function WalletListView() {
     [filters, debouncedSearch]
   );
 
-  // Handle status filter change
   const handleFilterStatus = useCallback(
     (event, newValue) => {
       filters.setState({ status: newValue });
@@ -130,7 +119,6 @@ export function WalletListView() {
     [filters]
   );
 
-  // Handle pagination change
   const handlePageChange = useCallback((event, newPage) => {
     setCurrentPage(newPage);
   }, []);
@@ -140,7 +128,6 @@ export function WalletListView() {
     setCurrentPage(0);
   }, []);
 
-  // Handle delete row - open confirm dialog
   const handleDeleteRow = useCallback(
     (id, name) => {
       setItemToDelete({ id, name });
@@ -149,7 +136,6 @@ export function WalletListView() {
     [confirm]
   );
 
-  // Handle confirm delete
   const handleConfirmDelete = useCallback(async () => {
     if (!itemToDelete) return;
 
@@ -164,7 +150,6 @@ export function WalletListView() {
     }
   }, [deleteItem, itemToDelete, confirm]);
 
-  // Handle cancel delete
   const handleCancelDelete = useCallback(() => {
     if (!isDeleting) {
       confirm.onFalse();
@@ -172,12 +157,10 @@ export function WalletListView() {
     }
   }, [confirm, isDeleting]);
 
-  // Handle reset page
   const handleResetPage = useCallback(() => {
     setCurrentPage(0);
   }, []);
 
-  // Handle remove keyword filter
   const handleRemoveKeyword = useCallback(() => {
     filters.setState({ name: '' });
     setSearchQuery('');
@@ -185,19 +168,16 @@ export function WalletListView() {
     setCurrentPage(0);
   }, [filters, debouncedSearch]);
 
-  // Handle remove status filter
   const handleRemoveStatus = useCallback(() => {
     filters.setState({ status: 'all' });
     setCurrentPage(0);
   }, [filters]);
 
-  // Handle remove date filter
   const handleRemoveDate = useCallback(() => {
     filters.setState({ date: undefined });
     setCurrentPage(0);
   }, [filters]);
 
-  // Handle reset all filters
   const handleResetFilters = useCallback(() => {
     filters.setState({ name: '', status: 'all', date: undefined });
     setSearchQuery('');
@@ -205,7 +185,6 @@ export function WalletListView() {
     setCurrentPage(0);
   }, [filters, debouncedSearch]);
 
-  // Memoized calculations
   const dataList = useMemo(() => responseData?.data || [], [responseData?.data]);
 
   const totalRecords = useMemo(
@@ -217,13 +196,11 @@ export function WalletListView() {
     [responseData?.meta?.counts]
   );
 
-  // Apply client-side sorting with memoization
   const sortedData = useMemo(
     () => applySorting(dataList, table.orderBy, table.order),
     [dataList, table.orderBy, table.order]
   );
 
-  // Check if filters are active
   const canReset = useMemo(
     () =>
       filters.state.name !== '' ||
@@ -232,17 +209,14 @@ export function WalletListView() {
     [filters.state.name, filters.state.status, filters.state.date]
   );
 
-  // Check if no data found
   const notFound = useMemo(
     () => !isLoading && !isFetching && sortedData.length === 0,
     [isLoading, isFetching, sortedData.length]
   );
 
-  // Calculate status counts for tabs
   const getStatusCount = useCallback(
     (status) => {
       if (status === 'all') {
-        // Sum all status counts to get total
         return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
       }
       return statusCounts[status] || 0;
@@ -293,7 +267,6 @@ export function WalletListView() {
           )}
 
           <Box sx={{ position: 'relative' }}>
-            {/* Loading Bar */}
             {isFetching && (
               <LinearProgress
                 sx={{

@@ -6,8 +6,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CartIcon({ totalItems }) {
   return (
     <Box

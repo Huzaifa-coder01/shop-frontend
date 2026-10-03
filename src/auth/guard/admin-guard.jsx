@@ -10,11 +10,6 @@ import { AdminLoginView } from 'src/sections/admin/auth';
 
 import { useAdminSession } from 'src/features/admin/use-admin-session';
 
-// ----------------------------------------------------------------------
-// /admin          -> login screen when signed out, dashboard when signed in
-// /admin/anything -> redirects to /admin?returnTo=... when signed out
-// ----------------------------------------------------------------------
-
 export function AdminGuard({ children }) {
   const { pathname, search } = useLocation();
   const { isAdmin, ready } = useAdminSession();

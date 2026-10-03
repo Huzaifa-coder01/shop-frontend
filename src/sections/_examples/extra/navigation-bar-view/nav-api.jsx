@@ -12,8 +12,6 @@ import { Label } from 'src/components/label';
 import { SvgColor } from 'src/components/svg-color';
 import { NavSectionVertical } from 'src/components/nav-section';
 
-// ----------------------------------------------------------------------
-
 function useGetNavItems() {
   const URL = '/api/navbar';
 
@@ -32,8 +30,6 @@ function useGetNavItems() {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function NavAPI() {
   const navItems = useGetNavItems();
@@ -69,8 +65,6 @@ export function NavAPI() {
     </Paper>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const NAV_ICONS = {
   'icon.landing': <SvgColor src={`${CONFIG.site.basePath}/assets/icons/navbar/ic-dashboard.svg`} />,

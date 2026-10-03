@@ -6,8 +6,6 @@ import { fileThumbnailClasses } from './classes';
 import { fileData, fileThumb, fileFormat } from './utils';
 import { RemoveButton, DownloadButton } from './action-buttons';
 
-// ----------------------------------------------------------------------
-
 export function FileThumbnail({
   sx,
   file,

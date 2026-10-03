@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CategoriesView } from 'src/sections/admin/categories';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Categories | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

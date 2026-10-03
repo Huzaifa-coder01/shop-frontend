@@ -21,8 +21,6 @@ import { fDisplayDate, fDisplayDateTime } from 'src/utils/format-time';
 import { ACTION_META, SEVERITY_COLOR, TYPE_COLOR, TYPE_ICON, fCount, fDuration, fGb, getDaysSince } from '../backups-config';
 import { canPause } from '../mocks/backups-register';
 
-// ----------------------------------------------------------------------
-
 function Section({ title, children }) {
   return (
     <Box>
@@ -47,16 +45,10 @@ function Fact({ label, value, color }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// The per-type detail. Every job shares the header and the last run;
-// only this part differs, which is why the list needs no extra columns.
-// ----------------------------------------------------------------------
-
 function TypeDetail({ item }) {
   const raw = item.raw || {};
 
   if (item.type === 'Backup') {
-    // Point-in-time restore describes a window, not a single copy
     if (item.isPitr) {
       return (
         <Stack spacing={2}>
@@ -181,7 +173,6 @@ function TypeDetail({ item }) {
   }
 
   if (item.type === 'Recovery') {
-    // Deleted-record recovery lists what can still be brought back
     if (item.isDeletedRecovery) {
       return (
         <Stack spacing={2}>
@@ -317,8 +308,6 @@ function TypeDetail({ item }) {
 
   return null;
 }
-
-// ----------------------------------------------------------------------
 
 export function BackupDetailModal({ backup, open, onClose, onAction, onPause }) {
   if (!backup) return null;

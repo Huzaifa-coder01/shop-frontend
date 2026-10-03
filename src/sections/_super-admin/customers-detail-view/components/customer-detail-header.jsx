@@ -18,8 +18,6 @@ import { KYC_STATUS_COLOR, RISK_COLOR, STATUS_COLOR } from '../../customers-view
 
 import { CustomerStatusDialog } from './customer-status-dialog';
 
-// ----------------------------------------------------------------------
-
 export function CustomerDetailHeader({ user, status, onChangeStatus }) {
   const statusDialog = useBoolean();
 

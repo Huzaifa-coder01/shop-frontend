@@ -23,8 +23,6 @@ import { DataTable, useConfirm, StatusTabs, TableToolbar, AdminPageHeader } from
 
 import { useGetReviewsQuery, useDeleteReviewsMutation, useSetReviewStatusMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const ALL = 'all';
 
 export function ReviewsView() {

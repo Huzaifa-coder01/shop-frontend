@@ -10,16 +10,12 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 const VIEW_OPTIONS = [
   { value: 'dayGridMonth', label: 'Month', icon: 'mingcute:calendar-month-line' },
   { value: 'timeGridWeek', label: 'Week', icon: 'mingcute:calendar-week-line' },
   { value: 'timeGridDay', label: 'Day', icon: 'mingcute:calendar-day-line' },
   { value: 'listWeek', label: 'Agenda', icon: 'fluent:calendar-agenda-24-regular' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CalendarToolbar({
   date,

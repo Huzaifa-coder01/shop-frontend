@@ -9,8 +9,6 @@ import { fToNow } from 'src/utils/format-time';
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
-// ----------------------------------------------------------------------
-
 function ActivityRow({ item }) {
   return (
     <Stack direction="row" spacing={2} sx={{ px: 3, py: 1.5 }}>

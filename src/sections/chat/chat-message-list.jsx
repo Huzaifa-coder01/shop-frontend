@@ -7,8 +7,6 @@ import { Lightbox, useLightBox } from 'src/components/lightbox';
 import { ChatMessageItem } from './chat-message-item';
 import { useMessagesScroll } from './hooks/use-messages-scroll';
 
-// ----------------------------------------------------------------------
-
 export function ChatMessageList({ messages = [], participants, loading }) {
   const { messagesEndRef } = useMessagesScroll(messages);
 

@@ -9,14 +9,6 @@ import { ImageBlock } from './components/image-block';
 import { ToolbarItem } from './components/toolbar-item';
 import { HeadingBlock } from './components/heading-block';
 
-// ----------------------------------------------------------------------
-
-/**
- * https://remixicon.com
- */
-
-// ----------------------------------------------------------------------
-
 export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
   if (!editor) {
     return null;
@@ -41,7 +33,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
     >
       <HeadingBlock editor={editor} />
 
-      {/* Text style */}
       <Stack direction="row" spacing={0.5}>
         <ToolbarItem
           aria-label="Bold"
@@ -70,7 +61,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         />
       </Stack>
 
-      {/* List */}
       <Stack direction="row" spacing={0.5}>
         <ToolbarItem
           aria-label="Bullet list"
@@ -92,7 +82,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         />
       </Stack>
 
-      {/* Text align */}
       <Stack direction="row" spacing={0.5}>
         <ToolbarItem
           aria-label="Align left"
@@ -124,7 +113,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         />
       </Stack>
 
-      {/* Code - Code block */}
       {fullItem && (
         <Stack direction="row" spacing={0.5}>
           <ToolbarItem
@@ -148,7 +136,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         </Stack>
       )}
 
-      {/* Blockquote - Hr line */}
       {fullItem && (
         <Stack direction="row" spacing={0.5}>
           <ToolbarItem
@@ -169,13 +156,11 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         </Stack>
       )}
 
-      {/* Link - Image */}
       <Stack direction="row" spacing={0.5}>
         <LinkBlock editor={editor} />
         <ImageBlock editor={editor} />
       </Stack>
 
-      {/* HardBreak - Clear */}
       <Stack direction="row" spacing={0.5}>
         <ToolbarItem
           aria-label="HardBreak"
@@ -195,7 +180,6 @@ export function Toolbar({ editor, fullItem, fullScreen, onToggleFullScreen }) {
         />
       </Stack>
 
-      {/* Undo - Redo */}
       {fullItem && (
         <Stack direction="row" spacing={0.5}>
           <ToolbarItem

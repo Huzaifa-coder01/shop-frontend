@@ -16,8 +16,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { PaymentNewCardDialog } from '../payment/payment-new-card-dialog';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutPaymentMethods({ options, ...other }) {
   const { control } = useFormContext();
 

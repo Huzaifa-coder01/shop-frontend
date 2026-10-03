@@ -14,8 +14,6 @@ import { Iconify } from 'src/components/iconify';
 import { Label, labelClasses } from 'src/components/label';
 import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function CourseFeatured({ title, list, ...other }) {
   const carousel = useCarousel({
     align: 'start',

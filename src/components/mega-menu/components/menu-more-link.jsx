@@ -4,8 +4,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from '../../iconify';
 
-// ----------------------------------------------------------------------
-
 export function MenuMoreLink({ title, path, sx, ...other }) {
   return (
     <Link

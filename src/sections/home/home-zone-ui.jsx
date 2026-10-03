@@ -17,8 +17,6 @@ import { varFade, MotionViewport } from 'src/components/animate';
 import { SectionTitle } from './components/section-title';
 import { FloatLine, CircleSvg, FloatTriangleDownIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeZoneUI({ sx, ...other }) {
   const renderLines = (
     <>

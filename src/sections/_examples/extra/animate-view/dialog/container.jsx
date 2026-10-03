@@ -10,8 +10,6 @@ import DialogActions from '@mui/material/DialogActions';
 
 import { getVariant } from '../get-variant';
 
-// ----------------------------------------------------------------------
-
 export function ContainerView({ open, onOpen, onClose, selectVariant, sx, ...other }) {
   return (
     <>

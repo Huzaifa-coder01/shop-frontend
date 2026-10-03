@@ -4,8 +4,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export const CollapseButton = styled(({ selected, children, disabled, ...other }) => (
   <ListItemButton disabled={disabled} {...other}>
     {children}
@@ -25,8 +23,6 @@ export const CollapseButton = styled(({ selected, children, disabled, ...other }
   color: theme.vars.palette.text.secondary,
   backgroundColor: theme.vars.palette.background.neutral,
 }));
-
-// ----------------------------------------------------------------------
 
 export const ToggleButton = styled(ButtonBase)(({ theme }) => ({
   top: 84,

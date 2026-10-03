@@ -10,8 +10,6 @@ import { varAlpha, bgGradient } from 'src/theme/styles';
 
 import { varFade, AnimateText, MotionContainer, animateTextClasses } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 const CONTACTS = [
   { country: 'Bali', address: '508 Bridle Avenue Newnan, GA 30263', phoneNumber: '(239) 555-0108' },
   {
@@ -26,8 +24,6 @@ const CONTACTS = [
   },
   { country: 'Moscow', address: '508 Bridle', phoneNumber: '(307) 555-0133' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function ContactHero() {
   const theme = useTheme();

@@ -22,11 +22,6 @@ import { Chart, useChart } from 'src/components/chart';
 import { adminCardSx } from './card-styles';
 import { EmptyState } from '../common';
 
-// ----------------------------------------------------------------------
-// Single-series charts in the brand hue (no categorical palette needed).
-// Every chart has a table view so values are never locked inside the graphic.
-// ----------------------------------------------------------------------
-
 export function ChartCard({ title, subtitle, action, children, table, sx }) {
   const [showTable, setShowTable] = useState(false);
 
@@ -99,7 +94,6 @@ function useBaseOptions(categories, format) {
   };
 }
 
-/** Revenue (or any money series) over time — area with a 10% wash */
 export function TrendAreaChart({ data, name = 'Revenue', format = fPKR, axisFormat = fPKRCompact, height = 300 }) {
   const base = useBaseOptions(
     data.map((d) => d.label),
@@ -107,7 +101,6 @@ export function TrendAreaChart({ data, name = 'Revenue', format = fPKR, axisForm
   );
   const options = useChart({
     ...base,
-    // monotone avoids the curve dipping below zero between sparse points
     stroke: { width: 2, curve: 'monotoneCubic', lineCap: 'round' },
     fill: { type: 'solid', opacity: 0.1 },
     markers: { size: 0, hover: { size: 5 }, strokeWidth: 2 },
@@ -128,7 +121,6 @@ export function TrendAreaChart({ data, name = 'Revenue', format = fPKR, axisForm
   );
 }
 
-/** Counts per period — thin columns from one baseline */
 export function CountColumnChart({ data, name = 'Orders', height = 240 }) {
   const base = useBaseOptions(
     data.map((d) => d.label),
@@ -144,10 +136,6 @@ export function CountColumnChart({ data, name = 'Orders', height = 240 }) {
   return <Chart type="bar" height={height} series={[{ name, data: data.map((d) => d.value) }]} options={options} role="img" aria-label={`${name} per period chart`} />;
 }
 
-/**
- * Ranked horizontal bars rendered in HTML (crisp labels, no chart library needed).
- * items: [{ label, value, display?, adornment?, replaceLabel? }] — replaceLabel shows only the adornment
- */
 export function BarList({ items, format = fPKR, emptyTitle = 'No data yet' }) {
   if (!items.length) return <EmptyState compact icon="solar:chart-square-linear" title={emptyTitle} />;
   const max = Math.max(...items.map((i) => i.value), 1);

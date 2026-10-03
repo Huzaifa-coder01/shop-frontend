@@ -14,8 +14,6 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function AboutVision() {
   const theme = useTheme();
 

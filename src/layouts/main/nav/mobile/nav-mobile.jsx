@@ -14,8 +14,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 import { NavList } from './nav-mobile-list';
 import { SignInButton } from '../../../components/sign-in-button';
 
-// ----------------------------------------------------------------------
-
 export function NavMobile({ data, open, onClose, slots, sx }) {
   const pathname = usePathname();
 

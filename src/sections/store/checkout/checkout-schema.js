@@ -1,8 +1,5 @@
 import { z as zod } from 'zod';
 
-// ----------------------------------------------------------------------
-
-// 03XX-XXXXXXX or +92 3XX XXXXXXX (spaces/dashes allowed)
 const PK_MOBILE = /^(?:\+92|0092|0)3\d{2}[\s-]?\d{7}$/;
 
 export const CheckoutSchema = zod.object({

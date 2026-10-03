@@ -8,8 +8,6 @@ import { varHover } from 'src/components/animate';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const COLORS = [
   'inherit',
   'default',
@@ -22,8 +20,6 @@ const COLORS = [
 ];
 
 const SIZES = ['small', 'medium', 'large'];
-
-// ----------------------------------------------------------------------
 
 export function IconButtons() {
   return (

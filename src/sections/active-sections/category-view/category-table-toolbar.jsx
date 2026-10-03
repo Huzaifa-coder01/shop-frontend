@@ -9,8 +9,6 @@ import { formHelperTextClasses } from '@mui/material/FormHelperText';
 import { Iconify } from 'src/components/iconify';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
-// ----------------------------------------------------------------------
-
 export function UserTableToolbar({ filters, onSearchChange, onDateChange }) {
   return (
     <Stack
@@ -37,7 +35,6 @@ export function UserTableToolbar({ filters, onSearchChange, onDateChange }) {
             },
           }}
         />
-
 
         <TextField
           fullWidth

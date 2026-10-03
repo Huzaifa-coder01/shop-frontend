@@ -10,8 +10,6 @@ import { fToNow } from 'src/utils/format-time';
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
-// ----------------------------------------------------------------------
-
 export function AnalyticsNews({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>

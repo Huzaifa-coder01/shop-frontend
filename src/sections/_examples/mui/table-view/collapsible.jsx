@@ -15,8 +15,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { createData } from './utils';
 
-// ----------------------------------------------------------------------
-
 const TABLE_DATA = [
   createData('Frozen yoghurt', 159, 6.0, 24, 4.0, 3.99),
   createData('Ice cream sandwich', 237, 9.0, 37, 4.3, 4.99),
@@ -24,8 +22,6 @@ const TABLE_DATA = [
   createData('Cupcake', 305, 3.7, 67, 4.3, 2.5),
   createData('Gingerbread', 356, 16.0, 49, 3.9, 1.5),
 ];
-
-// ----------------------------------------------------------------------
 
 export function CollapsibleTable() {
   return (

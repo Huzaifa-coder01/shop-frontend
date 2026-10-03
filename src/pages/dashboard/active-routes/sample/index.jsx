@@ -3,9 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { CONFIG } from 'src/config-global';
 import { SampleListView } from 'src/sections/_active/sample-view/sample-list-view';
 
-
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Sample | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -5,8 +5,6 @@ import { GroupsListView } from 'src/sections/_active/groups-view/groups-list-vie
 
 import { AdminComingSoonView } from 'src/sections/coming-soon/admin-coming-soon-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Groups Management - ${CONFIG.site.name}` };
 
 export default function Page() {

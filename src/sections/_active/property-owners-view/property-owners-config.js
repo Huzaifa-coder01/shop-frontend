@@ -1,16 +1,8 @@
-// ----------------------------------------------------------------------
-// TABLE CONFIGURATION
-// ----------------------------------------------------------------------
-
 export const DEFAULT_DENSE = false;
 
 export const ENABLE_SORTING = true;
 
 export const SHOW_DENSE_TOGGLE = true;
-
-// ----------------------------------------------------------------------
-// DEFAULT FILTERS
-// ----------------------------------------------------------------------
 
 export const DEFAULT_FILTERS = {
   search: '',
@@ -21,10 +13,6 @@ export const DEFAULT_FILTERS = {
   qualityScore: 'all',
   city: 'all',
 };
-
-// ----------------------------------------------------------------------
-// OWNER STATUS
-// ----------------------------------------------------------------------
 
 export const OWNER_STATUS_OPTIONS = [
   {
@@ -48,10 +36,6 @@ export const OWNER_STATUS_OPTIONS = [
     color: 'error',
   },
 ];
-
-// ----------------------------------------------------------------------
-// VERIFICATION STATUS
-// ----------------------------------------------------------------------
 
 export const VERIFICATION_STATUS_OPTIONS = [
   {
@@ -80,10 +64,6 @@ export const VERIFICATION_STATUS_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// PAYOUT STATUS
-// ----------------------------------------------------------------------
-
 export const PAYOUT_STATUS_OPTIONS = [
   {
     value: 'all',
@@ -110,10 +90,6 @@ export const PAYOUT_STATUS_OPTIONS = [
     label: 'Not Configured',
   },
 ];
-
-// ----------------------------------------------------------------------
-// PROPERTY STATUS
-// ----------------------------------------------------------------------
 
 export const PROPERTY_STATUS_OPTIONS = [
   {
@@ -142,10 +118,6 @@ export const PROPERTY_STATUS_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// QUALITY SCORE
-// ----------------------------------------------------------------------
-
 export const QUALITY_SCORE_OPTIONS = [
   {
     value: 'all',
@@ -169,10 +141,6 @@ export const QUALITY_SCORE_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// CITY OPTIONS
-// ----------------------------------------------------------------------
-
 export const CITY_OPTIONS = [
   {
     value: 'all',
@@ -195,10 +163,6 @@ export const CITY_OPTIONS = [
     label: 'Leeds',
   },
 ];
-
-// ----------------------------------------------------------------------
-// FILTER FIELDS
-// ----------------------------------------------------------------------
 
 export const PROPERTY_OWNER_FILTER_FIELDS = [
   {
@@ -232,10 +196,6 @@ export const PROPERTY_OWNER_FILTER_FIELDS = [
     options: CITY_OPTIONS,
   },
 ];
-
-// ----------------------------------------------------------------------
-// TABLE HEAD
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   {
@@ -290,19 +250,11 @@ export const TABLE_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// OWNER STATUS COLORS
-// ----------------------------------------------------------------------
-
 export const OWNER_STATUS_COLOR = {
   active: 'success',
   suspended: 'warning',
   blocked: 'error',
 };
-
-// ----------------------------------------------------------------------
-// VERIFICATION COLORS
-// ----------------------------------------------------------------------
 
 export const VERIFICATION_STATUS_COLOR = {
   verified: 'success',
@@ -312,10 +264,6 @@ export const VERIFICATION_STATUS_COLOR = {
   not_started: 'default',
 };
 
-// ----------------------------------------------------------------------
-// PAYOUT COLORS
-// ----------------------------------------------------------------------
-
 export const PAYOUT_STATUS_COLOR = {
   active: 'success',
   pending: 'warning',
@@ -323,10 +271,6 @@ export const PAYOUT_STATUS_COLOR = {
   restricted: 'error',
   not_configured: 'default',
 };
-
-// ----------------------------------------------------------------------
-// PROPERTY STATUS COLORS
-// ----------------------------------------------------------------------
 
 export const PROPERTY_STATUS_COLOR = {
   approved: 'success',
@@ -336,20 +280,12 @@ export const PROPERTY_STATUS_COLOR = {
   unpublished: 'default',
 };
 
-// ----------------------------------------------------------------------
-// QUALITY COLORS
-// ----------------------------------------------------------------------
-
 export const QUALITY_SCORE_COLOR = {
   excellent: 'success',
   good: 'info',
   average: 'warning',
   poor: 'error',
 };
-
-// ----------------------------------------------------------------------
-// PROPERTY CATEGORIES
-// ----------------------------------------------------------------------
 
 export const PROPERTY_CATEGORIES = [
   {
@@ -378,15 +314,7 @@ export const PROPERTY_CATEGORIES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// AMENITY MASTER
-// ----------------------------------------------------------------------
-
 export const AMENITY_MASTER = ['Wi-Fi', 'Parking', 'Swimming Pool', 'Air Conditioning', 'Heating', 'Kitchen', 'Washing Machine', 'TV', 'Gym', 'Balcony', 'Garden', 'Pet Friendly'];
-
-// ----------------------------------------------------------------------
-// BULK ACTIONS
-// ----------------------------------------------------------------------
 
 export const BULK_ACTIONS = [
   {

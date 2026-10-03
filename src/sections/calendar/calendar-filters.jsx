@@ -18,8 +18,6 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { ColorPicker } from 'src/components/color-utils';
 
-// ----------------------------------------------------------------------
-
 export function CalendarFilters({
   open,
   events,

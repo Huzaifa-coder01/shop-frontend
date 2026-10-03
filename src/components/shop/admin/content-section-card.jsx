@@ -11,8 +11,6 @@ import { Iconify } from 'src/components/iconify';
 import { adminCardSx } from './card-styles';
 import { MoveButtons } from './sortable-list';
 
-// ----------------------------------------------------------------------
-
 export function ContentSectionCard({ title, typeLabel, icon, summary, visible, onToggle, onEdit, onPreview, handle, moveUp, moveDown }) {
   return (
     <Card

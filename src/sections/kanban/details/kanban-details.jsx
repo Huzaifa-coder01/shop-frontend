@@ -35,8 +35,6 @@ import { KanbanDetailsCommentList } from './kanban-details-comment-list';
 import { KanbanDetailsCommentInput } from './kanban-details-comment-input';
 import { KanbanContactsDialog } from '../components/kanban-contacts-dialog';
 
-// ----------------------------------------------------------------------
-
 const SUBTASKS = [
   'Complete project proposal',
   'Conduct market research',
@@ -52,8 +50,6 @@ const StyledLabel = styled('span')(({ theme }) => ({
   color: theme.vars.palette.text.secondary,
   fontWeight: theme.typography.fontWeightSemiBold,
 }));
-
-// ----------------------------------------------------------------------
 
 export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, onCloseDetails }) {
   const tabs = useTabs('overview');
@@ -137,7 +133,6 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
 
   const renderTabOverview = (
     <Box sx={{ gap: 3, display: 'flex', flexDirection: 'column' }}>
-      {/* Task name */}
       <KanbanInputName
         placeholder="Task name"
         value={taskName}
@@ -146,13 +141,11 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
         inputProps={{ id: `input-task-${taskName}` }}
       />
 
-      {/* Reporter */}
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <StyledLabel>Reporter</StyledLabel>
         <Avatar alt={task.reporter.name} src={task.reporter.avatarUrl} />
       </Box>
 
-      {/* Assignee */}
       <Box sx={{ display: 'flex' }}>
         <StyledLabel sx={{ height: 40, lineHeight: '40px' }}>Assignee</StyledLabel>
 
@@ -181,7 +174,6 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
         </Box>
       </Box>
 
-      {/* Label */}
       <Box sx={{ display: 'flex' }}>
         <StyledLabel sx={{ height: 24, lineHeight: '24px' }}>Labels</StyledLabel>
 
@@ -194,7 +186,6 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
         )}
       </Box>
 
-      {/* Due date */}
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <StyledLabel> Due date </StyledLabel>
 
@@ -230,13 +221,11 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
         />
       </Box>
 
-      {/* Priority */}
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         <StyledLabel>Priority</StyledLabel>
         <KanbanDetailsPriority priority={priority} onChangePriority={handleChangePriority} />
       </Box>
 
-      {/* Description */}
       <Box sx={{ display: 'flex' }}>
         <StyledLabel> Description </StyledLabel>
         <TextField
@@ -250,7 +239,6 @@ export function KanbanDetails({ task, openDetails, onUpdateTask, onDeleteTask, o
         />
       </Box>
 
-      {/* Attachments */}
       <Box sx={{ display: 'flex' }}>
         <StyledLabel>Attachments</StyledLabel>
         <KanbanDetailsAttachments attachments={task.attachments} />

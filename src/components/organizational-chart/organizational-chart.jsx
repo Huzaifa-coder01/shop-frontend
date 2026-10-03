@@ -5,8 +5,6 @@ import { useTheme } from '@mui/material/styles';
 
 import { flattenArray } from 'src/utils/helper';
 
-// ----------------------------------------------------------------------
-
 export function OrganizationalChart({ data, nodeItem, ...other }) {
   const theme = useTheme();
 
@@ -32,8 +30,6 @@ export function OrganizationalChart({ data, nodeItem, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function TreeList({ data, depth, nodeItem }) {
   const childs = data.children;
 
@@ -53,8 +49,6 @@ export function TreeList({ data, depth, nodeItem }) {
     </TreeNode>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function TreeSubList({ data, depth, nodeItem }) {
   return (

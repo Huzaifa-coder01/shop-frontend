@@ -6,8 +6,6 @@ import { TableHeadCustom } from 'src/components/table';
 
 import { CheckoutCartProduct } from './checkout-cart-product';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'product', label: 'Product' },
   { id: 'price', label: 'Price' },
@@ -15,8 +13,6 @@ const TABLE_HEAD = [
   { id: 'totalAmount', label: 'Total Price', align: 'right' },
   { id: '' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CheckoutCartProductList({
   products,

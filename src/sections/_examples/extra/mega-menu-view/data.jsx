@@ -3,8 +3,6 @@ import { _mock } from 'src/_mock';
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const arr_1 = [
   { title: 'Metallic processing machinery', path: '#' },
   { title: 'Machinery for food, beverage & cereal', path: '#' },
@@ -51,8 +49,6 @@ const arr_5 = [
   { title: 'Drilling machine ', path: '#' },
   { title: 'Milling machine ', path: '#' },
 ];
-
-// ----------------------------------------------------------------------
 
 export const navItems1 = [
   {
@@ -163,8 +159,6 @@ export const navItems1 = [
     disabled: true,
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export const navItems2 = [
   {

@@ -4,8 +4,6 @@ import { TreeItem, treeItemClasses } from '@mui/x-tree-view/TreeItem';
 
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 const ITEMS = [
   {
     id: '1',
@@ -58,8 +56,6 @@ const StyledTreeItem = styled(TreeItem)(({ theme }) => ({
     borderLeft: `1px dashed ${varAlpha(theme.vars.palette.text.primaryChannel, 0.4)}`,
   },
 }));
-
-// ----------------------------------------------------------------------
 
 export function CustomStyling() {
   return (

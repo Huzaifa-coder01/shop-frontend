@@ -6,8 +6,6 @@ import { fDateRangeShortLabel } from 'src/utils/format-time';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerFiltersResult({ filters, onResetPage, totalResults, sx }) {
   const handleRemoveKeyword = useCallback(() => {
     onResetPage();

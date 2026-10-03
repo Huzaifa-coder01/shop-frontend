@@ -8,8 +8,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Label } from 'src/components/label';
 
-// ----------------------------------------------------------------------
-
 function StatusTabsFilter({ value, options, onChange, getCount, sx }) {
     return (
         <Tabs

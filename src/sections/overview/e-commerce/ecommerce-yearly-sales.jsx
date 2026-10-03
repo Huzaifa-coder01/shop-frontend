@@ -8,8 +8,6 @@ import { fShortenNumber } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartSelect, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceYearlySales({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

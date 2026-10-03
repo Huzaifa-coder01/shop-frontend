@@ -10,8 +10,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerApprovalQueueTab({ owner }) {
   const pendingProperties = (owner?.properties || []).filter((property) => property.status === 'pending');
 
@@ -48,13 +46,10 @@ export function PropertyOwnerApprovalQueueTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function ApprovalItem({ property }) {
   return (
     <Box sx={{ p: 3 }}>
       <Grid container spacing={3}>
-        {/* CURRENT LISTING */}
 
         <Grid xs={12} md={6}>
           <Card
@@ -107,8 +102,6 @@ function ApprovalItem({ property }) {
           </Card>
         </Grid>
 
-        {/* ADMIN REVIEW */}
-
         <Grid xs={12} md={6}>
           <Card
             variant="outlined"
@@ -154,8 +147,6 @@ ApprovalItem.propTypes = {
   property: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function ReviewRow({ label, value }) {
   return (
     <Stack direction="row" justifyContent="space-between">
@@ -177,8 +168,6 @@ ReviewRow.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

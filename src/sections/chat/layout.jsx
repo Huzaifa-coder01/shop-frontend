@@ -1,8 +1,6 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 
-// ----------------------------------------------------------------------
-
 export function Layout({ slots, sx, ...other }) {
   const renderNav = (
     <Box display="flex" flexDirection="column">

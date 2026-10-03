@@ -17,8 +17,6 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function TourItem({ tour, onView, onEdit, onDelete }) {
   const popover = usePopover();
 

@@ -8,8 +8,6 @@ import { stylesMode } from 'src/theme/styles';
 
 import { varFade } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function Lines({ strokeCount }) {
   const draw = {
     x: {
@@ -112,8 +110,6 @@ export function Lines({ strokeCount }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function Circles() {
   const drawCircle = {
     hidden: { opacity: 0 },
@@ -159,8 +155,6 @@ export function Circles() {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function PlusIcon() {
   const drawPlus = {
     hidden: { opacity: 0, pathLength: 0 },
@@ -200,8 +194,6 @@ export function PlusIcon() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function Texts({ sx, ...other }) {
   return (
@@ -296,8 +288,6 @@ function Dot({ color = 'primary', animate, transition, sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function Dots() {
   return (

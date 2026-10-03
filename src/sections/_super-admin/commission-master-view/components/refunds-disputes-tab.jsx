@@ -30,8 +30,6 @@ import { useCurrentAdmin } from 'src/sections/_super-admin/admin-users-view/use-
 import { DISPUTE_STATUS_COLOR, DISPUTE_STATUS_OPTIONS, REFUND_STATUS_COLOR, REFUND_TYPES, fUsd } from '../commission-master-config';
 import { getDisputes, getRefundRequests, saveDisputes, saveRefundRequests } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const REFUND_HEAD = [
   { id: 'id', label: 'Request', minWidth: 130 },
   { id: 'type', label: 'Type', minWidth: 130 },
@@ -58,8 +56,6 @@ const DISPUTE_HEAD = [
 ];
 
 const LIABILITY_COLOR = { Platform: 'error', Owner: 'warning', Customer: 'info', Gateway: 'success' };
-
-// ----------------------------------------------------------------------
 
 export function RefundsDisputesTab() {
   const currentAdmin = useCurrentAdmin();

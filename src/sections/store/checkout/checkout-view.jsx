@@ -36,8 +36,6 @@ import { selectSavedCustomer, saveCustomerDetails, forgetCustomerDetails } from 
 import { OptionCard } from './option-card';
 import { EMPTY_CHECKOUT, CheckoutSchema } from './checkout-schema';
 
-// ----------------------------------------------------------------------
-
 const STORE_CITY = 'Lahore';
 
 function StepCard({ step, title, subtitle, children }) {
@@ -111,13 +109,11 @@ export function CheckoutView() {
 
   const [city, shippingMethod] = useWatch({ control, name: ['city', 'shippingMethod'] });
 
-  // Delivery inside the store's city uses standard delivery, everywhere else nationwide
   useEffect(() => {
     if (!city) return;
     setValue('shippingMethod', city.trim().toLowerCase() === STORE_CITY.toLowerCase() ? 'standard' : 'nationwide');
   }, [city, setValue]);
 
-  // Keep the order summary in sync with the chosen delivery method
   const { setShipping, shippingMethod: cartShippingMethod } = cart;
   useEffect(() => {
     if (shippingMethod && shippingMethod !== cartShippingMethod) setShipping(shippingMethod);

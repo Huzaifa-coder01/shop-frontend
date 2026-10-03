@@ -7,8 +7,6 @@ import { Image } from 'src/components/image';
 import { FlagIcon } from 'src/components/iconify';
 import { Map, MapPopup, MapMarker, MapControl } from 'src/components/map';
 
-// ----------------------------------------------------------------------
-
 export function MapMarkersPopups({ data, ...other }) {
   const [popupInfo, setPopupInfo] = useState(null);
 

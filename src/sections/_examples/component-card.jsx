@@ -12,8 +12,6 @@ import { Label } from 'src/components/label';
 import { Image } from 'src/components/image';
 import { varHover, varTranHover } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function ComponentCard({ item }) {
   return (
     <Paper

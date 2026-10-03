@@ -17,8 +17,6 @@ import { INVOICE_SERVICE_OPTIONS } from 'src/_mock';
 import { Field } from 'src/components/hook-form';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceNewEditDetails() {
   const { control, setValue, watch } = useFormContext();
 

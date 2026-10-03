@@ -34,8 +34,6 @@ import { useCurrentAdmin } from 'src/sections/_super-admin/admin-users-view/use-
 import { WITHHOLDING_STATUS_COLOR, WITHHOLDING_TYPES, WITHHOLDING_TYPE_MAP, fUsd } from '../commission-master-config';
 import { getWithholdings, saveWithholdings } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'entity', label: 'Held Against', minWidth: 220 },
   { id: 'city', label: 'City', minWidth: 110 },
@@ -49,8 +47,6 @@ const TABLE_HEAD = [
 ];
 
 const EMPTY = { entityType: 'Owner', entityName: '', entityRef: '', city: '', type: 'Hold', amount: 0, reason: '' };
-
-// ----------------------------------------------------------------------
 
 function WithholdingDialog({ open, onClose, onSave }) {
   const [values, setValues] = useState(EMPTY);
@@ -112,8 +108,6 @@ function WithholdingDialog({ open, onClose, onSave }) {
     </Dialog>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function WithholdingsTab() {
   const dialog = useBoolean();

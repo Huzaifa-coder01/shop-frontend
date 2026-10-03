@@ -10,8 +10,6 @@ import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function BookingTotalIncomes({ title, total, percent, chart, sx, ...other }) {
   const theme = useTheme();
 

@@ -13,8 +13,6 @@ import { varAlpha } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';
 
-// ----------------------------------------------------------------------
-
 export function ChatHeaderCompose({ contacts, onAddRecipients }) {
   const [searchRecipients, setSearchRecipients] = useState('');
 

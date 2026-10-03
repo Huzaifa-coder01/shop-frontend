@@ -2,8 +2,6 @@ import { useMemo } from 'react';
 
 import { useGetHomepageQuery } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const byOrder = (a, b) => a.order - b.order;
 
 export function useHomepage() {
@@ -21,7 +19,6 @@ export function useHomepage() {
   return { ...query, ...derived };
 }
 
-/** A single layout-level section (announcement, footer) — null while loading or hidden */
 export function useLayoutSection(id) {
   const { byId } = useHomepage();
   const section = byId[id];

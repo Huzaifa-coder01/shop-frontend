@@ -23,8 +23,6 @@ import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, FUND_FILTER_FIELDS, SHO
 import { FundsTableRow } from './funds-table-row';
 import { MOCK_FUNDS } from './mocks/mockFunds';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(fund, filterState) {
   if (filterState.status !== 'all' && fund.status !== filterState.status) return false;
 
@@ -44,13 +42,6 @@ function matchesFilters(fund, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over MOCK_FUNDS. Filter state shape and
-// handler names deliberately mirror the Transactions/Virtual Cards
-// modules (which mirror `useDataTable`) so swapping this view over to a
-// real `funds-api` + useDataTable later is a rewire, not a rewrite.
-// ----------------------------------------------------------------------
 
 export function FundsListView() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

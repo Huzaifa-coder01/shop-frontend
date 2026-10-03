@@ -4,9 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { _mock } from './_mock';
 
-// APP
-// ----------------------------------------------------------------------
-
 export const _appRelated = [
   'Microsoft office 365',
   'Opera',
@@ -63,9 +60,6 @@ export const _appFeatured = [...Array(3)].map((_, index) => ({
   coverUrl: _mock.image.cover(index + 3),
 }));
 
-// ANALYTIC
-// ----------------------------------------------------------------------
-
 export const _analyticTasks = [...Array(5)].map((_, index) => ({
   id: _mock.id(index),
   name: _mock.taskNames(index),
@@ -119,9 +113,6 @@ export const _analyticTraffic = [
   },
 ];
 
-// ECOMMERCE
-// ----------------------------------------------------------------------
-
 export const _ecommerceSalesOverview = ['Total profit', 'Total income', 'Total expenses'].map(
   (label, index) => ({
     label,
@@ -166,9 +157,6 @@ export const _ecommerceNewProducts = [...Array(4)].map((_, index) => ({
   name: _mock.productName(index),
   coverUrl: _mock.image.product(index),
 }));
-
-// BANKING
-// ----------------------------------------------------------------------
 
 export const _bankingContacts = [...Array(12)].map((_, index) => ({
   id: _mock.id(index),
@@ -262,9 +250,6 @@ export const _bankingRecentTransitions = [
   },
 ];
 
-// BOOKING
-// ----------------------------------------------------------------------
-
 export const _bookings = [...Array(5)].map((_, index) => {
   const status = ['Paid', 'Paid', 'Pending', 'Cancelled', 'Paid'][index];
 
@@ -316,9 +301,6 @@ export const _bookingNew = [...Array(8)].map((_, index) => ({
   avatarUrl: _mock.image.avatar(index),
   coverUrl: _mock.image.travel(index),
 }));
-
-// COURSE
-// ----------------------------------------------------------------------
 
 export const _coursesContinue = [...Array(4)].map((_, index) => ({
   id: _mock.id(index),

@@ -5,8 +5,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function ProductFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveGender = (inputValue) => {
     const newValue = filters.state.gender.filter((item) => item !== inputValue);

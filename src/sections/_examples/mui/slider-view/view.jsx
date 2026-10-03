@@ -15,8 +15,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const COLORS = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'];
 
 const marks = [
@@ -34,8 +32,6 @@ const prices = [
   { value: 100, label: '1000' },
 ];
 
-// ----------------------------------------------------------------------
-
 function valuePrice(value) {
   return value > 0 ? `$${value}0` : `${value}`;
 }
@@ -51,8 +47,6 @@ function valuetext(value) {
 function valueLabelFormat(value) {
   return marks.findIndex((mark) => mark.value === value) + 1;
 }
-
-// ----------------------------------------------------------------------
 
 export function SliderView() {
   const [value, setValue] = useState(30);

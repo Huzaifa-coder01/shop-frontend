@@ -15,8 +15,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 import { AddressItem, AddressNewForm } from '../address';
 
-// ----------------------------------------------------------------------
-
 export function AccountBillingAddress({ addressBook }) {
   const [addressId, setAddressId] = useState('');
 

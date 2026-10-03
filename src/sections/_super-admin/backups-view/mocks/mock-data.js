@@ -1,23 +1,9 @@
-// ----------------------------------------------------------------------
-// Backup and recovery mock data. Each record is one job or policy that
-// protects or moves platform data — a backup schedule and the copies it
-// produced, an export, the retention rules, disaster recovery, a bulk
-// migration or an environment clone.
-//
-// Figures line up with the rest of the panel: the same storage buckets
-// System Health reports, the same 4.12.0 release, the same 8 live cities.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const hoursAgo = (value) => new Date(Date.now() - value * HOUR).toISOString();
 const minutesAgo = (value) => new Date(Date.now() - value * 60 * 1000).toISOString();
-
-// ----------------------------------------------------------------------
-// 1, 2. BACKUP SCHEDULES AND THE COPIES THEY PRODUCE
-// ----------------------------------------------------------------------
 
 const SCHEDULES = [
   {
@@ -162,7 +148,6 @@ const COPIES = [
   },
 ];
 
-// Point-in-time restore is a capability, not a job, so it gets its own row
 const PITR = {
   id: 'BK-PITR',
   name: 'Point-in-Time Restore',
@@ -177,10 +162,6 @@ const PITR = {
   lastUsedReason: 'Recovered 42 bookings lost to a bad migration',
   owner: 'Engineering',
 };
-
-// ----------------------------------------------------------------------
-// 3. PLATFORM DATA EXPORTS
-// ----------------------------------------------------------------------
 
 const EXPORTS = [
   {
@@ -226,10 +207,6 @@ const EXPORTS = [
     owner: 'Compliance',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 4. RETENTION AND ARCHIVAL POLICY
-// ----------------------------------------------------------------------
 
 const POLICIES = [
   {
@@ -277,10 +254,6 @@ const POLICIES = [
     owner: 'Compliance',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 5, 6. DISASTER RECOVERY AND DELETED RECORD RECOVERY
-// ----------------------------------------------------------------------
 
 const RECOVERY = [
   {
@@ -332,10 +305,6 @@ const RECOVERY = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 7. BULK IMPORT AND MIGRATION
-// ----------------------------------------------------------------------
-
 const MIGRATIONS = [
   {
     id: 'MIG-01',
@@ -375,10 +344,6 @@ const MIGRATIONS = [
     owner: 'Engineering',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 8. ENVIRONMENT CLONING
-// ----------------------------------------------------------------------
 
 const ENVIRONMENTS = [
   {
@@ -420,13 +385,6 @@ const ENVIRONMENTS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-//
-// The module mutates these copies so a run, a restore, a drill or a
-// clone is still there when you come back to the list.
-// ----------------------------------------------------------------------
-
 let schedules = [...SCHEDULES];
 let copies = [...COPIES];
 let exports_ = [...EXPORTS];
@@ -451,8 +409,6 @@ export const getRecovery = () => recovery;
 export const getMigrations = () => migrations;
 export const getEnvironments = () => environments;
 export const getPitr = () => pitr;
-
-// --- 1. running a schedule, which produces a new copy ---
 
 export function runSchedule(scheduleId, actor = 'Super Admin') {
   const schedule = schedules.find((item) => item.id === scheduleId);
@@ -491,8 +447,6 @@ export function toggleSchedule(scheduleId) {
   return schedules;
 }
 
-// --- 2. restoring from a copy, or to a point in time ---
-
 export function restoreFromCopy(copyId, actor = 'Super Admin') {
   const now = new Date().toISOString();
 
@@ -505,21 +459,15 @@ export function restoreToPoint(actor = 'Super Admin', reason = 'Restored from th
   return pitr;
 }
 
-// --- 3. generating an export ---
-
 export function generateExport(exportId, actor = 'Super Admin') {
   exports_ = exports_.map((item) => (item.id === exportId ? { ...item, lastRunAt: new Date().toISOString(), lastResult: 'Ready', owner: actor } : item));
   return exports_;
 }
 
-// --- 5. running a recovery drill ---
-
 export function runRecoveryTest(recoveryId, actor = 'Super Admin') {
   recovery = recovery.map((item) => (item.id === recoveryId ? { ...item, lastTestedAt: new Date().toISOString(), lastResult: 'Passed', testedBy: actor } : item));
   return recovery;
 }
-
-// --- 6. recovering soft-deleted records ---
 
 export function recoverDeleted(count = 0, actor = 'Super Admin') {
   recovery = recovery.map((item) =>
@@ -536,14 +484,10 @@ export function recoverDeleted(count = 0, actor = 'Super Admin') {
   return recovery;
 }
 
-// --- 7. running a migration ---
-
 export function runMigration(migrationId, actor = 'Super Admin') {
   migrations = migrations.map((item) => (item.id === migrationId ? { ...item, lastRunAt: new Date().toISOString(), lastResult: 'Succeeded', rowsFailed: 0, owner: actor } : item));
   return migrations;
 }
-
-// --- 8. cloning an environment ---
 
 export function cloneEnvironment(environmentId, actor = 'Super Admin') {
   environments = environments.map((item) => (item.id === environmentId ? { ...item, lastRunAt: new Date().toISOString(), lastResult: 'Succeeded', owner: actor } : item));

@@ -1,22 +1,7 @@
-// ----------------------------------------------------------------------
-// Platform settings mock data. Each record is one thing that can be
-// changed without shipping a release — a flag, a kill switch, a piece of
-// branding, a localisation choice, a legal document, a platform control
-// or an enforced standard.
-//
-// Figures line up with the rest of the panel: the same 8 live cities,
-// the same 4.12.0 release System Health reports, the same currencies
-// Commission Master charges in.
-// ----------------------------------------------------------------------
-
 const DAY = 24 * 60 * 60 * 1000;
 
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const hoursAgo = (value) => new Date(Date.now() - value * 60 * 60 * 1000).toISOString();
-
-// ----------------------------------------------------------------------
-// 1-3. FEATURE FLAGS, STAGED ROLLOUT, KILL SWITCHES
-// ----------------------------------------------------------------------
 
 const FLAGS = [
   {
@@ -138,10 +123,6 @@ const KILL_SWITCHES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 4. BRANDING
-// ----------------------------------------------------------------------
-
 const BRANDING = [
   {
     id: 'BR-01',
@@ -195,10 +176,6 @@ const BRANDING = [
     detail: { sender: 'New Insaf', address: 'no-reply@newinsaf.pk', replyTo: 'support@newinsaf.pk', footer: 'New Insaf Cloth House, Lahore · Dubai' },
   },
 ];
-
-// ----------------------------------------------------------------------
-// 5-8. LOCALIZATION
-// ----------------------------------------------------------------------
 
 const LOCALIZATION = [
   {
@@ -261,10 +238,6 @@ const LOCALIZATION = [
     detail: { distance: 'Kilometres', area: 'Square metres', temperature: 'Celsius', perCityOverride: 'None' },
   },
 ];
-
-// ----------------------------------------------------------------------
-// 9, 10, 15. LEGAL DOCUMENTS, CANCELLATION POLICIES, VERSION HISTORY
-// ----------------------------------------------------------------------
 
 const LEGAL = [
   {
@@ -368,10 +341,6 @@ const LEGAL = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 11, 12, 14. PLATFORM CONTROLS
-// ----------------------------------------------------------------------
-
 const PLATFORM = [
   {
     id: 'PLT-01',
@@ -424,10 +393,6 @@ const PLATFORM = [
     },
   },
 ];
-
-// ----------------------------------------------------------------------
-// 13, 16, 17, 18. ENFORCED STANDARDS
-// ----------------------------------------------------------------------
 
 const STANDARDS = [
   {
@@ -505,13 +470,6 @@ const STANDARDS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-//
-// The module mutates these copies so a toggle, a kill or a publish is
-// still there when you come back to the list.
-// ----------------------------------------------------------------------
-
 let flags = [...FLAGS];
 let killSwitches = [...KILL_SWITCHES];
 let legal = [...LEGAL];
@@ -531,8 +489,6 @@ export const getLegalDocuments = () => legal;
 export const getPlatformControls = () => platform;
 export const getStandards = () => standards;
 
-// --- 1, 2. flags and staged rollout ---
-
 export function toggleFlag(flagId, actor) {
   flags = flags.map((flag) => (flag.id === flagId ? touch({ ...flag, enabled: !flag.enabled, rollout: flag.enabled ? 0 : 100 }, actor) : flag));
   return flags;
@@ -544,14 +500,10 @@ export function setRollout(flagId, rollout, actor) {
   return flags;
 }
 
-// --- 3. kill switches ---
-
 export function setKilled(switchId, killed, actor) {
   killSwitches = killSwitches.map((item) => (item.id === switchId ? touch({ ...item, killed }, actor) : item));
   return killSwitches;
 }
-
-// --- 9, 15. legal documents and their version history ---
 
 export function publishDocument(documentId, actor = 'Super Admin') {
   legal = legal.map((document) => {
@@ -567,8 +519,6 @@ export function publishDocument(documentId, actor = 'Super Admin') {
 
   return legal;
 }
-
-// --- 11. maintenance mode ---
 
 export function toggleMaintenance(controlId, actor) {
   platform = platform.map((control) => (control.id === controlId ? touch({ ...control, enabled: !control.enabled, value: control.enabled ? 'Off' : 'On' }, actor) : control));

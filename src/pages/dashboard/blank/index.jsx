@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { BlankView } from 'src/sections/blank/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Blank | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

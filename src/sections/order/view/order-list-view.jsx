@@ -44,8 +44,6 @@ import { OrderTableRow } from '../order-table-row';
 import { OrderTableToolbar } from '../order-table-toolbar';
 import { OrderTableFiltersResult } from '../order-table-filters-result';
 
-// ----------------------------------------------------------------------
-
 const STATUS_OPTIONS = [{ value: 'all', label: 'All' }, ...ORDER_STATUS_OPTIONS];
 
 const TABLE_HEAD = [
@@ -62,8 +60,6 @@ const TABLE_HEAD = [
   { id: 'status', label: 'Status', width: 110 },
   { id: '', width: 88 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function OrderListView() {
   const table = useTable({ defaultOrderBy: 'orderNumber' });

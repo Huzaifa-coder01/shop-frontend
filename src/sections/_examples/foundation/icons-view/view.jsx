@@ -13,8 +13,6 @@ import { Iconify, FlagIcon, SocialIcon } from 'src/components/iconify';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function IconsView() {
   return (
     <>

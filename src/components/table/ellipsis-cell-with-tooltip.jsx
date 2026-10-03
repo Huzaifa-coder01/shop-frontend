@@ -13,19 +13,16 @@ const EllipsisCellWithTooltip = ({
   const checkOverflow = () => {
     const el = textRef.current;
     if (!el) return;
-    // Only show tooltip if actual text width > visible width
     setShowTooltip(el.scrollWidth > el.clientWidth);
   };
 
   useEffect(() => {
     checkOverflow();
 
-    // Recheck on window resize (table layout might change)
     window.addEventListener('resize', checkOverflow);
     return () => window.removeEventListener('resize', checkOverflow);
-  }, [children]); // rerun when content changes
+  }, [children]);
 
-  // Small delay to ensure layout has settled (important in tables)
   useEffect(() => {
     const timeout = setTimeout(checkOverflow, 50);
     return () => clearTimeout(timeout);

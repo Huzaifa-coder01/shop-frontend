@@ -1,13 +1,3 @@
-// ----------------------------------------------------------------------
-// System Health mock data.
-//
-// Timestamps are relative to "now" so statuses (maintenance windows,
-// credential rotation, alert ages) stay believable whenever the panel is
-// opened. Figures line up with the rest of the panel: the same 8 live
-// cities, the same payout batch and reconciliation run the finance
-// module is waiting on.
-// ----------------------------------------------------------------------
-
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -17,10 +7,6 @@ const hoursAgo = (value) => new Date(Date.now() - value * HOUR).toISOString();
 const daysAgo = (value) => new Date(Date.now() - value * DAY).toISOString();
 const hoursFromNow = (value) => new Date(Date.now() + value * HOUR).toISOString();
 const daysFromNow = (value) => new Date(Date.now() + value * DAY).toISOString();
-
-// ----------------------------------------------------------------------
-// 1. LIVE SERVICE HEALTH — API, database, queue, storage (and push)
-// ----------------------------------------------------------------------
 
 export const SERVICES = [
   {
@@ -235,10 +221,6 @@ export const SERVICES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 2. UPTIME & RESPONSE TIME
-// ----------------------------------------------------------------------
-
 // 24 hourly points, oldest first — the evening booking peak is visible
 export const LATENCY_SERIES = {
   categories: Array.from({ length: 24 }, (_, index) => new Date(Date.now() - (23 - index) * HOUR).toISOString()),
@@ -409,10 +391,6 @@ export const ALERT_EVENTS = [
     note: 'Load balancer target group drained during a bad deploy. Rolled back.',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 3. ERROR & EXCEPTION LOG
-// ----------------------------------------------------------------------
 
 export const ERROR_LOGS = [
   {
@@ -597,10 +575,6 @@ export const ERROR_LOGS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 4. QUEUES & BACKGROUND JOBS
-// ----------------------------------------------------------------------
-
 export const QUEUES = [
   { id: 'Q-PAYOUTS', name: 'payouts', depth: 1284, throughputPerMin: 180, oldestJobAgeSec: 420, failed24h: 14, completed24h: 12480, workers: 4, paused: false },
   { id: 'Q-EMAIL', name: 'email', depth: 96, throughputPerMin: 420, oldestJobAgeSec: 18, failed24h: 6, completed24h: 84200, workers: 6, paused: false },
@@ -769,10 +743,6 @@ export const JOBS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 5. CACHE
-// ----------------------------------------------------------------------
-
 export const CACHE_STORES = [
   { id: 'CS-SESSION', name: 'Session store', hitRatePct: 98.4, memoryUsedMb: 1240, memoryLimitMb: 4096, keys: 148200, evictions24h: 0, region: 'eu-west-1' },
   { id: 'CS-SEARCH', name: 'Search & availability', hitRatePct: 76.2, memoryUsedMb: 6840, memoryLimitMb: 8192, keys: 940600, evictions24h: 18420, region: 'eu-west-1' },
@@ -879,10 +849,6 @@ export const CACHE_NAMESPACES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 6. RATE LIMITS
-// ----------------------------------------------------------------------
-
 export const RATE_LIMITS = [
   {
     id: 'RL-01',
@@ -972,10 +938,6 @@ export const RATE_LIMITS = [
     note: 'Disabled while the warehouse backfills',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 7. THIRD-PARTY CREDENTIALS
-// ----------------------------------------------------------------------
 
 export const CREDENTIALS = [
   {
@@ -1143,10 +1105,6 @@ export const CREDENTIAL_ROTATION_LOG = [
   { id: 'CRL-8942', credentialId: 'CRD-07', provider: 'SendGrid', rotatedBy: 'Usman Tariq', rotatedAt: daysAgo(31), reason: 'Scheduled rotation' },
   { id: 'CRL-8877', credentialId: 'CRD-03', provider: 'Mapbox', rotatedBy: 'Bilal Ahmed', rotatedAt: daysAgo(58), reason: 'Quota upgrade' },
 ];
-
-// ----------------------------------------------------------------------
-// 8. WEBHOOKS
-// ----------------------------------------------------------------------
 
 export const WEBHOOK_ENDPOINTS = [
   {
@@ -1370,10 +1328,6 @@ export const WEBHOOK_DELIVERIES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 9. PUSH NOTIFICATION SERVICE
-// ----------------------------------------------------------------------
-
 export const PUSH_PROVIDERS = [
   {
     id: 'PP-FCM',
@@ -1424,10 +1378,6 @@ export const PUSH_SERIES = {
   ],
 };
 
-// ----------------------------------------------------------------------
-// 10. STORAGE & BANDWIDTH
-// ----------------------------------------------------------------------
-
 export const STORAGE_BUCKETS = [
   { id: 'BKT-MEDIA', name: 'newinsaf-media', purpose: 'Property and car photos', usedGb: 4820, quotaGb: 6144, objects: 2840600, growthGbPerDay: 18.4, region: 'eu-west-1' },
   { id: 'BKT-DOCS', name: 'newinsaf-documents', purpose: 'KYC and owner documents', usedGb: 862, quotaGb: 1024, objects: 148200, growthGbPerDay: 2.1, region: 'eu-west-1' },
@@ -1451,10 +1401,6 @@ export const BANDWIDTH_SERIES = {
 };
 
 export const BANDWIDTH_SUMMARY = { egressTbMonth: 74.2, egressQuotaTb: 100, cdnOffloadPct: 91.8, costMonth: 6420 };
-
-// ----------------------------------------------------------------------
-// 11. RELEASES & VERSIONS
-// ----------------------------------------------------------------------
 
 export const RELEASES = [
   {
@@ -1569,10 +1515,6 @@ export const RELEASES = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 12. MAINTENANCE WINDOWS
-// ----------------------------------------------------------------------
-
 export const MAINTENANCE_WINDOWS = [
   {
     id: 'MW-041',
@@ -1641,13 +1583,6 @@ export const MAINTENANCE_WINDOWS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// IN-MEMORY STORE
-//
-// The module mutates these copies so a retry, a purge, a rotation or a
-// replay is still there when you switch tabs and come back.
-// ----------------------------------------------------------------------
-
 let jobs = [...JOBS];
 let queues = [...QUEUES];
 let namespaces = [...CACHE_NAMESPACES];
@@ -1677,8 +1612,6 @@ export const getAlerts = () => alerts;
 export const getAlertRules = () => alertRules;
 export const getMaintenanceWindows = () => maintenance;
 
-// --- 4. jobs & queues ---
-
 export function retryJob(jobId) {
   jobs = jobs.map((job) => (job.id === jobId ? { ...job, status: 'Retrying', attempts: job.attempts + 1, lastAttemptAt: new Date().toISOString(), error: null } : job));
   return jobs;
@@ -1694,8 +1627,6 @@ export function toggleQueuePaused(queueId) {
   return queues;
 }
 
-// --- 5. cache ---
-
 export function purgeNamespace(namespaceId, actor = 'Super Admin') {
   namespaces = namespaces.map((namespace) =>
     namespace.id === namespaceId ? { ...namespace, keys: 0, sizeMb: 0, lastPurgedAt: new Date().toISOString(), purgedBy: actor } : namespace
@@ -1708,8 +1639,6 @@ export function purgeNamespaces(namespaceIds, actor = 'Super Admin') {
   return namespaces;
 }
 
-// --- 6. rate limits ---
-
 export function saveRateLimit(rule) {
   rateLimits = rule.id ? rateLimits.map((item) => (item.id === rule.id ? { ...item, ...rule } : item)) : [{ ...rule, id: nextId('RL') }, ...rateLimits];
   return rateLimits;
@@ -1719,8 +1648,6 @@ export function toggleRateLimit(ruleId) {
   rateLimits = rateLimits.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule));
   return rateLimits;
 }
-
-// --- 7. credentials ---
 
 export function rotateCredential(credentialId, actor = 'Super Admin', reason = 'Manual rotation') {
   const target = credentials.find((credential) => credential.id === credentialId);
@@ -1740,8 +1667,6 @@ export function revokeCredential(credentialId) {
   return credentials;
 }
 
-// --- 8. webhooks ---
-
 export function replayDelivery(deliveryId) {
   deliveries = deliveries.map((delivery) =>
     delivery.id === deliveryId
@@ -1755,8 +1680,6 @@ export function replayDeliveries(deliveryIds) {
   deliveryIds.forEach(replayDelivery);
   return deliveries;
 }
-
-// --- 2. alerts ---
 
 export function acknowledgeAlert(alertId, actor = 'Super Admin') {
   alerts = alerts.map((alert) => (alert.id === alertId ? { ...alert, status: 'Acknowledged', acknowledgedBy: actor, acknowledgedAt: new Date().toISOString() } : alert));
@@ -1772,8 +1695,6 @@ export function toggleAlertRule(ruleId) {
   alertRules = alertRules.map((rule) => (rule.id === ruleId ? { ...rule, enabled: !rule.enabled } : rule));
   return alertRules;
 }
-
-// --- 12. maintenance ---
 
 export function saveMaintenanceWindow(window) {
   maintenance = window.id

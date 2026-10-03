@@ -11,8 +11,6 @@ import { imageClasses } from 'src/components/image';
 import ItemBase from './item-base';
 import { KanbanDetails } from '../details/kanban-details';
 
-// ----------------------------------------------------------------------
-
 export function KanbanTaskItem({ task, disabled, columnId, sx }) {
   const openDetails = useBoolean();
 
@@ -71,8 +69,6 @@ export function KanbanTaskItem({ task, disabled, columnId, sx }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function useMountStatus() {
   const [isMounted, setIsMounted] = useState(false);

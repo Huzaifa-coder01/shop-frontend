@@ -4,8 +4,6 @@ import Box from '@mui/material/Box';
 import Rating from '@mui/material/Rating';
 import FormHelperText from '@mui/material/FormHelperText';
 
-// ----------------------------------------------------------------------
-
 export function RHFRating({ name, helperText, slotProps, ...other }) {
   const { control } = useFormContext();
 

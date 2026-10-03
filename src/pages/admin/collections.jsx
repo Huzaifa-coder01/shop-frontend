@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CollectionsView } from 'src/sections/admin/collections';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Collections | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

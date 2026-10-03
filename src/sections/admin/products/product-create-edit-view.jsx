@@ -14,8 +14,6 @@ import { useGetProductQuery, useGetCollectionsQuery, useCreateProductMutation, u
 
 import { ProductForm } from './product-form';
 
-// ----------------------------------------------------------------------
-
 export function ProductCreateView() {
   const router = useRouter();
   const [serverError, setServerError] = useState('');
@@ -91,7 +89,6 @@ export function ProductEditView() {
           )
         }
       />
-      {/* key resets the form if the product changes underneath */}
       <ProductForm
         key={product.updatedAt ?? product.id}
         product={product}

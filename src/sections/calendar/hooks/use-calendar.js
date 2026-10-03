@@ -2,8 +2,6 @@ import { useRef, useState, useCallback } from 'react';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-// ----------------------------------------------------------------------
-
 export function useCalendar() {
   const calendarRef = useRef(null);
 
@@ -138,10 +136,8 @@ export function useCalendar() {
 
   return {
     calendarRef,
-    //
     view,
     date,
-    //
     onDatePrev,
     onDateNext,
     onDateToday,
@@ -151,14 +147,11 @@ export function useCalendar() {
     onSelectRange,
     onResizeEvent,
     onInitialView,
-    //
     openForm,
     onOpenForm,
     onCloseForm,
-    //
     selectEventId,
     selectedRange,
-    //
     onClickEventInFilters,
   };
 }

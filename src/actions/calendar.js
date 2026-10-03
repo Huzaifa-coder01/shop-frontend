@@ -3,8 +3,6 @@ import useSWR, { mutate } from 'swr';
 
 import axios, { fetcher, endpoints } from 'src/utils/axios';
 
-// ----------------------------------------------------------------------
-
 const enableServer = false;
 
 const CALENDAR_ENDPOINT = endpoints.calendar;
@@ -14,8 +12,6 @@ const swrOptions = {
   revalidateOnFocus: enableServer,
   revalidateOnReconnect: enableServer,
 };
-
-// ----------------------------------------------------------------------
 
 export function useGetEvents() {
   const { data, isLoading, error, isValidating } = useSWR(CALENDAR_ENDPOINT, fetcher, swrOptions);
@@ -38,20 +34,12 @@ export function useGetEvents() {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export async function createEvent(eventData) {
-  /**
-   * Work on server
-   */
   if (enableServer) {
     const data = { eventData };
     await axios.post(CALENDAR_ENDPOINT, data);
   }
 
-  /**
-   * Work in local
-   */
   mutate(
     CALENDAR_ENDPOINT,
     (currentData) => {
@@ -65,20 +53,12 @@ export async function createEvent(eventData) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export async function updateEvent(eventData) {
-  /**
-   * Work on server
-   */
   if (enableServer) {
     const data = { eventData };
     await axios.put(CALENDAR_ENDPOINT, data);
   }
 
-  /**
-   * Work in local
-   */
   mutate(
     CALENDAR_ENDPOINT,
     (currentData) => {
@@ -94,20 +74,12 @@ export async function updateEvent(eventData) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export async function deleteEvent(eventId) {
-  /**
-   * Work on server
-   */
   if (enableServer) {
     const data = { eventId };
     await axios.patch(CALENDAR_ENDPOINT, data);
   }
 
-  /**
-   * Work in local
-   */
   mutate(
     CALENDAR_ENDPOINT,
     (currentData) => {

@@ -18,8 +18,6 @@ const HEADING_OPTIONS = [
   'Heading 6',
 ];
 
-// ----------------------------------------------------------------------
-
 export function HeadingBlock({ editor }) {
   const [anchorEl, setAnchorEl] = useState(null);
 

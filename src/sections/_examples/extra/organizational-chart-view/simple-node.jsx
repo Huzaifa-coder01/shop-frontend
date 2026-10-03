@@ -3,8 +3,6 @@ import Typography from '@mui/material/Typography';
 
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function SimpleNode({ name, role, sx }) {
   return (
     <Box

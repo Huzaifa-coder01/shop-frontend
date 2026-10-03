@@ -25,8 +25,6 @@ import { TourSearch } from '../tour-search';
 import { TourFilters } from '../tour-filters';
 import { TourFiltersResult } from '../tour-filters-result';
 
-// ----------------------------------------------------------------------
-
 export function TourListView() {
   const openFilters = useBoolean();
 
@@ -148,7 +146,6 @@ const applyFilter = ({ inputData, filters, sortBy, dateError }) => {
 
   const tourGuideIds = tourGuides.map((tourGuide) => tourGuide.id);
 
-  // Sort by
   if (sortBy === 'latest') {
     inputData = orderBy(inputData, ['createdAt'], ['desc']);
   }
@@ -161,7 +158,6 @@ const applyFilter = ({ inputData, filters, sortBy, dateError }) => {
     inputData = orderBy(inputData, ['totalViews'], ['desc']);
   }
 
-  // Filters
   if (destination.length) {
     inputData = inputData.filter((tour) => destination.includes(tour.destination));
   }

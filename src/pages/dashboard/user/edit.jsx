@@ -7,8 +7,6 @@ import { _userList } from 'src/_mock/_user';
 
 import { UserEditView } from 'src/sections/user/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `User edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

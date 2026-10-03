@@ -28,8 +28,6 @@ import {
   signInWithTwitter,
 } from 'src/auth/context/firebase';
 
-// ----------------------------------------------------------------------
-
 export const SignUpSchema = zod.object({
   firstName: zod.string().min(1, { message: 'First name is required!' }),
   lastName: zod.string().min(1, { message: 'Last name is required!' }),
@@ -42,8 +40,6 @@ export const SignUpSchema = zod.object({
     .min(1, { message: 'Password is required!' })
     .min(6, { message: 'Password must be at least 6 characters!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function FirebaseSignUpView() {
   const [errorMsg, setErrorMsg] = useState('');

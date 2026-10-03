@@ -17,8 +17,6 @@ import { AppRecentActivity } from 'src/sections/overview/app/app-recent-activity
 
 import { ACTIVITY_TYPE_ICON } from '../../admin-users-view/admin-users-config';
 
-// ----------------------------------------------------------------------
-
 export function AdminActivityTab({ admin, activity, canManage, onEndSession, onForceLogout }) {
   const sessions = admin.sessions || [];
 

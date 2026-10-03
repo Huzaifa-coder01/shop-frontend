@@ -1,7 +1,5 @@
 import { createContext, useContext } from 'react';
 
-// ----------------------------------------------------------------------
-
 export const CheckoutContext = createContext(undefined);
 
 export function useCheckoutContext() {

@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ChatRoomParticipantDialog({ participant, open, onClose }) {
   return (
     <Dialog fullWidth maxWidth="xs" open={open} onClose={onClose}>

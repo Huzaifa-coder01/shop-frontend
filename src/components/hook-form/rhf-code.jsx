@@ -3,8 +3,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import FormHelperText from '@mui/material/FormHelperText';
 
-// ----------------------------------------------------------------------
-
 export function RHFCode({ name, ...other }) {
   const { control } = useFormContext();
 

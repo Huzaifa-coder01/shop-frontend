@@ -19,8 +19,6 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { DRIVER_STATUS_COLOR } from '../../drivers-view/drivers-config';
 
-// ----------------------------------------------------------------------
-
 export function DriversPerformanceTab({ owner }) {
   const drivers = owner?.drivers || [];
 
@@ -38,19 +36,12 @@ export function DriversPerformanceTab({ owner }) {
 
   const totalComplaints = drivers.reduce((sum, driver) => sum + (driver.performance?.complaints || 0), 0);
 
-  // --------------------------------------------------------------------
-  // RANKING
-  // --------------------------------------------------------------------
-
   const ranked = [...rated].sort((a, b) => (b.performance?.rating || 0) - (a.performance?.rating || 0));
 
   const needsAttention = rated.filter((driver) => (driver.performance?.acceptanceRate || 0) < 85 || (driver.performance?.completionRate || 0) < 95 || (driver.performance?.rating || 0) < 4.5);
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* HEADLINE METRICS */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
@@ -71,9 +62,6 @@ export function DriversPerformanceTab({ owner }) {
       </Grid>
 
       <Grid container spacing={3}>
-        {/* ========================================================== */}
-        {/* FLEET AVERAGES */}
-        {/* ========================================================== */}
 
         <Grid xs={12} md={4}>
           <Card sx={{ height: '100%' }}>
@@ -90,10 +78,6 @@ export function DriversPerformanceTab({ owner }) {
             </Stack>
           </Card>
         </Grid>
-
-        {/* ========================================================== */}
-        {/* NEEDS ATTENTION */}
-        {/* ========================================================== */}
 
         <Grid xs={12} md={8}>
           <Card sx={{ height: '100%' }}>
@@ -157,10 +141,6 @@ export function DriversPerformanceTab({ owner }) {
           </Card>
         </Grid>
       </Grid>
-
-      {/* ============================================================ */}
-      {/* DRIVER TABLE */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader title="Driver Performance" subheader="Ratings, acceptance and completion per driver, best rated first" />
@@ -260,8 +240,6 @@ export function DriversPerformanceTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function RateCell({ value = 0, threshold }) {
   return (
     <Label variant="soft" color={value >= threshold ? 'success' : value >= threshold - 10 ? 'warning' : 'error'}>
@@ -274,8 +252,6 @@ RateCell.propTypes = {
   value: PropTypes.number,
   threshold: PropTypes.number.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function MeterRow({ label, value = 0, display }) {
   const safeValue = Math.min(Math.max(value, 0), 100);
@@ -306,8 +282,6 @@ MeterRow.propTypes = {
   value: PropTypes.number,
   display: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function MetricTile({ label, value, suffix, icon, color }) {
   return (
@@ -364,8 +338,6 @@ MetricTile.propTypes = {
   icon: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

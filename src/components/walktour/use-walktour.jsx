@@ -1,8 +1,6 @@
 import { STATUS } from 'react-joyride';
 import { useRef, useState } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useWalktour({ steps, defaultRun }) {
   const helpers = useRef();
 

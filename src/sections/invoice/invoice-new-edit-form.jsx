@@ -32,13 +32,11 @@ export const NewInvoiceSchema = zod
         title: zod.string().min(1, { message: 'Title is required!' }),
         service: zod.string().min(1, { message: 'Service is required!' }),
         quantity: zod.number().min(1, { message: 'Quantity must be more than 0' }),
-        // Not required
         price: zod.number(),
         total: zod.number(),
         description: zod.string(),
       })
     ),
-    // Not required
     taxes: zod.number(),
     status: zod.string(),
     discount: zod.number(),
@@ -51,8 +49,6 @@ export const NewInvoiceSchema = zod
     message: 'Due date cannot be earlier than create date!',
     path: ['dueDate'],
   });
-
-// ----------------------------------------------------------------------
 
 export function InvoiceNewEditForm({ currentInvoice }) {
   const router = useRouter();

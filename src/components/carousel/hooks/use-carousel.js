@@ -9,8 +9,6 @@ import { useCarouselProgress } from './use-carousel-progress';
 import { useCarouselAutoPlay } from './use-carousel-auto-play';
 import { useCarouselAutoScroll } from './use-carousel-auto-scroll';
 
-// ----------------------------------------------------------------------
-
 export const useCarousel = (options, plugins) => {
   const [mainRef, mainApi] = useEmblaCarousel(options, plugins);
 
@@ -57,20 +55,15 @@ export const useCarousel = (options, plugins) => {
     pluginNames,
     mainRef,
     mainApi,
-    // arrows
     arrows: {
       disablePrev,
       disableNext,
       onClickPrev: controls.onClickPrev,
       onClickNext: controls.onClickNext,
     },
-    // dots
     dots: _dots,
-    // thumbs
     thumbs: _thumbs,
-    // progress
     progress: _progress,
-    // autoplay
     autoplay: _autoplay,
     autoScroll: _autoScroll,
   };

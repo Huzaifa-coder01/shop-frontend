@@ -9,8 +9,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { Chart, useChart, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function EcommerceSaleByGender({ title, subheader, total, chart, ...other }) {
   const theme = useTheme();
 

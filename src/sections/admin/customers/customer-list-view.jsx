@@ -22,8 +22,6 @@ import { KpiGrid, DataTable, TableToolbar, AdminPageHeader } from 'src/component
 
 import { useGetCustomersQuery, useGetCustomerSummaryQuery } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const ALL = 'all';
 
 export function CustomerListView() {

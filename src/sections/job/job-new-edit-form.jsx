@@ -33,8 +33,6 @@ import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const NewJobSchema = zod.object({
   title: zod.string().min(1, { message: 'Title is required!' }),
   content: zod.string().min(1, { message: 'Content is required!' }),
@@ -50,12 +48,10 @@ export const NewJobSchema = zod.object({
   }),
   salary: zod.object({
     price: zod.number().min(1, { message: 'Price is required!' }),
-    // Not required
     type: zod.string(),
     negotiable: zod.boolean(),
   }),
   benefits: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-  // Not required
   experience: zod.string(),
 });
 

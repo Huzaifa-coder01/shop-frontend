@@ -10,13 +10,9 @@ import { fTime, fDate } from 'src/utils/format-time';
 
 import { Label } from 'src/components/label';
 
-// ----------------------------------------------------------------------
-
 export function RenderCellPrice({ params }) {
   return fCurrency(params.row.price);
 }
-
-// ----------------------------------------------------------------------
 
 export function RenderCellPublish({ params }) {
   return (
@@ -25,8 +21,6 @@ export function RenderCellPublish({ params }) {
     </Label>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RenderCellCreatedAt({ params }) {
   return (
@@ -38,8 +32,6 @@ export function RenderCellCreatedAt({ params }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RenderCellStock({ params }) {
   return (
@@ -58,8 +50,6 @@ export function RenderCellStock({ params }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function RenderCellProduct({ params, onViewRow }) {
   return (

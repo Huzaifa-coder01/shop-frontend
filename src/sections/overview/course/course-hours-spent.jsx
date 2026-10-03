@@ -6,8 +6,6 @@ import CardHeader from '@mui/material/CardHeader';
 
 import { Chart, useChart, ChartSelect } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function CourseHoursSpent({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

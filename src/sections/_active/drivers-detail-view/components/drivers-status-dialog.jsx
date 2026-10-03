@@ -14,10 +14,6 @@ import TextField from '@mui/material/TextField';
 import { Iconify } from 'src/components/iconify';
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-// CAR OWNER OPTIONS (DEFAULT)
-// ----------------------------------------------------------------------
-
 const OWNER_OPTIONS = [
   {
     value: 'active',
@@ -41,10 +37,6 @@ const OWNER_OPTIONS = [
     color: 'error',
   },
 ];
-
-// ----------------------------------------------------------------------
-// DRIVER OPTIONS
-// ----------------------------------------------------------------------
 
 export const DRIVER_STATUS_DIALOG_OPTIONS = [
   {
@@ -70,10 +62,6 @@ export const DRIVER_STATUS_DIALOG_OPTIONS = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// VEHICLE OPTIONS
-// ----------------------------------------------------------------------
-
 export const VEHICLE_STATUS_DIALOG_OPTIONS = [
   {
     value: 'active',
@@ -97,8 +85,6 @@ export const VEHICLE_STATUS_DIALOG_OPTIONS = [
     color: 'error',
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function DriversStatusDialog({
   open,

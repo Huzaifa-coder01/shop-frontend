@@ -9,8 +9,6 @@ import { CONFIG } from 'src/config-global';
 
 import { SvgColor } from 'src/components/svg-color';
 
-// ----------------------------------------------------------------------
-
 export function FileUpgrade({ sx, ...other }) {
   const theme = useTheme();
 

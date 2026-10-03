@@ -35,8 +35,6 @@ export const StyledContainer = styled(Box, {
   }),
 }));
 
-// ----------------------------------------------------------------------
-
 export function Carousel({ carousel, children, sx, slotProps }) {
   const { mainRef, options } = carousel;
 

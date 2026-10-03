@@ -105,11 +105,6 @@ export function RiskFlagDetailModal({ flag, open, onClose, onStartReview, onClea
               Escalate
             </Button>
           )}
-          {/* {canSuspend && (
-            <Button size="small" variant="outlined" color="error" startIcon={<Iconify icon="solar:shield-cross-bold" />} onClick={onSuspend}>
-              Suspend Account
-            </Button>
-          )} */}
         </Stack>
       </Box>
 

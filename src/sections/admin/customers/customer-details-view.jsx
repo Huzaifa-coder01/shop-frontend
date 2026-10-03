@@ -21,8 +21,6 @@ import { useConfirm, DataTable, adminCardSx, AdminPageHeader } from 'src/compone
 import { itemCount } from 'src/features/orders/order-actions';
 import { useGetCustomerQuery, useUpdateCustomerMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 function Metric({ label, value }) {
   return (
     <Box sx={{ textAlign: 'center', flex: 1 }}>

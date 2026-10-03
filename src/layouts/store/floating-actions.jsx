@@ -8,9 +8,6 @@ import { useGetSettingsQuery } from 'src/store/Reducer/shop-api';
 
 import { MOBILE_BOTTOM_NAV_HEIGHT } from './mobile-bottom-nav';
 
-// ----------------------------------------------------------------------
-
-// Keep floating buttons above the mobile bottom navigation
 const bottomOffset = (extra) => ({ xs: MOBILE_BOTTOM_NAV_HEIGHT + 16 + extra, md: 32 + extra });
 
 export function FloatingActions() {

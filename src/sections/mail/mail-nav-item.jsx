@@ -3,8 +3,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const LABEL_ICONS = {
   all: 'fluent:mail-24-filled',
   inbox: 'solar:inbox-bold',
@@ -18,8 +16,6 @@ const LABEL_ICONS = {
   promotions: 'solar:tag-horizontal-bold-duotone',
   forums: 'solar:tag-horizontal-bold-duotone',
 };
-
-// ----------------------------------------------------------------------
 
 export function MailNavItem({ selected, label, onClickNavItem, ...other }) {
   const labelIcon = LABEL_ICONS[label.id];

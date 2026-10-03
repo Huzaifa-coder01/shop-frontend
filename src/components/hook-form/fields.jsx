@@ -13,8 +13,6 @@ import { RHFCheckbox, RHFMultiCheckbox } from './rhf-checkbox';
 import { RHFUpload, RHFUploadBox, RHFUploadAvatar } from './rhf-upload';
 import { RHFDatePicker, RHFMobileDateTimePicker } from './rhf-date-picker';
 
-// ----------------------------------------------------------------------
-
 export const Field = {
   Code: RHFCode,
   Editor: RHFEditor,

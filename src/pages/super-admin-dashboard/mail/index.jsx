@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { MailView } from 'src/sections/mail/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Mail | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

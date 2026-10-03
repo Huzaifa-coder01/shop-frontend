@@ -17,8 +17,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { BOOKING_STATUS } from '../../customers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const STATUS_COLOR = {
   [BOOKING_STATUS.COMPLETED]: 'success',
   [BOOKING_STATUS.CONFIRMED]: 'info',
@@ -68,8 +66,6 @@ const TABLE_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 export function CustomerBookingsTab({ bookings = [] }) {
   if (!bookings.length) {
     return (
@@ -88,7 +84,6 @@ export function CustomerBookingsTab({ bookings = [] }) {
           <TableBody>
             {bookings.map((booking) => (
               <TableRow key={booking._id} hover>
-                {/* Booking Reference */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Stack direction="row" spacing={1.5} alignItems="center">
                     <Box
@@ -121,12 +116,10 @@ export function CustomerBookingsTab({ bookings = [] }) {
                   </Stack>
                 </TableCell>
 
-                {/* Service */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Box sx={{ typography: 'body2', fontWeight: 600 }}>{booking.service || 'N/A'}</Box>
                 </TableCell>
 
-                {/* Provider */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <Iconify icon="solar:buildings-bold" width={18} sx={{ color: 'text.disabled' }} />
@@ -135,10 +128,8 @@ export function CustomerBookingsTab({ bookings = [] }) {
                   </Stack>
                 </TableCell>
 
-                {/* Date */}
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>{booking.date ? fDisplayDateTime(booking.date) : 'N/A'}</TableCell>
 
-                {/* Amount */}
                 <TableCell
                   align="right"
                   sx={{
@@ -149,7 +140,6 @@ export function CustomerBookingsTab({ bookings = [] }) {
                   £{Number(booking.amount || 0).toLocaleString()}
                 </TableCell>
 
-                {/* Status */}
                 <TableCell>
                   <Label variant="soft" color={STATUS_COLOR[booking.status] || 'default'}>
                     {STATUS_LABEL[booking.status] || booking.status || 'N/A'}

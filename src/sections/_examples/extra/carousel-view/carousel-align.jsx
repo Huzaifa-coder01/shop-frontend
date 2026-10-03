@@ -10,8 +10,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselAlign({ data }) {
   const carousel = useCarousel({
     containScroll: false,

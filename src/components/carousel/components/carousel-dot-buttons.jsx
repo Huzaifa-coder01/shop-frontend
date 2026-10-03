@@ -7,8 +7,6 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 
 import { carouselClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export function CarouselDotButtons({
   sx,
   gap,

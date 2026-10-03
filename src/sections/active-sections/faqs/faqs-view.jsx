@@ -31,8 +31,6 @@ import { toast } from 'src/components/snackbar';
 
 import { FAQS_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 const FaqSchema = zod.object({
   heading: zod.string().trim().min(1, { message: 'Question is required!' }),
   detail: zod.string().trim().min(1, { message: 'Answer is required!' }),
@@ -94,12 +92,9 @@ function AddFaqDialog({ open, onClose, onSubmit }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function FaqsView() {
   const pathname = usePathname();
 
-  // This view is shared by the admin and super admin panels
   const dashboardRoot = pathname.startsWith(paths.superAdminDashboard.root) ? paths.superAdminDashboard.root : paths.adminDashboard.root;
 
   const addDialog = useBoolean();

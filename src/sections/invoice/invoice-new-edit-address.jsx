@@ -15,8 +15,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { AddressListDialog } from '../address';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceNewEditAddress() {
   const {
     watch,

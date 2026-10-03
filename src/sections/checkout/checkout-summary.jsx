@@ -12,8 +12,6 @@ import { fCurrency } from 'src/utils/format-number';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutSummary({ total, onEdit, discount, subtotal, shipping, onApplyDiscount }) {
   const displayShipping = shipping !== null ? 'Free' : '-';
 

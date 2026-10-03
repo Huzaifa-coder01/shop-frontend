@@ -17,8 +17,6 @@ import { FileThumbnail } from 'src/components/file-thumbnail';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { CustomDateRangePicker } from 'src/components/custom-date-range-picker';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerFilters({
   filters,
   options,

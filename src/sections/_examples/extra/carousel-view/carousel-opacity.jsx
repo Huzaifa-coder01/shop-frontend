@@ -10,8 +10,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselOpacity({ data }) {
   const carousel = useCarousel({
     loop: true,

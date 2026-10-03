@@ -34,8 +34,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { MAINTENANCE_STATUS_COLOR, NOTICE_CHANNELS, fDuration, getMaintenanceStatus, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { cancelMaintenanceWindow, getMaintenanceWindows, saveMaintenanceWindow, sendMaintenanceNotice } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'title', label: 'Window', minWidth: 260 },
   { id: 'scope', label: 'Scope', minWidth: 200 },
@@ -56,7 +54,6 @@ const IMPACT_OPTIONS = [
   { value: 'Full', label: 'Full — service unavailable' },
 ];
 
-// datetime-local wants "YYYY-MM-DDTHH:mm" in local time, not an ISO string in UTC
 const toInputValue = (iso) => {
   const date = new Date(iso);
   const offset = date.getTimezoneOffset() * 60000;
@@ -75,8 +72,6 @@ const emptyWindow = () => ({
 });
 
 const durationSec = (window) => (new Date(window.endsAt).getTime() - new Date(window.startsAt).getTime()) / 1000;
-
-// ----------------------------------------------------------------------
 
 function MaintenanceDialog({ open, window: editing, onClose, onSave }) {
   const [draft, setDraft] = useState(editing ?? emptyWindow());
@@ -165,8 +160,6 @@ function MaintenanceDialog({ open, window: editing, onClose, onSave }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function MaintenanceSection() {
   const [revision, setRevision] = useState(0);
   const refresh = useCallback(() => setRevision((value) => value + 1), []);
@@ -189,7 +182,6 @@ export function MaintenanceSection() {
     };
   }, [windows]);
 
-  // Ordered so what is happening now, and next, sits at the top
   const ordered = useMemo(() => [...windows].sort((a, b) => new Date(b.startsAt) - new Date(a.startsAt)), [windows]);
 
   const active = windows.find((window) => getMaintenanceStatus(window) === 'In progress');

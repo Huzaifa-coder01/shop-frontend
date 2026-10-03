@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CustomerListView } from 'src/sections/admin/customers';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Customers | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

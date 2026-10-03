@@ -10,16 +10,12 @@ import { Iconify } from 'src/components/iconify';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const CURRENCIES = [
   { value: 'USD', label: '$' },
   { value: 'EUR', label: '€' },
   { value: 'BTC', label: '฿' },
   { value: 'JPY', label: '¥' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function Textfields({ variant }) {
   const [currency, setCurrency] = useState('EUR');

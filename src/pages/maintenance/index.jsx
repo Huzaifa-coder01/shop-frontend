@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { MaintenanceView } from 'src/sections/maintenance/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Maintenance - ${CONFIG.site.name}` };
 
 export default function Page() {

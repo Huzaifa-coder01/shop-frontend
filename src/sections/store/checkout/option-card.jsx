@@ -5,9 +5,6 @@ import Typography from '@mui/material/Typography';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// A large, fully clickable radio option (shipping & payment choices).
-
 export function OptionCard({ name, value, checked, onChange, title, description, icon, extra, disabled }) {
   const id = `${name}-${value}`;
 

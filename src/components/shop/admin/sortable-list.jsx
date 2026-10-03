@@ -9,13 +9,6 @@ import IconButton from '@mui/material/IconButton';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// Drag to reorder (mouse, touch and keyboard via the handle), plus explicit
-// up/down buttons for users who prefer not to drag.
-//
-// renderItem(item, { handle, moveUp, moveDown }) -> node
-// ----------------------------------------------------------------------
-
 function SortableRow({ id, children }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id });
 

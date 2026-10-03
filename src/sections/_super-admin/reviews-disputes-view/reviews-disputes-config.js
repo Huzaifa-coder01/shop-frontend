@@ -1,18 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow: dense off, sorting off (mock/API order as-is).
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = true; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// Review moderation queue and dispute handling for the Reviews & Disputes
-// module. The data reflects moderation workflow and support-related dispute
-// resolution instead of card-network chargebacks.
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = true;
+export const ENABLE_SORTING = false;
 
 export const REVIEW_MODERATION_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -50,8 +40,6 @@ export const TYPE_COLOR = {
   'Counterfeit Purchase': 'success',
 };
 
-// ----------------------------------------------------------------------
-
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
   { id: 'id', label: 'Review ID', width: 150 },
@@ -65,8 +53,6 @@ export const TABLE_HEAD = [
   { id: 'assignedTo', label: 'Assigned To' },
   { id: 'action', label: 'Actions', width: 160 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const REVIEW_FILTER_FIELDS = [
   createFilterField.status({
@@ -96,13 +82,10 @@ export const REVIEW_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = REVIEW_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
-
-// ----------------------------------------------------------------------
 
 export function isReviewDueOverdue(item) {
   if (!['Pending', 'Needs Edit', 'Escalated'].includes(item.status)) return false;

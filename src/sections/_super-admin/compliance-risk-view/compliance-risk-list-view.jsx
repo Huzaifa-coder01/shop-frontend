@@ -23,8 +23,6 @@ import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, RISK_FILTER_FIELDS, SHO
 import { ComplianceRiskTableRow } from './compliance-risk-table-row';
 import { RISK_FLAGS_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(flag, filterState) {
   if (filterState.status !== 'all' && flag.status !== filterState.status) return false;
 
@@ -44,12 +42,6 @@ function matchesFilters(flag, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over RISK_FLAGS_DUMMY_DATA, mirroring the
-// Funds/Disputes modules' pattern so this rewires to a real
-// compliance-risk-api + useDataTable later without a rewrite.
-// ----------------------------------------------------------------------
 
 export function ComplianceRiskListView() {
   const table = useTable({ defaultOrderBy: 'triggeredAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
@@ -135,8 +127,6 @@ export function ComplianceRiskListView() {
     [detailModal]
   );
 
-  // Every transition stamps `reviewedBy` (if not already set) and appends
-  // an activity-log entry, mirroring how the seed data itself is shaped.
   const applyTransition = useCallback((id, nextStatus, actionLabel) => {
     setFlags((prev) =>
       prev.map((flag) =>

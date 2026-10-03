@@ -15,8 +15,6 @@ import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function GroupNode({ sx, name, role, depth, group, avatarUrl, totalChildren }) {
   const theme = useTheme();
 

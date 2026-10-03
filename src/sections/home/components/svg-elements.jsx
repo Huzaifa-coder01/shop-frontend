@@ -5,8 +5,6 @@ import Box from '@mui/material/Box';
 
 import { varFade } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 const baseStyles = {
   zIndex: 2,
   display: 'none',
@@ -18,8 +16,6 @@ const baseStyles = {
 };
 
 const transition = { duration: 0.64, ease: [0.43, 0.13, 0.23, 0.96] };
-
-// ----------------------------------------------------------------------
 
 export function FloatLine({ sx, vertical, ...other }) {
   return (
@@ -63,8 +59,6 @@ export function FloatLine({ sx, vertical, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function FloatPlusIcon({ sx, ...other }) {
   return (
     <Box
@@ -87,8 +81,6 @@ export function FloatPlusIcon({ sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function FloatXIcon({ sx, ...other }) {
   return (
@@ -113,8 +105,6 @@ export function FloatXIcon({ sx, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function FloatTriangleLeftIcon({ sx, ...other }) {
   return (
     <Box
@@ -137,8 +127,6 @@ export function FloatTriangleLeftIcon({ sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function FloatTriangleDownIcon({ sx, ...other }) {
   return (
@@ -163,8 +151,6 @@ export function FloatTriangleDownIcon({ sx, ...other }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 export function FloatDotIcon({ sx, ...other }) {
   return (
     <Box
@@ -182,8 +168,6 @@ export function FloatDotIcon({ sx, ...other }) {
     />
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function CircleSvg({ sx, variants }) {
   const maskId = useId();

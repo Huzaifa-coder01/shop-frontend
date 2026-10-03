@@ -5,12 +5,6 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { toast } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 
-// ----------------------------------------------------------------------
-// const { confirm, dialog } = useConfirm();
-// confirm({ title, content, confirmLabel, color, successMessage, onConfirm: async () => {...} })
-// Render {dialog} once in the view.
-// ----------------------------------------------------------------------
-
 export function useConfirm() {
   const [request, setRequest] = useState(null);
   const [busy, setBusy] = useState(false);

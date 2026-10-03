@@ -11,8 +11,6 @@ import { fDate } from 'src/utils/format-time';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PostCommentItem({ name, avatarUrl, message, tagUser, postedAt, hasReply }) {
   const reply = useBoolean();
 

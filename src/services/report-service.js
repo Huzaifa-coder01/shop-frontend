@@ -5,11 +5,6 @@ import { isLowStock } from 'src/features/products/product-utils';
 import { mockRequest } from './api';
 import { totalGrowth, createdBetween, percentChange } from './kpi-utils';
 
-// ----------------------------------------------------------------------
-// Analytics — GET /reports/dashboard · GET /reports?days=
-// Computed from orders & products; a real backend would aggregate server-side.
-// ----------------------------------------------------------------------
-
 const isCounted = (order) => order.status !== 'Cancelled';
 const sum = (list, fn) => list.reduce((total, item) => total + fn(item), 0);
 
@@ -125,7 +120,6 @@ export const reportService = {
       };
     }),
 
-  /** days: 7 | 30 | 90 | 180 | 0 (all time) */
   getReport: ({ days = 30 } = {}) =>
     mockRequest((db) => {
       const from = days ? dayjs().subtract(days, 'day') : null;
@@ -167,7 +161,6 @@ export const reportService = {
           newCustomers: db.customers.filter((c) => !from || dayjs(c.createdAt).isAfter(from)).length,
           cancelledOrders: inRange.length - counted.length,
           discounts: sum(counted, (o) => o.discount),
-          // undefined when comparing "all time" (no previous period)
           revenueChange: percentChange(revenue, prevRevenue),
           ordersChange: percentChange(counted.length, prevCounted.length),
           averageOrderValueChange: percentChange(counted.length ? revenue / counted.length : 0, prevCounted.length ? prevRevenue / prevCounted.length : 0),

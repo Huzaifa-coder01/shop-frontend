@@ -16,8 +16,6 @@ import { JobDetailsToolbar } from '../job-details-toolbar';
 import { JobDetailsContent } from '../job-details-content';
 import { JobDetailsCandidates } from '../job-details-candidates';
 
-// ----------------------------------------------------------------------
-
 export function JobDetailsView({ job }) {
   const tabs = useTabs('content');
 

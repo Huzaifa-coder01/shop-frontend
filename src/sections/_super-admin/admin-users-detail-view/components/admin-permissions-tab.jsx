@@ -13,16 +13,12 @@ import { Iconify } from 'src/components/iconify';
 import { PermissionMatrix } from '../../admin-users-view/components/permission-matrix';
 import { MODULE_LABEL, PERMISSION_ACTIONS, TOTAL_PERMISSIONS, countPermissions } from '../../admin-users-view/admin-users-config';
 
-// ----------------------------------------------------------------------
-
 const ACTION_LABEL = Object.fromEntries(PERMISSION_ACTIONS.map((action) => [action.value, action.label]));
 
 const LEGEND = [
   { color: 'success.main', label: 'Granted on top of the role' },
   { color: 'error.main', label: 'Revoked from the role' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AdminPermissionsTab({ admin, role, permissions, canManage, blockedReason, onToggle, onClearOverride, onResetOverrides }) {
   const overrides = admin.overrides || {};

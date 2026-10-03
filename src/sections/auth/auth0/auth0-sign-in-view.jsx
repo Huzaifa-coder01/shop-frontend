@@ -10,8 +10,6 @@ import { useSearchParams } from 'src/routes/hooks';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 export function Auth0SignInView() {
   const { loginWithPopup, loginWithRedirect } = useAuth0();
 

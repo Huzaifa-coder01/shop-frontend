@@ -9,8 +9,6 @@ import { uuidv4 } from 'src/utils/uuidv4';
 
 import { _mock } from 'src/_mock';
 
-// ----------------------------------------------------------------------
-
 export function KanbanTaskAdd({ status, openAddTask, onAddTask, onCloseAddTask }) {
   const [taskName, setTaskName] = useState('');
 

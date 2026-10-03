@@ -4,10 +4,6 @@ import { couponBaseService } from './catalog-service';
 import { percentChange } from './kpi-utils';
 import { ApiError, notFound, createId, mockRequest } from './api';
 
-// ----------------------------------------------------------------------
-// Coupons  — GET/POST/PUT/DELETE /coupons, POST /coupons/validate
-// ----------------------------------------------------------------------
-
 const normalizeCode = (code = '') => code.trim().toUpperCase();
 
 const assertUniqueCode = (coupons, code, ignoreId) => {
@@ -17,7 +13,6 @@ const assertUniqueCode = (coupons, code, ignoreId) => {
 export const couponService = {
   ...couponBaseService,
 
-  /** KPI cards for the coupons page (GET /coupons/summary) */
   summary: () =>
     mockRequest((db) => {
       const states = db.coupons.map((c) => getCouponState(c));
@@ -68,10 +63,6 @@ export const couponService = {
     }),
 };
 
-// ----------------------------------------------------------------------
-// Reviews — GET /reviews?productId=&status= · POST /reviews · PATCH /reviews/:id · DELETE /reviews/:id
-// ----------------------------------------------------------------------
-
 export const reviewService = {
   list: ({ productId, status } = {}) =>
     mockRequest((db) =>
@@ -113,10 +104,6 @@ export const reviewService = {
     ),
 };
 
-// ----------------------------------------------------------------------
-// Customer messages — GET /messages · PATCH /messages/:id
-// ----------------------------------------------------------------------
-
 export const messageService = {
   list: () => mockRequest((db) => [...db.messages].sort((a, b) => new Date(b.date) - new Date(a.date))),
 
@@ -129,7 +116,6 @@ export const messageService = {
       { write: true }
     ),
 
-  // Newsletter sign-ups are stored alongside messages for now
   subscribe: (email) =>
     mockRequest(
       (db) => {

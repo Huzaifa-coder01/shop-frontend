@@ -1,7 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCountdownDate(date) {
   const [countdown, setCountdown] = useState({
     days: '00',
@@ -44,11 +42,6 @@ export function useCountdownDate(date) {
   return countdown;
 }
 
-// Usage
-// const countdown = useCountdown(new Date('07/07/2022 21:30'));
-
-// ----------------------------------------------------------------------
-
 export function useCountdownSeconds(initCountdown) {
   const [countdown, setCountdown] = useState(initCountdown);
 
@@ -79,5 +72,3 @@ export function useCountdownSeconds(initCountdown) {
   };
 }
 
-// Usage
-// const { countdown, startCountdown, counting } = useCountdownSeconds(30);

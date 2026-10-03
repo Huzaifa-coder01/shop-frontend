@@ -7,11 +7,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const toJustify = (align) => (align === 'center' ? 'center' : 'flex-start');
 
-/** align: 'center' | 'left' | responsive object ({ xs: 'center', md: 'left' }) */
 export function GoldDivider({ align = 'center', sx }) {
   const justify = typeof align === 'object' ? Object.fromEntries(Object.entries(align).map(([bp, v]) => [bp, toJustify(v)])) : toJustify(align);
 

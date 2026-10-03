@@ -7,8 +7,6 @@ import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-// ----------------------------------------------------------------------
-
 export function RHFRadioGroup({ name, label, options, helperText, slotProps, ...other }) {
   const { control } = useFormContext();
 

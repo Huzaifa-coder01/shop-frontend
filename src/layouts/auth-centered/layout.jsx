@@ -9,8 +9,6 @@ import { Main } from './main';
 import { HeaderBase } from '../core/header-base';
 import { LayoutSection } from '../core/layout-section';
 
-// ----------------------------------------------------------------------
-
 export function AuthCenteredLayout({ sx, children }) {
   const mobileNavOpen = useBoolean();
 
@@ -18,9 +16,6 @@ export function AuthCenteredLayout({ sx, children }) {
 
   return (
     <LayoutSection
-      /** **************************************
-       * Header
-       *************************************** */
       headerSection={
         <HeaderBase
           disableElevation
@@ -48,13 +43,7 @@ export function AuthCenteredLayout({ sx, children }) {
           sx={{ position: { [layoutQuery]: 'fixed' } }}
         />
       }
-      /** **************************************
-       * Footer
-       *************************************** */
       footerSection={null}
-      /** **************************************
-       * Style
-       *************************************** */
       cssVars={{
         '--layout-auth-content-width': '420px',
       }}

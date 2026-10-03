@@ -9,9 +9,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// actions: [{ label, icon, onClick?, href?, target?, color?, hidden? }]
-
 export function RowActions({ label = 'Actions', actions }) {
   const [anchor, setAnchor] = useState(null);
   const close = () => setAnchor(null);

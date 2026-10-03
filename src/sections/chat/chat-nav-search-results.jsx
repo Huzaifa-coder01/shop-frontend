@@ -5,8 +5,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { SearchNotFound } from 'src/components/search-not-found';
 
-// ----------------------------------------------------------------------
-
 export function ChatNavSearchResults({ query, results, onClickResult }) {
   const totalResults = results.length;
 

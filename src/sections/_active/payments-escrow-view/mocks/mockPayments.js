@@ -1,10 +1,3 @@
-// ----------------------------------------------------------------------
-// Escrow ledger mock data tuned for payments & escrow workflows:
-// - Held, releasable, released, refunded, disputed, pending, failed
-// - Global, category-level and owner overrides for commission
-// - Service fee & tax, payout schedule, manual reasons, and retry flows
-// ----------------------------------------------------------------------
-
 function member({ userId, name, amountOwed, paymentMethod, status, paidAt = null, failedAt = null, failureReason = null, note = null }) {
   return { userId, name, avatarUrl: '', amountOwed, paymentMethod, status, paidAt, failedAt, failureReason, note };
 }
@@ -286,8 +279,6 @@ function buildNotifications(txn) {
     };
   });
 }
-
-// ----------------------------------------------------------------------
 
 export const MOCK_PAYMENTS = RAW_PAYMENTS.map((txn) => ({
   ...txn,

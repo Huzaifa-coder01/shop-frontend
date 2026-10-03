@@ -9,8 +9,6 @@ import { ChatRoomSkeleton } from './chat-skeleton';
 import { ChatRoomSingle } from './chat-room-single';
 import { ChatRoomAttachments } from './chat-room-attachments';
 
-// ----------------------------------------------------------------------
-
 const NAV_WIDTH = 280;
 
 const NAV_DRAWER_WIDTH = 320;

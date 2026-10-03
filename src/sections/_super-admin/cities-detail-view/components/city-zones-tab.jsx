@@ -28,8 +28,6 @@ import { ZoneMap } from '../../cities-view/components/zone-map';
 
 import { CityZoneDialog } from './city-zone-dialog';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Zone', minWidth: 200 },
   { id: 'type', label: 'Type', minWidth: 150 },
@@ -38,8 +36,6 @@ const TABLE_HEAD = [
   { id: 'notes', label: 'Notes', minWidth: 240 },
   { id: 'action', label: 'Actions', width: 140 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function CityZonesTab({ city, canManage, onSaveZone, onToggleZone, onRemoveZone }) {
   const dialog = useBoolean();

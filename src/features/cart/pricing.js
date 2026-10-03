@@ -2,21 +2,14 @@ import dayjs from 'dayjs';
 
 import { fPKR } from 'src/utils/currency';
 
-// ----------------------------------------------------------------------
-// Pricing rules shared by the cart UI and the (mock) order service,
-// so the total a customer sees is exactly what gets recorded.
-// ----------------------------------------------------------------------
-
 export function getCouponState(coupon, now = new Date()) {
   if (!coupon.active) return 'Inactive';
-  // Compare in the shop's local calendar (dates are entered as local YYYY-MM-DD)
   const today = dayjs(now).format('YYYY-MM-DD');
   if (coupon.startDate && today < coupon.startDate) return 'Scheduled';
   if ((coupon.endDate && today > coupon.endDate) || (coupon.usageLimit && coupon.usedCount >= coupon.usageLimit)) return 'Expired';
   return 'Active';
 }
 
-/** Returns an error message, or null when the coupon can be applied */
 export function getCouponError(coupon, subtotal) {
   if (!coupon) return 'This coupon code is not valid.';
   const state = getCouponState(coupon);
@@ -39,9 +32,6 @@ export function getShippingFee({ subtotal, method = 'standard', shipping }) {
   return method === 'nationwide' ? shipping.nationwideFee : shipping.standardFee;
 }
 
-/**
- * @param lines [{ price, quantity }]
- */
 export function calculateTotals({ lines, coupon, shipping, shippingMethod, tax }) {
   const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
   const discount = getCouponDiscount(coupon, subtotal);

@@ -9,8 +9,6 @@ import ListItemText from '@mui/material/ListItemText';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ProfileFollowers({ followers }) {
   const _mockFollowed = followers.slice(4, 8).map((i) => i.id);
 

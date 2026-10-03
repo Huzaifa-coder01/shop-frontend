@@ -1,7 +1,5 @@
 import { useState, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCollapseNav() {
   const [openMobile, setOpenMobile] = useState(false);
 
@@ -27,7 +25,6 @@ export function useCollapseNav() {
     collapseDesktop,
     onCloseDesktop,
     onCollapseDesktop,
-    //
     openMobile,
     onOpenMobile,
     onCloseMobile,

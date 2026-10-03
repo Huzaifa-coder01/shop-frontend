@@ -9,8 +9,6 @@ import { EmailInboxIcon } from 'src/assets/icons';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function SupabaseVerifyView() {
   const renderHead = (
     <>

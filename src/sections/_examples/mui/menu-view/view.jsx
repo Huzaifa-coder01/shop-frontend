@@ -15,8 +15,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const OPTIONS = [
   'Show some love to Material-UI',
   'Show all notification content',
@@ -40,8 +38,6 @@ const OPTIONS_MAXHEIGHT = [
   'Triton',
   'Umbriel',
 ];
-
-// ----------------------------------------------------------------------
 
 export function MenuView() {
   const [selectedIndex, setSelectedIndex] = useState(1);

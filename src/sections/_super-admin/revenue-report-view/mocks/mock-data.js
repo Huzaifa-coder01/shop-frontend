@@ -1,16 +1,5 @@
-// ----------------------------------------------------------------------
-// Revenue Reports derives every number from the real transaction records
-// in `transactions-view/mocks/mockPayments.js` (feeCollected,
-// feeRuleLabel, type, groupId/groupName, status, createdAt) instead of
-// hand-authored totals, so this report always matches what's shown on
-// the Transactions page. Everything here is a pure function over that
-// list — no state, no side effects.
-// ----------------------------------------------------------------------
-
 import dayjs from 'dayjs';
 
-// The payout module is this report's transaction source. Aliased on the
-// way in so the report keeps its own "payments/transactions" vocabulary.
 import { MOCK_PAYOUTS as MOCK_PAYMENTS } from 'src/sections/_super-admin/payouts-authority-view/mocks/mockPayouts';
 import { PAYOUT_TYPE_OPTIONS as PAYMENT_TYPE_OPTIONS } from 'src/sections/_super-admin/payouts-authority-view/payouts-config';
 
@@ -28,18 +17,12 @@ export const TRANSACTION_TYPE_COLOR = PAYMENT_TYPE_OPTIONS.reduce((acc, option) 
   return acc;
 }, {});
 
-// ----------------------------------------------------------------------
-// Date range helpers
-// ----------------------------------------------------------------------
-
 export function getPeriodRange(rangeDays) {
   const end = REPORT_TODAY.endOf('day');
   const start = REPORT_TODAY.subtract(rangeDays - 1, 'day').startOf('day');
   return { start, end };
 }
 
-// The "previous period" is the immediately preceding window of the same
-// length, so a % change vs last period is always comparing like-for-like.
 export function getComparisonRange({ start, end }) {
   const days = end.diff(start, 'day') + 1;
   const prevEnd = start.subtract(1, 'day').endOf('day');
@@ -57,17 +40,11 @@ export function filterByDateRange(transactions, start, end) {
   });
 }
 
-// The date range implies the right chart granularity, mirroring the
-// dashboard's Transaction Volume widget (see overview/app/app-transaction-volume.jsx).
 export function derivePeriod(rangeDays) {
   if (rangeDays <= 31) return 'Daily';
   if (rangeDays <= 180) return 'Weekly';
   return 'Monthly';
 }
-
-// ----------------------------------------------------------------------
-// Aggregation
-// ----------------------------------------------------------------------
 
 const FEE_GENERATING = (txn) => txn.feeCollected > 0;
 
@@ -137,18 +114,10 @@ export function computeRefundImpact(transactions) {
   const feeGenerating = transactions.filter(FEE_GENERATING);
   const gross = feeGenerating.reduce((sum, txn) => sum + txn.feeCollected, 0);
 
-  // A refunded transaction's fee is assumed refunded back to the user too.
   const refundedFees = transactions.filter((txn) => txn.status === 'Refunded').reduce((sum, txn) => sum + txn.feeCollected, 0);
 
   return { gross, refundedFees, net: gross - refundedFees };
 }
-
-// ----------------------------------------------------------------------
-// Revenue over time — bucketed by day/week/month, one series per
-// transaction type, spanning the full selected range (not just the
-// dates that happen to have fee-generating transactions), so a quiet
-// period shows as a flat line instead of a gap.
-// ----------------------------------------------------------------------
 
 function bucketKey(date, period) {
   if (period === 'Daily') return date.format('YYYY-MM-DD');

@@ -22,8 +22,6 @@ import { useGetProductsQuery } from 'src/store/Reducer/shop-api';
 import { matchesSearch } from 'src/features/products/filter-utils';
 import { getEffectivePrice } from 'src/features/products/product-utils';
 
-// ----------------------------------------------------------------------
-
 const MAX_SUGGESTIONS = 6;
 
 export function SearchBar({ autoFocus, onDone, sx }) {

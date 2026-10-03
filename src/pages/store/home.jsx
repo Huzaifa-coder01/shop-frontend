@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { HomeView } from 'src/sections/store/home';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `${CONFIG.site.name} | Premium Unstitched Ladies Suits` };
 
 export default function Page() {

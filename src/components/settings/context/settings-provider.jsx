@@ -6,8 +6,6 @@ import { useLocalStorage } from 'src/hooks/use-local-storage';
 import { STORAGE_KEY } from '../config-settings';
 import { SettingsContext } from './settings-context';
 
-// ----------------------------------------------------------------------
-
 export function SettingsProvider({ children, settings }) {
   const { state, setField, canReset, resetState } = useLocalStorage(STORAGE_KEY, settings);
 

@@ -10,8 +10,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselVariableWidths({ data }) {
   const carousel = useCarousel({
     slidesToShow: 'auto',

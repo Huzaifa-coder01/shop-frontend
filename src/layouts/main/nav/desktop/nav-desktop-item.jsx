@@ -14,8 +14,6 @@ import { CONFIG } from 'src/config-global';
 import { Iconify } from 'src/components/iconify';
 import { useNavItem } from 'src/components/nav-section/hooks';
 
-// ----------------------------------------------------------------------
-
 export const NavItem = forwardRef(
   ({ title, path, open, active, hasChild, externalLink, subItem, ...other }, ref) => {
     const navItem = useNavItem({ path, hasChild, externalLink });
@@ -38,8 +36,6 @@ export const NavItem = forwardRef(
     );
   }
 );
-
-// ----------------------------------------------------------------------
 
 const StyledNavItem = styled(ButtonBase, {
   shouldForwardProp: (prop) => prop !== 'active' && prop !== 'open' && prop !== 'subItem',
@@ -71,9 +67,6 @@ const StyledNavItem = styled(ButtonBase, {
   };
 
   return {
-    /**
-     * Root item
-     */
     ...(rootItem && {
       ...baseStyles.item,
       height: '100%',
@@ -86,9 +79,6 @@ const StyledNavItem = styled(ButtonBase, {
       ...(open && { opacity: 0.64, '&::before': baseStyles.dot }),
     }),
 
-    /**
-     * Sub item
-     */
     ...(subItem && {
       ...baseStyles.item,
       justifyContent: 'flex-start',
@@ -106,8 +96,6 @@ const StyledNavItem = styled(ButtonBase, {
     }),
   };
 });
-
-// ----------------------------------------------------------------------
 
 export function NavItemDashboard({ path, sx, ...other }) {
   return (

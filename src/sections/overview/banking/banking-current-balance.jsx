@@ -15,8 +15,6 @@ import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 export function BankingCurrentBalance({ list, sx, ...other }) {
   const currency = useBoolean();
 
@@ -70,8 +68,6 @@ export function BankingCurrentBalance({ list, sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function Item({ item, showCurrency, onToggleCurrency }) {
   const popover = usePopover();

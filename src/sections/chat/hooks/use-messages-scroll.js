@@ -1,7 +1,5 @@
 import { useRef, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useMessagesScroll(messages) {
   const messagesEndRef = useRef(null);
 

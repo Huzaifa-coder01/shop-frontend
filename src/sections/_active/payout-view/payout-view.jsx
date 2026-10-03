@@ -16,23 +16,12 @@ import { PayoutKpiRow } from './components/payout-kpi-row';
 import { computeKpis, filterByDateRange, getPeriodRange, MOCK_PAYOUTS, PAYOUT_TODAY } from './mocks/mock-data';
 import { ExportSingleReportButton } from '../revenue-report-view/components/export-report-button-new';
 
-// ----------------------------------------------------------------------
-
 const RANGE_OPTIONS = [
   { value: 30, label: 'Last 30 days' },
   { value: 60, label: 'Last 60 days' },
   { value: 90, label: 'Last 90 days' },
   { value: 'custom', label: 'Custom range' },
 ];
-
-// ----------------------------------------------------------------------
-// Payout is a read-only "Financial Report" per the SRS glossary — a
-// summary of payouts, interchange, and fee data for a selected period,
-// used by Finance for reconciliation. There is no admin-triggerable
-// payout action here on purpose: refunds go through the Stripe Refund
-// API only, and Spiltz never initiates a manual bank payout (SRS
-// exclusion) — this page reports on settlements Stripe already made.
-// ----------------------------------------------------------------------
 
 export function PayoutView() {
   const [range, setRange] = useState(90);
@@ -86,7 +75,6 @@ export function PayoutView() {
             </>
           )}
 
-          {/* <ExportReportButton /> */}
           <ExportSingleReportButton />
         </Stack>
       </Box>

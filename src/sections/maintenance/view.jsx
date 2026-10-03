@@ -6,8 +6,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { MaintenanceIllustration } from 'src/assets/illustrations';
 
-// ----------------------------------------------------------------------
-
 export function MaintenanceView() {
   return (
     <Box display="flex" alignItems="center" flexDirection="column">

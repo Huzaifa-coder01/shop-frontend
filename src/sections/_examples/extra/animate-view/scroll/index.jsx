@@ -7,8 +7,6 @@ import { Toolbar } from './toolbar';
 import { ContainerView } from './container';
 import { ControlPanel } from '../control-panel';
 
-// ----------------------------------------------------------------------
-
 export function AnimateScroll() {
   const [count, setCount] = useState(0);
 
@@ -37,8 +35,6 @@ export function AnimateScroll() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const VARIANT_KEYS = [
   { type: 'slide', values: ['slideInUp', 'slideInDown', 'slideInLeft', 'slideInRight'] },

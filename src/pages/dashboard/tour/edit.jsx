@@ -7,8 +7,6 @@ import { CONFIG } from 'src/config-global';
 
 import { TourEditView } from 'src/sections/tour/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Tour edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -13,8 +13,6 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { Form, Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const ReviewSchema = zod.object({
   rating: zod.number().min(1, 'Rating must be greater than or equal to 1!'),
   name: zod.string().min(1, { message: 'Name is required!' }),
@@ -24,8 +22,6 @@ export const ReviewSchema = zod.object({
     .min(1, { message: 'Email is required!' })
     .email({ message: 'Email must be a valid email address!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function ProductReviewNewForm({ onClose, ...other }) {
   const defaultValues = {

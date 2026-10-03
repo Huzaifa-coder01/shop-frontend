@@ -1,19 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/Payouts/Disputes/Compliance: dense off, sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = false; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// Reconciliation matches what the gateway says it moved against what the
-// platform ledger recorded. A run either balances or it does not; a run
-// that does not is investigated and then resolved, so the status tabs
-// carry the module's one meaningful dimension (where the run stands).
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = false;
+export const ENABLE_SORTING = false;
 
 export const RECON_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -38,16 +27,10 @@ export const GATEWAY_OPTIONS = [
   { value: 'Wallet', label: 'Wallet' },
 ];
 
-// ----------------------------------------------------------------------
-
-// Gateway total minus ledger total: positive means the gateway holds more
-// than the ledger accounts for, negative means the ledger over-recorded.
 export const getVariance = (run) => (run?.gatewayTotal ?? 0) - (run?.ledgerTotal ?? 0);
 
 // A run only needs a decision while it is still open
 export const isOpen = (status) => status === 'Variance' || status === 'Investigating';
-
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', minWidth: 60 },
@@ -63,8 +46,6 @@ export const TABLE_HEAD = [
   { id: 'timestamp', label: 'Completed' },
   { id: 'action', label: 'Actions', width: 90 },
 ];
-
-// ----------------------------------------------------------------------
 
 export const RECONCILIATION_FILTER_FIELDS = [
   createFilterField.status({
@@ -94,7 +75,6 @@ export const RECONCILIATION_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = RECONCILIATION_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;

@@ -18,8 +18,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
 import { KanbanInputName } from '../components/kanban-input-name';
 
-// ----------------------------------------------------------------------
-
 export function KanbanColumnToolBar({
   columnName,
   totalTasks,

@@ -11,11 +11,8 @@ import {
   varBgKenburns,
 } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function getVariant(variant = 'slideInUp', distance = 160) {
   return {
-    // Slide
     slideInUp: varSlide({ distance }).inUp,
     slideInDown: varSlide({ distance }).inDown,
     slideInLeft: varSlide({ distance }).inLeft,
@@ -24,7 +21,6 @@ export function getVariant(variant = 'slideInUp', distance = 160) {
     slideOutDown: varSlide({ distance }).outDown,
     slideOutLeft: varSlide({ distance }).outLeft,
     slideOutRight: varSlide({ distance }).outRight,
-    // Fade
     fadeIn: varFade().in,
     fadeInUp: varFade({ distance }).inUp,
     fadeInDown: varFade({ distance }).inDown,
@@ -35,7 +31,6 @@ export function getVariant(variant = 'slideInUp', distance = 160) {
     fadeOutDown: varFade({ distance }).outDown,
     fadeOutLeft: varFade({ distance }).outLeft,
     fadeOutRight: varFade({ distance }).outRight,
-    // Zoom
     zoomIn: varZoom({ distance: 80 }).in,
     zoomInUp: varZoom({ distance: 80 }).inUp,
     zoomInDown: varZoom({ distance: 80 }).inDown,
@@ -46,7 +41,6 @@ export function getVariant(variant = 'slideInUp', distance = 160) {
     zoomOutRight: varZoom().outRight,
     zoomOutUp: varZoom().outUp,
     zoomOutDown: varZoom().outDown,
-    // Bounce
     bounceIn: varBounce().in,
     bounceInUp: varBounce().inUp,
     bounceInDown: varBounce().inDown,
@@ -57,20 +51,16 @@ export function getVariant(variant = 'slideInUp', distance = 160) {
     bounceOutDown: varBounce().outDown,
     bounceOutLeft: varBounce().outLeft,
     bounceOutRight: varBounce().outRight,
-    // Flip
     flipInX: varFlip().inX,
     flipInY: varFlip().inY,
     flipOutX: varFlip().outX,
     flipOutY: varFlip().outY,
-    // Scale
     scaleInX: varScale().inX,
     scaleInY: varScale().inY,
     scaleOutX: varScale().outX,
     scaleOutY: varScale().outY,
-    // Rotate
     rotateIn: varRotate().in,
     rotateOut: varRotate().out,
-    // Background
     kenburnsTop: varBgKenburns().top,
     kenburnsBottom: varBgKenburns().bottom,
     kenburnsLeft: varBgKenburns().left,

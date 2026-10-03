@@ -23,8 +23,6 @@ import { fDisplayDate, fDisplayDateTime } from 'src/utils/format-time';
 
 import { KYC_STATUS_COLOR } from '../../customers-view/customer-config';
 
-// ----------------------------------------------------------------------
-
 const DOCUMENT_STATUS_COLOR = {
   verified: 'success',
   pending: 'warning',
@@ -55,8 +53,6 @@ const DOCUMENTS_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 function Row({ label, value }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
@@ -85,8 +81,6 @@ Row.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 export function CustomerKycTab({ user }) {
   const identity = user?.identity;

@@ -1,7 +1,5 @@
 import { useState, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useLightBox(slides) {
   const [selected, setSelected] = useState(-1);
 

@@ -23,8 +23,6 @@ import { fDisplayDate, fDisplayDateTime } from 'src/utils/format-time';
 import { ACTION_META, SEVERITY_COLOR, TYPE_COLOR, TYPE_ICON, fPct, rolloutColor } from '../feature-flags-config';
 import { canStage } from '../mocks/settings-register';
 
-// ----------------------------------------------------------------------
-
 function Section({ title, children }) {
   return (
     <Box>
@@ -63,11 +61,6 @@ function BulletList({ items }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
-// The per-type detail. Every setting shares the header; only this part
-// differs, which is why the list needs no extra columns.
-// ----------------------------------------------------------------------
 
 function TypeDetail({ item }) {
   const raw = item.raw || {};
@@ -315,12 +308,9 @@ function TypeDetail({ item }) {
   return null;
 }
 
-// ----------------------------------------------------------------------
-
 export function FeatureFlagDetailModal({ setting, open, onClose, onAction, onRollout }) {
   const [rollout, setRolloutValue] = useState(setting?.rollout ?? 0);
 
-  // Re-seed the slider whenever a different row is opened
   useEffect(() => {
     setRolloutValue(setting?.rollout ?? 0);
   }, [setting?.id, setting?.rollout]);

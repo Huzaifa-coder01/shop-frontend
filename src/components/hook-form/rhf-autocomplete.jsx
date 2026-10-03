@@ -3,8 +3,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 
-// ----------------------------------------------------------------------
-
 export function RHFAutocomplete({ name, label, helperText, hiddenLabel, placeholder, ...other }) {
   const { control, setValue } = useFormContext();
 

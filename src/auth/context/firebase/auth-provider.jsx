@@ -4,8 +4,6 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { AUTH } from './firebase';
 import { AuthContext } from '../auth-context';
 
-// ----------------------------------------------------------------------
-
 export function AuthProvider({ children }) {
   const [state, setState] = useState({ user: null, loading: true });
 

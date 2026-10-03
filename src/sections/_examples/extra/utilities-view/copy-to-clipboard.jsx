@@ -14,8 +14,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function CopyToClipboard() {
   const { copy } = useCopyToClipboard();
 

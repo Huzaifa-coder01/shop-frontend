@@ -26,8 +26,6 @@ import { ProductDetailsSummary } from '../product-details-summary';
 import { ProductDetailsCarousel } from '../product-details-carousel';
 import { ProductDetailsDescription } from '../product-details-description';
 
-// ----------------------------------------------------------------------
-
 const SUMMARY = [
   {
     title: '100% original',
@@ -45,8 +43,6 @@ const SUMMARY = [
     icon: 'solar:shield-check-bold',
   },
 ];
-
-// ----------------------------------------------------------------------
 
 export function ProductShopDetailsView({ product, error, loading }) {
   const checkout = useCheckoutContext();

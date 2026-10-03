@@ -8,8 +8,6 @@ import DialogContent from '@mui/material/DialogContent';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// ----------------------------------------------------------------------
-
 export function FormDialog() {
   const dialog = useBoolean();
 

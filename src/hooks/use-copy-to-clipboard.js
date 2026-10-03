@@ -1,7 +1,5 @@
 import { useMemo, useState, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useCopyToClipboard() {
   const [copiedText, setCopiedText] = useState(null);
 

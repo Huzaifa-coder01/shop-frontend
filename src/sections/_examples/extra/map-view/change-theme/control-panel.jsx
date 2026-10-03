@@ -5,8 +5,6 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 export function ControlPanel({ themes, selectTheme, onChangeTheme }) {
   return (
     <StyledControlPanel>

@@ -6,8 +6,6 @@ import { ProductListingView } from 'src/sections/store/products';
 
 import { ALL_PRODUCTS_PAGE } from 'src/features/products/catalog-pages';
 
-// ----------------------------------------------------------------------
-
 export default function Page({ page = ALL_PRODUCTS_PAGE }) {
   return (
     <>

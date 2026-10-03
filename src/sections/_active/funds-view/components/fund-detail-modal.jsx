@@ -34,8 +34,6 @@ import { MOCK_BOOKINGS } from 'src/sections/_active/bookings-view/mocks/mockBook
 
 import { FUND_REQUEST_STATUS_COLOR, getGroupByName, getProgressPercent, getStillNeeded, MODE_COLOR, STATUS_COLOR } from '../funds-config';
 
-// ----------------------------------------------------------------------
-
 function SectionCard({ title, children }) {
   return (
     <Box>
@@ -68,8 +66,6 @@ const MEMBERS_HEAD = [
   { id: 'role', label: 'Role' },
   { id: 'totalContributed', label: 'Total Contributed', align: 'right' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function FundDetailModal({ fund, open, onClose }) {
   const membersDialog = useBoolean();
@@ -254,43 +250,6 @@ export function FundDetailModal({ fund, open, onClose }) {
               </SectionCard>
 
               <Divider />
-
-              {/* <SectionCard title="Members / Contributors Overview">
-                <Box sx={{ overflowX: 'auto' }}>
-                  <Table size="small" sx={{ minWidth: 480 }}>
-                    <TableHeadCustom headLabel={MEMBERS_HEAD} rowCount={fund.members.length} />
-
-                    <TableBody>
-                      {fund.members.map((memberItem) => (
-                        <TableRow key={memberItem.userId}>
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                            <Stack direction="row" spacing={1.5} alignItems="center">
-                              <Avatar alt={memberItem.name} src={memberItem.avatarUrl}>
-                                {memberItem.name.charAt(0)}
-                              </Avatar>
-                              <Box component="span" sx={{ typography: 'subtitle2' }}>
-                                {memberItem.name}
-                              </Box>
-                            </Stack>
-                          </TableCell>
-
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                            <Label variant="soft" color={memberItem.role === 'Admin' ? 'primary' : 'default'}>
-                              {memberItem.role}
-                            </Label>
-                          </TableCell>
-
-                          <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
-                            £{memberItem.totalContributed.toLocaleString()}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </Box>
-              </SectionCard> */}
-
-              {/* <Divider /> */}
 
               <SectionCard title="Activity Timeline">
                 <ActivityTimeline auditLog={fund.auditLog} />

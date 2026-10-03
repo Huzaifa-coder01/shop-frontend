@@ -16,8 +16,6 @@ import { ComponentHero } from '../../component-hero';
 import { ComponentBlock } from '../../component-block';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: 'one', icon: <Iconify icon="solar:phone-bold" width={24} />, label: 'Item one' },
   { value: 'two', icon: <Iconify icon="solar:heart-bold" width={24} />, label: 'Item two' },
@@ -37,8 +35,6 @@ const TABS = [
   { value: 'six', icon: <Iconify icon="eva:headphones-fill" width={24} />, label: 'Item six' },
   { value: 'seven', icon: <Iconify icon="eva:headphones-fill" width={24} />, label: 'Item seven' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function TabsView() {
   const basicTabs = useTabs('one');

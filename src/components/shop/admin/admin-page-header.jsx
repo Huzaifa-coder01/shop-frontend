@@ -6,8 +6,6 @@ import { paths } from 'src/routes/paths';
 
 import { ShopBreadcrumbs } from '../common';
 
-// ----------------------------------------------------------------------
-
 export function AdminPageHeader({ title, subtitle, links = [], actions, sx }) {
   return (
     <Stack

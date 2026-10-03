@@ -6,8 +6,6 @@ import { sentenceCase } from 'src/utils/change-case';
 
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 
-// ----------------------------------------------------------------------
-
 export function ProductTableFiltersResult({ filters, totalResults, sx }) {
   const handleRemoveStock = useCallback(
     (inputValue) => {

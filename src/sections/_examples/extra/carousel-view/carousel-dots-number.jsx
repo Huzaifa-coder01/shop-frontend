@@ -17,8 +17,6 @@ import {
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselDotsNumber({ data }) {
   const carousel = useCarousel({
     loop: true,

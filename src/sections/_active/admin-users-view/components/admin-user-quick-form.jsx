@@ -20,8 +20,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { MODULE_PERMISSION_OPTIONS, ROLE_OPTIONS, STATUS_OPTIONS } from '../admin-users-config';
 
-// ----------------------------------------------------------------------
-
 function generatePassword() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$';
   return Array.from({ length: 12 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
@@ -62,13 +60,6 @@ const EMPTY_VALUES = {
   password: '',
 };
 
-// ----------------------------------------------------------------------
-// Single modal for both creating and editing an admin user. `currentUser`
-// being null/undefined means "create" mode. There is no invite-by-email
-// flow yet, so on create the temp password is set here directly and must
-// be shared with the admin out of band. No admin-users-api exists yet, so
-// `onSave` is called with the form data directly, same as Notifications.
-// ----------------------------------------------------------------------
 export function AdminUserQuickForm({ currentUser, open, onClose, onSave }) {
   const isEdit = Boolean(currentUser);
   const [showPassword, setShowPassword] = useState(false);

@@ -2,15 +2,11 @@ import Typography from '@mui/material/Typography';
 
 import { StyledControlPanel } from '../styles';
 
-// ----------------------------------------------------------------------
-
 const EVENT_NAMES = ['onDragStart', 'onDrag', 'onDragEnd'];
 
 function round(value) {
   return (Math.round(value * 1e5) / 1e5).toFixed(5);
 }
-
-// ----------------------------------------------------------------------
 
 export function ControlPanel({ events = {} }) {
   return (

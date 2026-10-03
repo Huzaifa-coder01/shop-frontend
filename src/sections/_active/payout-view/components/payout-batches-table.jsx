@@ -18,8 +18,6 @@ import { fNumber } from 'src/utils/format-number';
 
 import { PAYOUT_BATCHES_HEAD, STATUS_COLOR } from '../payout-config';
 
-// ----------------------------------------------------------------------
-
 export function PayoutBatchesTable({ title, subheader, rows, ...other }) {
   const handleExportRow = (row) => {
     toast.success(`Export of ${row.id} coming soon`);

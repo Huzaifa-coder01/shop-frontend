@@ -7,8 +7,6 @@ import { Carousel, useCarousel, CarouselArrowBasicButtons } from 'src/components
 
 import { IndexLabel } from './elements';
 
-// ----------------------------------------------------------------------
-
 export function CarouselAutoHeight({ data }) {
   const carousel = useCarousel({}, [AutoHeight()]);
 

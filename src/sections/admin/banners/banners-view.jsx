@@ -37,8 +37,6 @@ import { getBannerState } from 'src/features/homepage/banner-utils';
 import { useHomepage } from 'src/features/homepage/use-homepage';
 import { useGetBannersQuery, useCreateBannerMutation, useDeleteBannerMutation, useUpdateBannerMutation } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const LINKS = STORE_NAV.map((n) => n.href);
 
 const BannerSchema = zod

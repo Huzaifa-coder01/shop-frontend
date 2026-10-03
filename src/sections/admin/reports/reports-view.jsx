@@ -23,8 +23,6 @@ import { BarList, KpiGrid, ChartCard, DataTable, SeriesTable, adminCardSx, Trend
 
 import { useGetReportQuery } from 'src/store/Reducer/shop-api';
 
-// ----------------------------------------------------------------------
-
 const RANGES = [
   { value: 7, label: 'Last 7 days' },
   { value: 30, label: 'Last 30 days' },
@@ -119,7 +117,6 @@ export function ReportsView() {
 
   const products = (
     <Stack spacing={3}>
-      {/* Trend chips compare with last month's closing snapshot */}
       <KpiGrid
         columns={4}
         loading={isLoading}
@@ -249,7 +246,6 @@ export function ReportsView() {
         }
       />
 
-      {/* Trend chips compare with the previous period of the same length */}
       <KpiGrid
         columns={4}
         loading={isLoading}

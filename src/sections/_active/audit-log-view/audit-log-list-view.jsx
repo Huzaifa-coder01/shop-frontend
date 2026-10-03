@@ -22,12 +22,8 @@ import { AUDIT_LOG_FILTER_FIELDS, DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING
 import { AuditLogTableRow } from './audit-log-table-row';
 import { AUDIT_LOG_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(log, filterState) {
   if (filterState.actorRole !== 'all' && log.actorRole !== filterState.actorRole) return false;
-
-  // if (filterState.targetType !== 'all' && log.targetType !== filterState.targetType) return false;
 
   if (filterState.search) {
     const query = filterState.search.toLowerCase();
@@ -41,13 +37,6 @@ function matchesFilters(log, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over AUDIT_LOG_DUMMY_DATA, mirroring the
-// Disputes/Compliance modules' pattern so this rewires to a real
-// audit-log-api + useDataTable later without a rewrite. Read-only —
-// there is no add/edit/delete, matching the "immutable record" definition.
-// ----------------------------------------------------------------------
 
 export function AuditLogListView() {
   const table = useTable({ defaultOrderBy: 'timestamp', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
@@ -112,7 +101,6 @@ export function AuditLogListView() {
       const value = filters.state[field.key];
 
       if (field.key === 'search' && value) list.push({ ...field, value, isActive: true });
-      // if (field.key === 'targetType' && value !== 'all') list.push({ ...field, value, isActive: true });
       if (field.key === 'dateRange' && (value?.startDate || value?.endDate)) list.push({ ...field, value, isActive: true });
     });
 

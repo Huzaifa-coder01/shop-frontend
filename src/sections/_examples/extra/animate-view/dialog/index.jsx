@@ -8,8 +8,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { ContainerView } from './container';
 import { ControlPanel } from '../control-panel';
 
-// ----------------------------------------------------------------------
-
 export function AnimateDialog() {
   const view = useBoolean();
 
@@ -38,8 +36,6 @@ export function AnimateDialog() {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const variantKey = [
   { type: 'slide', values: ['slideInUp', 'slideInDown', 'slideInLeft', 'slideInRight'] },

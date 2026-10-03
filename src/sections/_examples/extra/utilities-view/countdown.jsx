@@ -5,8 +5,6 @@ import { useCountdownDate, useCountdownSeconds } from 'src/hooks/use-countdown';
 
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function Countdown() {
   const countdownDate = useCountdownDate(new Date('08/08/2025 21:30'));
 

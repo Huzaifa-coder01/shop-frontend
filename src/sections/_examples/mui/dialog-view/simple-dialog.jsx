@@ -13,11 +13,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const emails = ['username@gmail.com', 'user02@gmail.com'];
-
-// ----------------------------------------------------------------------
 
 export function SimpleDialog() {
   const dialog = useBoolean();

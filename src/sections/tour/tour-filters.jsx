@@ -21,8 +21,6 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { CountrySelect } from 'src/components/country-select';
 
-// ----------------------------------------------------------------------
-
 export function TourFilters({ open, onOpen, onClose, filters, options, canReset, dateError }) {
   const handleFilterServices = useCallback(
     (newValue) => {

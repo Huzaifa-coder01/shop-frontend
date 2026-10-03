@@ -13,8 +13,6 @@ import { HeaderBase } from '../core/header-base';
 import { LayoutSection } from '../core/layout-section';
 import { navData as mainNavData } from '../config-nav-main';
 
-// ----------------------------------------------------------------------
-
 export function MainLayout({ sx, data, children }) {
   const theme = useTheme();
 
@@ -33,9 +31,6 @@ export function MainLayout({ sx, data, children }) {
       <NavMobile data={navData} open={mobileNavOpen.value} onClose={mobileNavOpen.onFalse} />
 
       <LayoutSection
-        /** **************************************
-         * Header
-         *************************************** */
         headerSection={
           <HeaderBase
             layoutQuery={layoutQuery}
@@ -70,13 +65,7 @@ export function MainLayout({ sx, data, children }) {
             }}
           />
         }
-        /** **************************************
-         * Footer
-         *************************************** */
         footerSection={homePage ? <HomeFooter /> : <Footer layoutQuery={layoutQuery} />}
-        /** **************************************
-         * Style
-         *************************************** */
         sx={sx}
       >
         <Main>{children}</Main>

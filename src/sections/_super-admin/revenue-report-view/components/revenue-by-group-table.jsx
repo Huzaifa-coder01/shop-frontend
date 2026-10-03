@@ -15,8 +15,6 @@ import { TableNoData, TableHeadCustom } from 'src/components/table';
 
 import { REVENUE_BY_GROUP_HEAD } from '../revenue-report-config';
 
-// ----------------------------------------------------------------------
-
 export function RevenueByGroupTable({ title, subheader, rows, ...other }) {
   const router = useRouter();
 

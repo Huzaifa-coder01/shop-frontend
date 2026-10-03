@@ -9,13 +9,9 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const CommentSchema = zod.object({
   comment: zod.string().min(1, { message: 'Comment is required!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function PostCommentForm() {
   const defaultValues = { comment: '' };

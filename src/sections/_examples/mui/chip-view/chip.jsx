@@ -8,8 +8,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function Chips({ variant = 'filled' }) {
   const handleDelete = () => {
     console.info('You clicked the delete icon.');

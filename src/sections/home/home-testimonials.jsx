@@ -26,8 +26,6 @@ import {
 import { SectionTitle } from './components/section-title';
 import { FloatLine, FloatTriangleDownIcon } from './components/svg-elements';
 
-// ----------------------------------------------------------------------
-
 export function HomeTestimonials({ sx, ...other }) {
   const theme = useTheme();
 
@@ -208,8 +206,6 @@ export function HomeTestimonials({ sx, ...other }) {
     </Stack>
   );
 }
-
-// ----------------------------------------------------------------------
 
 const base = (index) => ({
   id: _mock.id(index),

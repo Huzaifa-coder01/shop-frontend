@@ -1,18 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Cities & Zones — where the platform operates. A city carries its own
-// geo-fenced zones, commission and tax overrides, scoped administrators,
-// seasonal rules and a launch checklist.
-// ----------------------------------------------------------------------
-
 export const SHOW_DENSE_TOGGLE = false;
 export const DEFAULT_DENSE = false;
 export const ENABLE_SORTING = false;
-
-// ----------------------------------------------------------------------
-// STATUS
-// ----------------------------------------------------------------------
 
 export const STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -38,10 +28,6 @@ export function getStatusReason(city, country) {
   if (country && country.status === 'Paused' && city?.status !== 'Paused') return `${country.name} is paused`;
   return city?.pauseReason ?? null;
 }
-
-// ----------------------------------------------------------------------
-// ZONES
-// ----------------------------------------------------------------------
 
 export const ZONE_TYPES = [
   {
@@ -84,19 +70,11 @@ export function getZoneCounts(city) {
   );
 }
 
-// Average coverage across the zones that drivers actually serve
 export function getDriverCoverage(city) {
   const served = (city?.zones ?? []).filter((item) => item.type !== 'restricted');
   if (!served.length) return 0;
   return Math.round(served.reduce((sum, item) => sum + (item.driverCoverage || 0), 0) / served.length);
 }
-
-// ----------------------------------------------------------------------
-// COMMISSION & FEES
-// ----------------------------------------------------------------------
-// Mirrors the platform rates on the dashboard's Commission Master. A null
-// on a city means "inherit the platform rate".
-// ----------------------------------------------------------------------
 
 export const PLATFORM_COMMISSION = { stays: 12, cars: 15, combo: 10 };
 
@@ -118,12 +96,6 @@ export function countCommissionOverrides(city) {
   return COMMISSION_VERTICALS.filter((vertical) => city?.commission?.[vertical.value] != null).length;
 }
 
-// ----------------------------------------------------------------------
-// CITY ADMINISTRATORS
-// ----------------------------------------------------------------------
-// Scope is what the admin may do *in this city only*.
-// ----------------------------------------------------------------------
-
 export const CITY_ADMIN_SCOPES = [
   { value: 'City Manager', label: 'City Manager', description: 'Full control of this city — zones, pricing and supply.', color: 'primary' },
   { value: 'Operations', label: 'Operations', description: 'Bookings, drivers and listings in this city.', color: 'secondary' },
@@ -133,10 +105,6 @@ export const CITY_ADMIN_SCOPES = [
 
 export const CITY_ADMIN_SCOPE_MAP = Object.fromEntries(CITY_ADMIN_SCOPES.map((scope) => [scope.value, scope]));
 
-// ----------------------------------------------------------------------
-// SEASONAL & PEAK RULES
-// ----------------------------------------------------------------------
-
 export const SEASONAL_STATUS_COLOR = { Active: 'success', Scheduled: 'info', Expired: 'default' };
 
 export const SEASONAL_APPLIES_TO = [
@@ -145,7 +113,6 @@ export const SEASONAL_APPLIES_TO = [
   { value: 'cars', label: 'Cars only' },
 ];
 
-// Status follows the dates, so a rule starts and ends on its own
 export function getSeasonalStatus(rule, now = Date.now()) {
   const start = new Date(rule.startDate).getTime();
   const end = new Date(rule.endDate).getTime();
@@ -155,21 +122,11 @@ export function getSeasonalStatus(rule, now = Date.now()) {
   return 'Active';
 }
 
-// ----------------------------------------------------------------------
-// FORMATTERS
-// ----------------------------------------------------------------------
-
 export const fUsd = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value ?? 0);
 
 export const fPct = (value) => `${value ?? 0}%`;
 
 export const fSignedPct = (value) => `${value > 0 ? '+' : ''}${value ?? 0}%`;
-
-// ----------------------------------------------------------------------
-// Period-over-period change for the KPI cards. Returns undefined when
-// there is nothing to compare against, so the card omits its trend chip
-// rather than showing a made-up movement.
-// ----------------------------------------------------------------------
 
 export function trend(current, previous) {
   if (previous == null) return undefined;
@@ -177,10 +134,6 @@ export function trend(current, previous) {
 
   return Number((((current - previous) / previous) * 100).toFixed(1));
 }
-
-// ----------------------------------------------------------------------
-// TABLES
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', width: 60 },
@@ -202,12 +155,6 @@ export const COUNTRY_TABLE_HEAD = [
   { id: 'launched', label: 'Launched' },
   { id: 'action', label: 'Actions', width: 140 },
 ];
-
-// ----------------------------------------------------------------------
-// FILTERS
-// ----------------------------------------------------------------------
-// Country options are filled in from the live countries list by the view.
-// ----------------------------------------------------------------------
 
 export const CITIES_FILTER_FIELDS = [
   createFilterField.status({

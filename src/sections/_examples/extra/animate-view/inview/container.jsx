@@ -9,8 +9,6 @@ import { AnimateText, MotionContainer } from 'src/components/animate';
 
 import { getVariant } from '../get-variant';
 
-// ----------------------------------------------------------------------
-
 const TEXT = 'Minimals';
 
 const IMG = [
@@ -19,8 +17,6 @@ const IMG = [
   _mock.image.cover(4),
   _mock.image.cover(5),
 ];
-
-// ----------------------------------------------------------------------
 
 export function ContainerView({ isText, isMulti, selectVariant, sx, ...other }) {
   const items = isMulti ? IMG : IMG.slice(0, 1);

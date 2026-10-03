@@ -10,8 +10,6 @@ import { Iconify } from 'src/components/iconify';
 import { PaymentCardItem } from '../payment/payment-card-item';
 import { PaymentNewCardDialog } from '../payment/payment-new-card-dialog';
 
-// ----------------------------------------------------------------------
-
 export function AccountBillingPayment({ cards }) {
   const newCard = useBoolean();
 

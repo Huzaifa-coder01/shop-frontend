@@ -5,8 +5,6 @@ import Tabs, { tabsClasses } from '@mui/material/Tabs';
 
 import { stylesMode } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 export function CustomTabs({ children, slotProps, sx, ...other }) {
   const theme = useTheme();
 

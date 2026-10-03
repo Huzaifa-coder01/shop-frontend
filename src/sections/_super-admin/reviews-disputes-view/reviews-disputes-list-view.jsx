@@ -23,8 +23,6 @@ import { DEFAULT_DENSE, DEFAULT_FILTERS, ENABLE_SORTING, REVIEW_FILTER_FIELDS, S
 import { ReviewsDisputesTableRow } from './reviews-disputes-table-row';
 import { DISPUTES_DUMMY_DATA } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 function matchesFilters(dispute, filterState) {
   if (filterState.status !== 'all' && dispute.status !== filterState.status) return false;
 
@@ -42,12 +40,6 @@ function matchesFilters(dispute, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Client-side filter/paginate over DISPUTES_DUMMY_DATA, mirroring the
-// Funds module's pattern so this rewires to a real disputes-api +
-// useDataTable later without a rewrite.
-// ----------------------------------------------------------------------
 
 export function ReviewsDisputesListView() {
   const table = useTable({ defaultOrderBy: 'raisedAt', defaultOrder: 'desc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });

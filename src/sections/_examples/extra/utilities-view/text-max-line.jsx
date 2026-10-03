@@ -7,15 +7,11 @@ import { maxLine } from 'src/theme/styles';
 
 import { ComponentBlock } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const content = `
 Donec posuere vulputate arcu. Fusce vulputate eleifend sapien. Phasellus magna. Proin
 sapien ipsum, porta a, auctor quis, euismod ut, mi. Suspendisse faucibus, nunc et
 pellentesque egestas, lacus ante convallis tellus, vitae iaculis lacus elit id tortor.
 `;
-
-// ----------------------------------------------------------------------
 
 export function TextMaxLine() {
   const theme = useTheme();

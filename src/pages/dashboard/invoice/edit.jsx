@@ -7,8 +7,6 @@ import { _invoices } from 'src/_mock/_invoice';
 
 import { InvoiceEditView } from 'src/sections/invoice/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Invoice edit | Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

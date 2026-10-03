@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { ListView } from 'src/sections/_examples/mui/list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `List | MUI - ${CONFIG.site.name}` };
 
 export default function Page() {

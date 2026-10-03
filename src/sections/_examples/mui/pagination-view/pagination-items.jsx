@@ -11,11 +11,7 @@ import FormControl from '@mui/material/FormControl';
 
 import { varAlpha } from 'src/theme/styles';
 
-// ----------------------------------------------------------------------
-
 const items = [...Array(100)].map((_, index) => index + 1);
-
-// ----------------------------------------------------------------------
 
 export function PaginationItems() {
   const [page, setPage] = useState(1);

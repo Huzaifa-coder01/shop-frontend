@@ -12,14 +12,11 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { RISK_COLOR } from '../../customers-view/customer-config';
 
-// ----------------------------------------------------------------------
-
 export function CustomerOverviewTab({ user }) {
   const recentActivity = user?.activity || [];
 
   return (
     <Grid container spacing={3}>
-      {/* Account Information */}
       <Grid xs={12} md={5}>
         <Stack spacing={3}>
           <Card>
@@ -63,7 +60,6 @@ export function CustomerOverviewTab({ user }) {
         </Stack>
       </Grid>
 
-      {/* Customer Statistics */}
       <Grid xs={12} md={7}>
         <Stack spacing={3}>
           <Grid container spacing={3}>
@@ -115,8 +111,6 @@ export function CustomerOverviewTab({ user }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function Row({ icon, label, value }) {
   return (
     <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
@@ -153,8 +147,6 @@ Row.propTypes = {
   label: PropTypes.string.isRequired,
   value: PropTypes.node,
 };
-
-// ----------------------------------------------------------------------
 
 function MetricCard({ title, value, subtitle, icon }) {
   return (
@@ -215,8 +207,6 @@ MetricCard.propTypes = {
   subtitle: PropTypes.string,
   icon: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function ActivityRow({ activity }) {
   return (

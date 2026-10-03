@@ -6,8 +6,6 @@ import { Textfields } from './textfield';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function TextfieldView() {
   const DEMO = [
     { name: 'Outlined', component: <Textfields variant="outlined" /> },

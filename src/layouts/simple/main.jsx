@@ -2,8 +2,6 @@ import Box from '@mui/material/Box';
 
 import { layoutClasses } from '../classes';
 
-// ----------------------------------------------------------------------
-
 export function Main({ children, sx, ...other }) {
   return (
     <Box
@@ -21,8 +19,6 @@ export function Main({ children, sx, ...other }) {
     </Box>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function CompactContent({ children, sx, ...other }) {
   return (

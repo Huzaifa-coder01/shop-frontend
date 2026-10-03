@@ -9,8 +9,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 function StateFrame({ icon, iconColor = 'text.disabled', title, description, action, compact, sx }) {
   return (
     <Stack alignItems="center" justifyContent="center" textAlign="center" spacing={1.5} sx={{ py: compact ? 4 : 8, px: 3, ...sx }}>
@@ -105,9 +103,6 @@ export function ProductGridSkeleton({ count = 8, columns = { xs: 2, sm: 3, md: 4
   );
 }
 
-/**
- * Renders loading / error / empty / content for an RTK Query result.
- */
 export function QueryState({ query, loading, empty, isEmpty, errorTitle, children }) {
   if (query.isLoading) return loading ?? <LoadingState />;
   if (query.isError) return <ErrorState title={errorTitle} description={query.error?.message} onRetry={query.refetch} />;

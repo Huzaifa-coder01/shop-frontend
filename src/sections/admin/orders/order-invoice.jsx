@@ -13,9 +13,6 @@ import { fPKR } from 'src/utils/currency';
 import { BRAND, PAYMENT_METHODS, SHIPPING_METHODS } from 'src/utils/constants';
 import { fShopDate } from 'src/utils/formatters';
 
-// ----------------------------------------------------------------------
-// Print-only invoice. Rendered into <body> and shown only by window.print().
-
 const printStyles = (
   <GlobalStyles
     styles={{

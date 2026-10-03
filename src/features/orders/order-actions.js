@@ -1,7 +1,3 @@
-// ----------------------------------------------------------------------
-// Allowed status transitions and the admin action that performs each one.
-// ----------------------------------------------------------------------
-
 export const ORDER_ACTIONS = {
   confirm: { label: 'Confirm Order', status: 'Processing', icon: 'solar:check-read-bold', color: 'primary' },
   process: { label: 'Mark Processing', status: 'Processing', icon: 'solar:box-bold', color: 'info' },

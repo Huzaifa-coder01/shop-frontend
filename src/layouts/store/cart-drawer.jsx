@@ -21,8 +21,6 @@ import { CartItem } from 'src/components/shop/ecommerce';
 import { useCart } from 'src/features/cart/use-cart';
 import { closeCartDrawer, selectCartDrawerOpen } from 'src/store/slices/cart-slice';
 
-// ----------------------------------------------------------------------
-
 function CartDrawerContent({ onClose }) {
   const cart = useCart();
   const { totals } = cart;

@@ -5,8 +5,6 @@ import Chip from '@mui/material/Chip';
 import { chipProps, FiltersBlock, FiltersResult } from 'src/components/filters-result';
 import { fDate } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function UserTableFiltersResult({
   filters,
   totalResults,

@@ -14,8 +14,6 @@ import { varHover } from 'src/components/animate';
 import { Scrollbar } from 'src/components/scrollbar';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function ContactsPopover({ data = [], sx, ...other }) {
   const popover = usePopover();
 
@@ -34,7 +32,6 @@ export function ContactsPopover({ data = [], sx, ...other }) {
         {...other}
       >
         <SvgIcon>
-          {/* https://icon-sets.iconify.design/solar/users-group-rounded-bold-duotone/  */}
           <circle cx="15" cy="6" r="3" fill="currentColor" opacity="0.4" />
           <ellipse cx="16" cy="17" fill="currentColor" opacity="0.4" rx="5" ry="3" />
           <circle cx="9.001" cy="6" r="4" fill="currentColor" />

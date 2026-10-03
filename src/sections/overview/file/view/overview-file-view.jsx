@@ -25,11 +25,7 @@ import { FileStorageOverview } from '../../../file-manager/file-storage-overview
 import { FileManagerFolderItem } from '../../../file-manager/file-manager-folder-item';
 import { FileManagerNewFolderDialog } from '../../../file-manager/file-manager-new-folder-dialog';
 
-// ----------------------------------------------------------------------
-
 const GB = 1000000000 * 24;
-
-// ----------------------------------------------------------------------
 
 export function OverviewFileView() {
   const [folderName, setFolderName] = useState('');

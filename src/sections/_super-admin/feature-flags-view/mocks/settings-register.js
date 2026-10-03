@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------------
-// THE REGISTER
-//
-// One row per setting, whatever kind it is. Each adapter maps its source
-// record onto the shared shape the table and the detail modal read, and
-// keeps `raw` so the modal can show the type-specific detail without
-// every type needing its own column.
-// ----------------------------------------------------------------------
-
 import { rolloutLabel } from '../feature-flags-config';
 import {
   getBranding,
@@ -22,11 +13,8 @@ import {
   toggleMaintenance,
 } from './mock-data';
 
-// ----------------------------------------------------------------------
-
 const row = (fields) => ({ scope: 'Global', version: null, value: '—', action: null, ...fields });
 
-// --- 1, 2. feature flags and staged rollout ---
 function flagRows() {
   return getFlags().map((flag) => {
     const staged = flag.rollout > 0 && flag.rollout < 100;
@@ -50,7 +38,6 @@ function flagRows() {
   });
 }
 
-// --- 3. kill switches ---
 function killSwitchRows() {
   return getKillSwitches().map((item) =>
     row({
@@ -72,7 +59,6 @@ function killSwitchRows() {
   );
 }
 
-// --- 4. branding ---
 function brandingRows() {
   return getBranding().map((item) =>
     row({
@@ -92,7 +78,6 @@ function brandingRows() {
   );
 }
 
-// --- 5-8. localization ---
 function localizationRows() {
   return getLocalization().map((item) =>
     row({
@@ -112,7 +97,6 @@ function localizationRows() {
   );
 }
 
-// --- 9, 10, 15. legal documents, cancellation policies, version history ---
 function legalRows() {
   return getLegalDocuments().map((document) => {
     const draft = document.state === 'Draft';
@@ -136,10 +120,8 @@ function legalRows() {
   });
 }
 
-// --- 11, 12, 14. platform controls ---
 function platformRows() {
   return getPlatformControls().map((control) => {
-    // Maintenance mode being on is a live outage, not a healthy state
     const maintenanceOn = control.id === 'PLT-01' && control.enabled;
     const isStaging = control.id === 'PLT-03' && control.detail.environment !== 'Production';
 
@@ -161,7 +143,6 @@ function platformRows() {
   });
 }
 
-// --- 13, 16, 17, 18. enforced standards ---
 function standardRows() {
   return getStandards().map((standard) =>
     row({
@@ -184,11 +165,6 @@ function standardRows() {
 export function getSettings() {
   return [...flagRows(), ...killSwitchRows(), ...brandingRows(), ...localizationRows(), ...legalRows(), ...platformRows(), ...standardRows()];
 }
-
-// ----------------------------------------------------------------------
-// One entry point for the row action, so neither the list nor the modal
-// needs to know which group a record came from.
-// ----------------------------------------------------------------------
 
 export function runSettingAction(item, actor = 'Super Admin') {
   if (item.action === 'kill') {

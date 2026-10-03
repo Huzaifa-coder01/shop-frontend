@@ -19,12 +19,6 @@ import { Iconify } from 'src/components/iconify';
 import { ZONE_TYPES, ZONE_TYPE_MAP } from '../../cities-view/cities-config';
 import { ZoneMap } from '../../cities-view/components/zone-map';
 
-// ----------------------------------------------------------------------
-// There is no drawable basemap in this project, so a fence is composed
-// from a size and a position on the city canvas. The result is a real
-// polygon in the same shape a map editor would produce.
-// ----------------------------------------------------------------------
-
 const SIZES = [
   { value: 'small', label: 'Small', half: 12 },
   { value: 'medium', label: 'Medium', half: 20 },
@@ -60,8 +54,6 @@ export function buildPolygon(size, row, col) {
 }
 
 const EMPTY_ZONE = { name: '', type: 'operating', status: 'Active', driverCoverage: 60, notes: '', size: 'medium', row: 1, col: 1 };
-
-// ----------------------------------------------------------------------
 
 export function CityZoneDialog({ open, currentZone, otherZones = [], onClose, onSave }) {
   const isEdit = Boolean(currentZone);

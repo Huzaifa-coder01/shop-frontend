@@ -9,8 +9,6 @@ import { varContainer, MotionViewport } from 'src/components/animate';
 
 import { getVariant } from '../get-variant';
 
-// ----------------------------------------------------------------------
-
 export function ContainerView({ selectVariant, sx, ...other }) {
   const scrollRef = useRef(null);
 

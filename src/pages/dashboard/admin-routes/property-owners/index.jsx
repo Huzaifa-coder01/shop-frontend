@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { PropertyOwnersListView } from 'src/sections/_active/property-owners-view/property-owners-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Property Owners - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { OverviewBankingView } from 'src/sections/overview/banking/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Dashboard - ${CONFIG.site.name}` };
 
 export default function Page() {

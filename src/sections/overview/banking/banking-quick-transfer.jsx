@@ -24,15 +24,11 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 import { Iconify } from 'src/components/iconify';
 import { Carousel, useCarousel, CarouselArrowFloatButtons } from 'src/components/carousel';
 
-// ----------------------------------------------------------------------
-
 const STEP = 50;
 
 const MIN_AMOUNT = 0;
 
 const MAX_AMOUNT = 1000;
-
-// ----------------------------------------------------------------------
 
 export function BankingQuickTransfer({ title, subheader, list, sx, ...other }) {
   const theme = useTheme();

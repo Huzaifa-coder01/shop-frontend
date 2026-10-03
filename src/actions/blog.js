@@ -3,15 +3,11 @@ import { useMemo } from 'react';
 
 import { fetcher, endpoints } from 'src/utils/axios';
 
-// ----------------------------------------------------------------------
-
 const swrOptions = {
   revalidateIfStale: false,
   revalidateOnFocus: false,
   revalidateOnReconnect: false,
 };
-
-// ----------------------------------------------------------------------
 
 export function useGetPosts() {
   const url = endpoints.post.list;
@@ -32,8 +28,6 @@ export function useGetPosts() {
   return memoizedValue;
 }
 
-// ----------------------------------------------------------------------
-
 export function useGetPost(title) {
   const url = title ? [endpoints.post.details, { params: { title } }] : '';
 
@@ -51,8 +45,6 @@ export function useGetPost(title) {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useGetLatestPosts(title) {
   const url = title ? [endpoints.post.latest, { params: { title } }] : '';
@@ -72,8 +64,6 @@ export function useGetLatestPosts(title) {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useSearchPosts(query) {
   const url = query ? [endpoints.post.search, { params: { query } }] : '';

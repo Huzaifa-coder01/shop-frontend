@@ -13,8 +13,6 @@ import { Iconify } from 'src/components/iconify';
 import { SvgColor } from 'src/components/svg-color';
 import { NavBasicMobile, NavBasicDesktop } from 'src/components/nav-basic';
 
-// ----------------------------------------------------------------------
-
 export function NavBasic() {
   const mobileOpen = useBoolean();
 
@@ -48,8 +46,6 @@ export function NavBasic() {
               icon: {},
               texts: {},
               title: {
-                // typography: 'subtitle1',
-                // fontFamily: (theme) => theme.typography.fontSecondaryFamily,
               },
               caption: {},
               arrow: {},
@@ -87,8 +83,6 @@ export function NavBasic() {
               icon: {},
               texts: {},
               title: {
-                // typography: 'subtitle1',
-                // fontFamily: (theme) => theme.typography.fontSecondaryFamily,
               },
               caption: {},
               info: {},
@@ -110,8 +104,6 @@ export function NavBasic() {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export const NAV_ITEMS = [
   {

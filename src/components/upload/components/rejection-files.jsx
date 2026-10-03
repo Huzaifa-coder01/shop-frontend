@@ -8,8 +8,6 @@ import { varAlpha } from 'src/theme/styles';
 
 import { fileData } from '../../file-thumbnail';
 
-// ----------------------------------------------------------------------
-
 export function RejectionFiles({ files }) {
   if (!files.length) {
     return null;

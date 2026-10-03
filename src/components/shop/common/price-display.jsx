@@ -5,8 +5,6 @@ import { fPKR, discountPercent } from 'src/utils/currency';
 
 import { VisuallyHidden } from './visually-hidden';
 
-// ----------------------------------------------------------------------
-
 const SIZES = {
   small: { price: 'subtitle2', old: 'caption' },
   medium: { price: 'subtitle1', old: 'body2' },

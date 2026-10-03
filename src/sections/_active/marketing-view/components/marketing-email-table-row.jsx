@@ -14,8 +14,6 @@ import { fDisplayDateTime } from 'src/utils/format-time';
 
 import { CAMPAIGN_STATUS_COLOR } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 export const MarketingEmailTableRow = memo(({ row, serialNumber, onEditRow, onSendRow, onCancelRow, onDeleteRow }) => {
   const openRate = row.delivered ? (row.opened / row.delivered) * 100 : 0;
   const clickRate = row.delivered ? (row.clicked / row.delivered) * 100 : 0;

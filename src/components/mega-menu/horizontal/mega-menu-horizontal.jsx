@@ -6,8 +6,6 @@ import { NavUl } from '../../nav-section';
 import { megaMenuClasses } from '../classes';
 import { megaMenuCssVars } from '../css-vars';
 
-// ----------------------------------------------------------------------
-
 export function MegaMenuHorizontal({
   sx,
   data,

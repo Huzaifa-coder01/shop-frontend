@@ -16,8 +16,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { useMockedUser } from 'src/auth/hooks';
 import { RoleBasedGuard } from 'src/auth/guard';
 
-// ----------------------------------------------------------------------
-
 export function PermissionDeniedView() {
   const [role, setRole] = useState('admin');
 
@@ -72,5 +70,4 @@ export function PermissionDeniedView() {
     </DashboardContent>
   );
 }
-
 

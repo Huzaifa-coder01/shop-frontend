@@ -15,8 +15,6 @@ import { CheckoutDelivery } from './checkout-delivery';
 import { CheckoutBillingInfo } from './checkout-billing-info';
 import { CheckoutPaymentMethods } from './checkout-payment-methods';
 
-// ----------------------------------------------------------------------
-
 const DELIVERY_OPTIONS = [
   { value: 0, label: 'Free', description: '5-7 days delivery' },
   { value: 10, label: 'Standard', description: '3-5 days delivery' },
@@ -43,15 +41,10 @@ const CARDS_OPTIONS = [
   { value: 'MasterCard', label: '**** **** **** 4545 - Cole Armstrong' },
 ];
 
-// ----------------------------------------------------------------------
-
 export const PaymentSchema = zod.object({
   payment: zod.string().min(1, { message: 'Payment is required!' }),
-  // Not required
   delivery: zod.number(),
 });
-
-// ----------------------------------------------------------------------
 
 export function CheckoutPayment() {
   const checkout = useCheckoutContext();

@@ -7,8 +7,6 @@ import { stylesMode } from 'src/theme/styles';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerActionSelected({
   action,
   selected,

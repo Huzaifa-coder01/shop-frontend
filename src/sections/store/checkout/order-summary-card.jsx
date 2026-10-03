@@ -9,9 +9,6 @@ import { PAYMENT_METHODS, SHIPPING_METHODS } from 'src/utils/constants';
 
 import { StatusChip } from 'src/components/shop/common';
 
-// ----------------------------------------------------------------------
-// Read-only order details shown to customers (confirmation & tracking).
-
 const Row = ({ label, value, strong }) => (
   <Stack direction="row" justifyContent="space-between" spacing={2}>
     <Typography variant={strong ? 'subtitle1' : 'body2'} sx={{ color: strong ? 'text.primary' : 'text.secondary' }}>

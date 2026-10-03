@@ -10,8 +10,6 @@ import ListItemText from '@mui/material/ListItemText';
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
-// ----------------------------------------------------------------------
-
 export function BankingContacts({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>

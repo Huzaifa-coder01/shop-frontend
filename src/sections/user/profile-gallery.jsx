@@ -13,8 +13,6 @@ import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 import { Lightbox, useLightBox } from 'src/components/lightbox';
 
-// ----------------------------------------------------------------------
-
 export function ProfileGallery({ gallery }) {
   const theme = useTheme();
 

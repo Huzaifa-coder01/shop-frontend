@@ -14,8 +14,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { PaymentNewCardDialog } from './payment-new-card-dialog';
 
-// ----------------------------------------------------------------------
-
 const PAYMENT_OPTIONS = [
   { value: 'paypal', label: 'Paypal' },
   { value: 'credit', label: 'Credit / Debit card' },
@@ -26,8 +24,6 @@ const CARD_OPTIONS = [
   { value: 'visa2', label: '**** **** **** 2424 - Shawn Stokes' },
   { value: 'mastercard', label: '**** **** **** 4545 - Cole Armstrong' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function PaymentMethods() {
   const newCard = useBoolean();

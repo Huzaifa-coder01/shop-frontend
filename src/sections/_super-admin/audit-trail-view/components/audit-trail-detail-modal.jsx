@@ -28,11 +28,6 @@ function SectionCard({ title, children }) {
   );
 }
 
-// ----------------------------------------------------------------------
-// Read-only — an audit log entry is immutable per the SRS glossary, so
-// unlike the other modules' detail modals, this one has no action buttons.
-// ----------------------------------------------------------------------
-
 export function AuditTrailDetailModal({ log, open, onClose }) {
   if (!log) return null;
 

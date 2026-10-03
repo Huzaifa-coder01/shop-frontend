@@ -23,8 +23,6 @@ import { AppCurrentDownload } from '../app-current-download';
 import { AppTopInstalledCountries } from '../app-top-installed-countries';
 import { Typography } from '@mui/material';
 
-// ----------------------------------------------------------------------
-
 export function OverviewAppView() {
   const { user } = useMockedUser();
 
@@ -47,22 +45,6 @@ export function OverviewAppView() {
       </Typography>
 
       <Grid container spacing={3}>
-        {/* <Grid xs={12} md={8}>
-          <AppWelcome
-            title={`Welcome back 👋 \n ${user?.displayName}`}
-            description="If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything."
-            img={<SeoIllustration hideBackground />}
-            action={
-              <Button variant="contained" color="primary">
-                Go now
-              </Button>
-            }
-          />
-        </Grid>
-
-        <Grid xs={12} md={4}>
-          <AppFeatured list={_appFeatured} />
-        </Grid> */}
 
         <Grid xs={12} md={4}>
           <AppWidgetSummary

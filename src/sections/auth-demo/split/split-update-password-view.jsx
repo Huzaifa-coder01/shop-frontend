@@ -40,8 +40,6 @@ export const UpdatePasswordSchema = zod
     path: ['confirmPassword'],
   });
 
-// ----------------------------------------------------------------------
-
 export function SplitUpdatePasswordView() {
   const password = useBoolean();
 

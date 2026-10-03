@@ -17,11 +17,7 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { SearchNotFound } from 'src/components/search-not-found';
 
-// ----------------------------------------------------------------------
-
 const ITEM_HEIGHT = 64;
-
-// ----------------------------------------------------------------------
 
 export function KanbanContactsDialog({ assignee = [], open, onClose }) {
   const [searchContact, setSearchContact] = useState('');

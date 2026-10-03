@@ -10,8 +10,6 @@ import { FlagIcon, iconifyClasses } from 'src/components/iconify';
 
 import { getCountry, displayValueByCountryCode } from './utils';
 
-// ----------------------------------------------------------------------
-
 export function CountrySelect({
   id,
   label,

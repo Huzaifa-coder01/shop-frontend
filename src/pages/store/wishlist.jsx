@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { WishlistView } from 'src/sections/store/wishlist';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `My Wishlist - ${CONFIG.site.name}` };
 
 export default function Page() {

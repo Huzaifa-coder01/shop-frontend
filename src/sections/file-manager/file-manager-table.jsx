@@ -18,8 +18,6 @@ import {
 
 import { FileManagerTableRow } from './file-manager-table-row';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Name' },
   { id: 'size', label: 'Size', width: 120 },
@@ -34,8 +32,6 @@ const TABLE_HEAD = [
   { id: '', width: 88 },
 ];
 
-// ----------------------------------------------------------------------
-
 export function FileManagerTable({ table, notFound, onDeleteRow, dataFiltered, onOpenConfirm }) {
   const theme = useTheme();
 
@@ -45,11 +41,9 @@ export function FileManagerTable({ table, notFound, onDeleteRow, dataFiltered, o
     order,
     orderBy,
     rowsPerPage,
-    //
     selected,
     onSelectRow,
     onSelectAllRows,
-    //
     onSort,
     onChangeDense,
     onChangePage,

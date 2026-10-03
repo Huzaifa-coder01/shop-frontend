@@ -1,10 +1,6 @@
-// ----------------------------------------------------------------------
-
 export const _id = [...Array(40)].map(
   (_, index) => `e99f09a7-dd88-49d5-b1c8-1daf80c2d7b${index + 1}`
 );
-
-// ----------------------------------------------------------------------
 
 export const _booleans = [
   true,
@@ -32,8 +28,6 @@ export const _booleans = [
   false,
   true,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _prices = [
   83.74, 97.14, 68.71, 85.21, 52.17, 25.18, 43.84, 60.98, 98.42, 53.37, 72.75, 56.61, 64.55, 77.32,
@@ -95,8 +89,6 @@ export const _fullAddress = [
   `4373 Emelia Valley Suite 596 - Columbia, NM / 42586`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _emails = [
   `nannie.abernathy70@yahoo.com`,
   `ashlynn.ohara62@gmail.com`,
@@ -123,8 +115,6 @@ export const _emails = [
   `genevieve.powlowski@hotmail.com`,
   `louie.kuphal39@gmail.com`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _fullNames = [
   `Jayvion Simon`,
@@ -207,8 +197,6 @@ export const _lastNames = [
   `Parisian`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _phoneNumbers = [
   '+1 202-555-0143',
   '+1 416-555-0198',
@@ -251,8 +239,6 @@ export const _phoneNumbers = [
   '+358 9 123 4567',
   '+48 22 123 45 67',
 ];
-
-// ----------------------------------------------------------------------
 
 export const _countryNames = [
   'United States',
@@ -297,8 +283,6 @@ export const _countryNames = [
   'Poland',
 ];
 
-// ----------------------------------------------------------------------
-
 export const _roles = [
   `CEO`,
   `CTO`,
@@ -325,8 +309,6 @@ export const _roles = [
   `Legal Counsel`,
   `Training Coordinator`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _postTitles = [
   `The Future of Renewable Energy: Innovations and Challenges Ahead`,
@@ -355,8 +337,6 @@ export const _postTitles = [
   `The Intersection of Art and Technology: Digital Art in the 21st Century`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _productNames = [
   `Urban Explorer Sneakers`,
   `Classic Leather Loafers`,
@@ -383,8 +363,6 @@ export const _productNames = [
   `Modern Skate Shoes`,
   `Comfortable Walking Shoes`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _tourNames = [
   `Majestic Mountain Adventures`,
@@ -413,8 +391,6 @@ export const _tourNames = [
   `Caribbean Sun and Fun`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _jobTitles = [
   `Software Engineer`,
   `Marketing Manager`,
@@ -441,8 +417,6 @@ export const _jobTitles = [
   `IT Support Specialist`,
   `Environmental Consultant`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _companyNames = [
   `Lueilwitz and Sons`,
@@ -471,8 +445,6 @@ export const _companyNames = [
   `Tremblay LLC`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _tags = [
   `Technology`,
   `Health and Wellness`,
@@ -499,8 +471,6 @@ export const _tags = [
   `Photography`,
   `Music`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _taskNames = [
   `Prepare Monthly Financial Report`,
@@ -529,8 +499,6 @@ export const _taskNames = [
   `Optimize SEO Strategies`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _courseNames = [
   `Introduction to Python Programming`,
   `Digital Marketing Fundamentals`,
@@ -557,8 +525,6 @@ export const _courseNames = [
   `Web Development Bootcamp`,
   `Photography Masterclass`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _fileNames = [
   'cover-2.jpg',
@@ -614,8 +580,6 @@ export const _eventNames = [
   `Wedding Expo`,
 ];
 
-// ----------------------------------------------------------------------
-
 export const _sentences = [
   `The sun slowly set over the horizon, painting the sky in vibrant hues of orange and pink.`,
   `She eagerly opened the gift, her eyes sparkling with excitement.`,
@@ -642,8 +606,6 @@ export const _sentences = [
   `The artist dipped the brush into vibrant paint, bringing the canvas to life with bold strokes and vivid colors.`,
   `The laughter of children echoed through the playground, filling the atmosphere with pure joy.`,
 ];
-
-// ----------------------------------------------------------------------
 
 export const _descriptions = [
   `Occaecati est et illo quibusdam accusamus qui. Incidunt aut et molestiae ut facere aut. Est quidem iusto praesentium excepturi harum nihil tenetur facilis. Ut omnis voluptates nihil accusantium doloribus eaque debitis.`,

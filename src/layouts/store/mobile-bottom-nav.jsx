@@ -14,8 +14,6 @@ import { Iconify } from 'src/components/iconify';
 import { selectWishlistIds } from 'src/store/slices/wishlist-slice';
 import { openCartDrawer, selectCartCount } from 'src/store/slices/cart-slice';
 
-// ----------------------------------------------------------------------
-
 export const MOBILE_BOTTOM_NAV_HEIGHT = 64;
 
 const actionSx = { minWidth: 0, px: 0.5, '& .MuiBottomNavigationAction-label': { fontSize: 11, mt: 0.25 } };

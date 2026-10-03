@@ -1,12 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock reconciliation runs. Each row is one pass of a gateway's settlement
-// records against the platform ledger for a period: what the gateway says
-// it moved, what the ledger recorded, and the difference between them.
-//
-// RUN REC-0912 is deliberately the same £640 variance the Commission
-// Master module reports on its Gateways tab, so the two modules agree.
-// ----------------------------------------------------------------------
-
 export const RECONCILIATION_DUMMY_DATA = [
   {
     id: 'REC-0914',

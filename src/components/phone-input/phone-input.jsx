@@ -7,8 +7,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { getCountryCode } from './utils';
 import { CountryListPopover } from './list';
 
-// ----------------------------------------------------------------------
-
 export const PhoneInput = forwardRef(
   ({ value, onChange, placeholder, country: inputCountryCode, disableSelect, ...other }, ref) => {
     const defaultCountryCode = getCountryCode(value, inputCountryCode);
@@ -42,7 +40,5 @@ export const PhoneInput = forwardRef(
     );
   }
 );
-
-// ----------------------------------------------------------------------
 
 const CustomInput = forwardRef(({ ...props }, ref) => <TextField inputRef={ref} {...props} />);

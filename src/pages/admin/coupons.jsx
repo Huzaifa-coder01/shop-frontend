@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CouponsView } from 'src/sections/admin/coupons';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Coupons & Offers | Admin - ${CONFIG.site.name}` };
 
 export default function Page() {

@@ -13,8 +13,6 @@ import { fCurrency, fNumber } from 'src/utils/format-number';
 
 import { REFERRAL_STATUS_COLOR, REFERRAL_TRIGGER_OPTIONS } from '../marketing-config';
 
-// ----------------------------------------------------------------------
-
 function formatReward(rewardType, value) {
   if (rewardType === 'Percentage Discount') return `${value}%`;
   return fCurrency(value);

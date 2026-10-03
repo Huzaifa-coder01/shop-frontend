@@ -28,8 +28,6 @@ import { CART_MAX_QUANTITY } from 'src/store/slices/cart-slice';
 import { MOBILE_BOTTOM_NAV_HEIGHT } from 'src/layouts/store/mobile-bottom-nav';
 import { isOnSale, getStockLabel } from 'src/features/products/product-utils';
 
-// ----------------------------------------------------------------------
-
 const PERKS = [
   { icon: 'solar:delivery-bold-duotone', text: 'Nationwide delivery in 3–5 working days' },
   { icon: 'solar:hand-money-bold-duotone', text: 'Cash on Delivery available' },
@@ -45,7 +43,6 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
   const soldOut = product.stock <= 0;
   const maxQuantity = Math.max(1, Math.min(CART_MAX_QUANTITY, product.stock));
 
-  // Show a sticky purchase bar on mobile once the main buttons scroll out of view
   const actionsRef = useRef(null);
   const [actionsVisible, setActionsVisible] = useState(true);
   useEffect(() => {

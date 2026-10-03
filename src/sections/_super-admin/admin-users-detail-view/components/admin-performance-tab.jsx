@@ -14,15 +14,11 @@ import { AppPerformanceTable } from 'src/sections/overview/app/app-performance-t
 import { AppKpiCard } from 'src/sections/overview/app/app-kpi-card';
 import { DEPARTMENT_MAP, formatResponseTime, trend } from '../../admin-users-view/admin-users-config';
 
-// ----------------------------------------------------------------------
-
 const LEADERBOARD_COLUMNS = [
   { id: 'approvals', label: 'Approvals', align: 'right', format: 'number' },
   { id: 'tickets', label: 'Tickets', align: 'right', format: 'number' },
   { id: 'response', label: 'Avg response', align: 'right', render: (row) => (row.response ? formatResponseTime(row.response) : '—') },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AdminPerformanceTab({ admin, peers, roleById }) {
   const theme = useTheme();

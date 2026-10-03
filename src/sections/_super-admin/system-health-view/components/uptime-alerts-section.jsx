@@ -26,8 +26,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { ALERT_CHANNELS, ALERT_METRIC_MAP, ALERT_STATUS_COLOR, SEVERITY_COLOR, SLO, downtimeMinutes, fUptime, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { UPTIME_SERIES, acknowledgeAlert, getAlertRules, getAlerts, resolveAlert, toggleAlertRule } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const ALERT_HEAD = [
   { id: 'rule', label: 'Alert', minWidth: 240 },
   { id: 'service', label: 'Service', minWidth: 180 },
@@ -47,8 +45,6 @@ const RULE_HEAD = [
   { id: 'last', label: 'Last fired', minWidth: 130 },
   { id: 'enabled', label: 'Enabled', align: 'right', minWidth: 100 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function UptimeAlertsSection() {
   const theme = useTheme();

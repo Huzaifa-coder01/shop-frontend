@@ -7,8 +7,6 @@ import { fData } from 'src/utils/format-number';
 
 import { Chart, useChart } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function FileStorageOverview({ data, total, chart, ...other }) {
   const theme = useTheme();
 

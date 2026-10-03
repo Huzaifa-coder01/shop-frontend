@@ -1,7 +1,6 @@
 export function handleApiError(error) {
   if (!error) return 'Unknown error occurred.';
   if (error.status === 401) {
-    // Optionally redirect to login or show a message
     return 'Unauthorized. Please login again.';
   }
   if (error.status === 404) {

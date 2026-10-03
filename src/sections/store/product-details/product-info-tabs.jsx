@@ -15,8 +15,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { ProductReviews } from './product-reviews';
 
-// ----------------------------------------------------------------------
-
 function BulletList({ items, icon = 'solar:check-circle-bold' }) {
   return (
     <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
@@ -98,7 +96,6 @@ export const ProductInfoTabs = forwardRef(({ product, reviews, shipping, tab, on
 
   return (
     <Box ref={ref} sx={{ scrollMarginTop: 180 }}>
-      {/* Desktop / tablet: tabs */}
       <Box sx={{ display: { xs: 'none', md: 'block' } }}>
         <Tabs
           value={tab}
@@ -118,7 +115,6 @@ export const ProductInfoTabs = forwardRef(({ product, reviews, shipping, tab, on
         ))}
       </Box>
 
-      {/* Mobile: accordions */}
       <Box sx={{ display: { md: 'none' } }}>
         {panels.map((panel) => (
           <Accordion key={panel.value} expanded={tab === panel.value} onChange={(_, expanded) => onTabChange(expanded ? panel.value : false)} disableGutters>

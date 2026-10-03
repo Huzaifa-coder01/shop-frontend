@@ -1,8 +1,5 @@
 import Box from '@mui/material/Box';
 
-// ----------------------------------------------------------------------
-// Text for screen readers only.
-
 export const visuallyHiddenSx = {
   border: 0,
   margin: -1,

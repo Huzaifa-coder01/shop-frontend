@@ -9,8 +9,6 @@ const rootNode = {
 
 const group = { product: 'product design', development: 'development', marketing: 'marketing' };
 
-// ----------------------------------------------------------------------
-
 export const SIMPLE_DATA = {
   ...rootNode,
   children: [
@@ -86,8 +84,6 @@ export const SIMPLE_DATA = {
     },
   ],
 };
-
-// ----------------------------------------------------------------------
 
 export const GROUP_DATA = {
   ...rootNode,

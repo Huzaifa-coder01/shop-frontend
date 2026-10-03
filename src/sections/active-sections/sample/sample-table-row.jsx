@@ -16,8 +16,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { UserQuickEditForm } from 'src/sections/user/user-quick-edit-form';
 import { fDate, formatStr } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function DevicesTableRow({ row, selected, onEditRow, counter, onSelectRow, onDeleteRow }) {
   const confirm = useBoolean();
 
@@ -69,9 +67,6 @@ export function DevicesTableRow({ row, selected, onEditRow, counter, onSelectRow
               </IconButton>
             </Tooltip>
 
-            {/* <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
           </Stack>
         </TableCell>
       </TableRow>
@@ -123,66 +118,3 @@ export function DevicesTableRow({ row, selected, onEditRow, counter, onSelectRow
   );
 }
 
-
-// import TableRow from '@mui/material/TableRow';
-// import TableCell from '@mui/material/TableCell';
-// import { fDate, formatStr } from 'src/utils/format-time';
-// import { Label } from 'src/components/label';
-// import { IconButton, Stack, Tooltip } from '@mui/material';
-// import { Iconify } from 'src/components/iconify';
-
-// // ----------------------------------------------------------------------
-
-// export function DevicesTableRow({ row, counter, index, selected, onSelectRow, onViewRow, onEditRow, onDeleteRow }) {
-
-//   return (
-
-//     <TableRow hover selected={selected}>
-//       <TableCell sx={{ whiteSpace: 'nowrap' }}>{row?.name || ''}</TableCell>
-
-//       <TableCell sx={{ whiteSpace: 'nowrap' }}>Rs. {row?.balance || ''}</TableCell>
-
-//       <TableCell sx={{ whiteSpace: 'nowrap' }}>{fDate(row?.createdAt, formatStr.paramCase.date)}</TableCell>
-
-//       <TableCell>
-//         <Label
-//           variant="soft"
-//           color={
-//             (row.status === 'active' && 'success') ||
-//             (row.status === 'inactive' && 'error') ||
-//             'default'
-//           }
-//         >
-//           {row.status}
-//         </Label>
-//       </TableCell>
-
-//       <TableCell>
-//         <Stack direction="row" alignItems="center">
-//           <Tooltip title="Quick Edit" placement="top" arrow>
-//             <IconButton
-//               color={quickEdit.value ? 'inherit' : 'default'}
-//               onClick={quickEdit.onTrue}
-//             >
-//               <Iconify icon="solar:pen-bold" />
-//             </IconButton>
-//           </Tooltip>
-
-//           <Tooltip title="Quick Edit" placement="top" arrow>
-//             <IconButton
-//               color='error'
-//               onClick={confirm.onTrue}
-//             >
-//               <Iconify icon="solar:trash-bin-trash-bold" />
-//             </IconButton>
-//           </Tooltip>
-
-//           {/* <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-//                     <Iconify icon="eva:more-vertical-fill" />
-//                   </IconButton> */}
-//         </Stack>
-//       </TableCell>
-//     </TableRow>
-
-//   );
-// }

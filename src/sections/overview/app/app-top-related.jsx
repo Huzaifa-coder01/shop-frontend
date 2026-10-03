@@ -17,15 +17,11 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 import { CustomTabs } from 'src/components/custom-tabs';
 
-// ----------------------------------------------------------------------
-
 const TABS = [
   { value: '7days', label: 'Top 7 days' },
   { value: '30days', label: 'Top 30 days' },
   { value: 'all', label: 'All times' },
 ];
-
-// ----------------------------------------------------------------------
 
 export function AppTopRelated({ title, subheader, list, ...other }) {
   const tabs = useTabs('7days');

@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { CourseWidgetSummary } from 'src/sections/overview/course/course-widget-summary';
 
-// ----------------------------------------------------------------------
-
 export function CurrencyStatsCards({ totalCurrencies, enabledCurrencies, defaultCurrencyCode }) {
   return (
     <Box

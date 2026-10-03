@@ -8,8 +8,6 @@ import { AuthContext } from '../auth-context';
 import { setSession, isValidToken } from './utils';
 import { JWT_STORAGE_KEY } from './constant';
 
-// ----------------------------------------------------------------------
-
 export function AuthProvider({ children }) {
   const { state, setState } = useSetState({ user: null, loading: true });
 
@@ -37,8 +35,6 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     checkUserSession();
   }, [checkUserSession]);
-
-  // ----------------------------------------------------------------------
 
   const checkAuthenticated = state.user ? 'authenticated' : 'unauthenticated';
 

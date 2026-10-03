@@ -10,8 +10,6 @@ import { removeLastSlash } from 'src/routes/utils';
 
 import { NavLi, NavUl } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export function NavSubList({ data, slotProps, ...other }) {
   const pathname = usePathname();
 
@@ -46,8 +44,6 @@ export function NavSubList({ data, slotProps, ...other }) {
     </>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export const NavSubItem = forwardRef(({ title, path, active, slotProps }, ref) => (
   <NavLi key={title}>

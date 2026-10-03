@@ -29,8 +29,6 @@ import { TableHeadCustom, TableNoData, TableSelectedAction, useTable } from 'src
 import { JOB_STATUS_COLOR, QUEUE_STATUS_COLOR, canRetry, fCount, fDuration, fMs, getDrainEstimate, getQueueStatus, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { getJobs, getQueues, retryJob, retryJobs, toggleQueuePaused } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const QUEUE_HEAD = [
   { id: 'name', label: 'Queue', minWidth: 180 },
   { id: 'status', label: 'Status', minWidth: 130 },
@@ -93,8 +91,6 @@ function matchesFilters(job, state) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
 
 export function QueuesJobsSection() {
   const table = useTable({ defaultRowsPerPage: 25, defaultDense: true });

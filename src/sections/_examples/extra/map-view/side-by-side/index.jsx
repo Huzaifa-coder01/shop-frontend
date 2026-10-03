@@ -4,8 +4,6 @@ import { Map } from 'src/components/map';
 
 import { ControlPanel } from './control-panel';
 
-// ----------------------------------------------------------------------
-
 const LeftMapStyle = { position: 'absolute', width: '50%', height: '100%' };
 
 const RightMapStyle = {
@@ -14,8 +12,6 @@ const RightMapStyle = {
   width: '50%',
   height: '100%',
 };
-
-// ----------------------------------------------------------------------
 
 export function MapSideBySide({ ...other }) {
   const [viewState, setViewState] = useState({

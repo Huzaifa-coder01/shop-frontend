@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { ACTIVE_OPERATIONS } from './mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function AppOperationsMap() {
   return (
     <Card>

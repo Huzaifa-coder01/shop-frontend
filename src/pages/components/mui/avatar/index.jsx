@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { AvatarView } from 'src/sections/_examples/mui/avatar-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Avatar | MUI - ${CONFIG.site.name}` };
 
 export default function Page() {

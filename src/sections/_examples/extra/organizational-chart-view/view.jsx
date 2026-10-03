@@ -13,8 +13,6 @@ import { GROUP_DATA, SIMPLE_DATA } from './data';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function OrganizationalChartView() {
   const theme = useTheme();
 
@@ -42,15 +40,11 @@ export function OrganizationalChartView() {
                   <SimpleNode
                     sx={
                       {
-                        // ...
                       }
                     }
                     {...props}
                   />
                 )}
-                /* Or
-                 * nodeItem={SimpleNode}
-                 */
               />
             </Stack>
           </ComponentBlock>
@@ -64,15 +58,11 @@ export function OrganizationalChartView() {
                   <StandardNode
                     sx={
                       {
-                        // ...
                       }
                     }
                     {...props}
                   />
                 )}
-                /* Or
-                 * nodeItem={StandardNode}
-                 */
               />
             </Stack>
           </ComponentBlock>
@@ -86,15 +76,11 @@ export function OrganizationalChartView() {
                   <GroupNode
                     sx={
                       {
-                        // ...
                       }
                     }
                     {...props}
                   />
                 )}
-                /* Or
-                 * nodeItem={GroupNode}
-                 */
               />
             </Stack>
           </ComponentBlock>

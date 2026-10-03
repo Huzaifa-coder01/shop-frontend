@@ -12,8 +12,6 @@ import { useMockedUser } from 'src/auth/hooks';
 
 import { useMessage } from './hooks/use-message';
 
-// ----------------------------------------------------------------------
-
 export function ChatMessageItem({ message, participants, onOpenLightbox }) {
   const { user } = useMockedUser();
 

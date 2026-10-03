@@ -22,8 +22,6 @@ import { TableHeadCustom } from 'src/components/table';
 import { CRASH_FREE_FLOOR, RELEASE_CHANNEL_COLOR, fPct, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { RELEASES } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'app', label: 'App', minWidth: 220 },
   { id: 'version', label: 'Version', minWidth: 120 },
@@ -35,8 +33,6 @@ const TABLE_HEAD = [
   { id: 'notes', label: 'Notes', minWidth: 320 },
 ];
 
-// ----------------------------------------------------------------------
-
 export function ReleasesSection() {
   const summary = useMemo(() => {
     const production = RELEASES.filter((release) => release.channel === 'Production');
@@ -47,10 +43,8 @@ export function ReleasesSection() {
     return { apps: apps.size, production: production.length, beta: beta.length, unstable: unstable.length };
   }, []);
 
-  // Newest first, so the current shipping version of each app reads at the top
   const ordered = useMemo(() => [...RELEASES].sort((a, b) => new Date(b.releasedAt) - new Date(a.releasedAt)), []);
 
-  // What each app is currently shipping in production
   const currentByApp = useMemo(() => {
     const map = new Map();
 

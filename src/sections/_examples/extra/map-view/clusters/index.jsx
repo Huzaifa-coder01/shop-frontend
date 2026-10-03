@@ -5,8 +5,6 @@ import { Map } from 'src/components/map';
 
 import { clusterLayer, clusterCountLayer, unclusteredPointLayer } from './layers';
 
-// ----------------------------------------------------------------------
-
 export function MapClusters({ ...other }) {
   const mapRef = useRef(null);
 

@@ -8,8 +8,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function FileManagerPanel({
   sx,
   link,

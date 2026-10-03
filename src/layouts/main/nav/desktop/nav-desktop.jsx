@@ -4,8 +4,6 @@ import { NavUl } from 'src/components/nav-section';
 
 import { NavList } from './nav-desktop-list';
 
-// ----------------------------------------------------------------------
-
 export function NavDesktop({ data, sx }) {
   return (
     <Stack component="nav" sx={{ height: 1, ...sx }}>

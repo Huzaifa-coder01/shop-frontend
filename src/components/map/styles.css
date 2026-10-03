@@ -19,7 +19,6 @@
   .mapboxgl-ctrl-group button + button {
     border-top: solid 1px var(--palette-divider);
   }
-  /* popup */
   .mapboxgl-popup-content {
     padding: 8px;
     max-width: 180px;

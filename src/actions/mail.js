@@ -4,15 +4,11 @@ import { useMemo } from 'react';
 import { keyBy } from 'src/utils/helper';
 import { fetcher, endpoints } from 'src/utils/axios';
 
-// ----------------------------------------------------------------------
-
 const swrOptions = {
   revalidateIfStale: false,
   revalidateOnFocus: false,
   revalidateOnReconnect: false,
 };
-
-// ----------------------------------------------------------------------
 
 export function useGetLabels() {
   const url = endpoints.mail.labels;
@@ -32,8 +28,6 @@ export function useGetLabels() {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useGetMails(labelId) {
   const url = labelId ? [endpoints.mail.list, { params: { labelId } }] : '';
@@ -55,8 +49,6 @@ export function useGetMails(labelId) {
 
   return memoizedValue;
 }
-
-// ----------------------------------------------------------------------
 
 export function useGetMail(mailId) {
   const url = mailId ? [endpoints.mail.details, { params: { mailId } }] : '';

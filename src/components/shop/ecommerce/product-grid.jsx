@@ -3,8 +3,6 @@ import Box from '@mui/material/Box';
 import { ProductCard } from './product-card';
 import { EmptyState, ErrorState, ProductGridSkeleton } from '../common';
 
-// ----------------------------------------------------------------------
-
 const DEFAULT_COLUMNS = { xs: 2, sm: 3, md: 3, lg: 4 };
 
 export const gridColumnsSx = (columns) => ({

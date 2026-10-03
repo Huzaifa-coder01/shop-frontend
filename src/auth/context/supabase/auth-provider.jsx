@@ -3,8 +3,6 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { supabase } from './supabase';
 import { AuthContext } from '../auth-context';
 
-// ----------------------------------------------------------------------
-
 export function AuthProvider({ children }) {
   const [state, setState] = useState({ user: null, loading: true });
 

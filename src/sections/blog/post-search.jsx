@@ -13,8 +13,6 @@ import { useRouter } from 'src/routes/hooks';
 import { Iconify } from 'src/components/iconify';
 import { SearchNotFound } from 'src/components/search-not-found';
 
-// ----------------------------------------------------------------------
-
 export function PostSearch({ query, results, onSearch, hrefItem, loading }) {
   const router = useRouter();
 

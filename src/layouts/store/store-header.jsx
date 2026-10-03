@@ -31,8 +31,6 @@ import { SearchBar } from './search-bar';
 import { MainNavigation } from './main-navigation';
 import { MobileNavDrawer } from './mobile-nav-drawer';
 
-// ----------------------------------------------------------------------
-
 const ACCOUNT_LINKS = [
   { label: 'My Wishlist', href: paths.shop.wishlist, icon: 'solar:heart-linear' },
   { label: 'My Cart', href: paths.shop.cart, icon: 'solar:cart-large-2-linear' },

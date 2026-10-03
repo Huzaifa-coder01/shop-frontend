@@ -6,8 +6,6 @@ import IconButton from '@mui/material/IconButton';
 import { Iconify } from 'src/components/iconify';
 import { varHover } from 'src/components/animate';
 
-// ----------------------------------------------------------------------
-
 export function AnimateButton() {
   return (
     <>

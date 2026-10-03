@@ -10,8 +10,6 @@ import { fDate } from 'src/utils/format-time';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function ProductReviewItem({ review }) {
   const renderInfo = (
     <Stack

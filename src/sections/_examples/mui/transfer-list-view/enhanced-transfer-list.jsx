@@ -13,8 +13,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 function not(a, b) {
   return a.filter((value) => b.indexOf(value) === -1);
 }
@@ -26,8 +24,6 @@ function intersection(a, b) {
 function union(a, b) {
   return [...a, ...not(b, a)];
 }
-
-// ----------------------------------------------------------------------
 
 export function EnhancedTransferList() {
   const [checked, setChecked] = useState([]);

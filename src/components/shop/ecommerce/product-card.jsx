@@ -20,8 +20,6 @@ import { isLowStock, getProductBadge } from 'src/features/products/product-utils
 import { WishlistButton } from './wishlist-button';
 import { ProductMedia, PriceDisplay } from '../common';
 
-// ----------------------------------------------------------------------
-
 const BADGE_COLORS = {
   Sale: 'error',
   New: 'primary',

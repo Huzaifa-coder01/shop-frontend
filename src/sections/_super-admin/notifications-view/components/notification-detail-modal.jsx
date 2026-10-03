@@ -123,9 +123,6 @@ export function NotificationDetailModal({ template, open, onClose, onSendTest, o
           <Button size="small" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:pen-bold" />} onClick={onEdit}>
             Edit
           </Button>
-          {/* <Button size="small" variant="outlined" color="info" startIcon={<Iconify icon="solar:plain-bold" />} onClick={onSendTest}>
-            Send Test
-          </Button> */}
           {isActive && (
             <Button size="small" variant="outlined" color="success" startIcon={<Iconify icon="solar:megaphone-bold" />} onClick={onSendBroadcast}>
               Send Broadcast

@@ -6,8 +6,6 @@ import { Chips } from './chip';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 export function ChipView() {
   const DEMO = [
     { name: 'Filled', component: <Chips /> },

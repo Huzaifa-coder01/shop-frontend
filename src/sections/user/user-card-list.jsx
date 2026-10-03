@@ -5,8 +5,6 @@ import Pagination from '@mui/material/Pagination';
 
 import { UserCard } from './user-card';
 
-// ----------------------------------------------------------------------
-
 export function UserCardList({ users }) {
   const [page, setPage] = useState(1);
 

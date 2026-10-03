@@ -1,26 +1,10 @@
 import { format } from 'date-fns';
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow/Disputes/Compliance/Notifications: dense off,
-// sorting off.
-// ----------------------------------------------------------------------
 export const SHOW_DENSE_TOGGLE = false;
 export const DEFAULT_DENSE = false;
 export const ENABLE_SORTING = false;
 
-// ----------------------------------------------------------------------
-// Admins & Roles — internal staff who operate the New Insaf platform, distinct
-// from customers, owners and drivers. Access is role-based: every admin
-// has one role (a module × action permission matrix) plus optional
-// per-admin overrides that grant or revoke single permissions.
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-// Matches the Audit Log timestamp style exactly: "02/07/2026, 8.42 p.m."
-// (dot-separated am/pm, comma before the time, no leading zero on hour).
-// ----------------------------------------------------------------------
 export function formatAdminDateTime(date) {
   if (!date) return '—';
   const parsed = new Date(date);
@@ -41,10 +25,6 @@ export const formatLimit = (value) => (value > 0 ? fUsd(value) : 'No authority')
 
 export const formatResponseTime = (minutes) => (minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`);
 
-// ----------------------------------------------------------------------
-// DEPARTMENTS
-// ----------------------------------------------------------------------
-
 export const DEPARTMENTS = [
   { value: 'finance', label: 'Finance', color: 'success', icon: 'solar:wallet-money-bold' },
   { value: 'support', label: 'Support', color: 'info', icon: 'solar:headphones-round-sound-bold' },
@@ -55,13 +35,6 @@ export const DEPARTMENTS = [
 export const DEPARTMENT_MAP = Object.fromEntries(DEPARTMENTS.map((department) => [department.value, department]));
 
 export const DEPARTMENT_TAB_OPTIONS = [{ value: 'all', label: 'All Departments', color: 'default' }, ...DEPARTMENTS];
-
-// ----------------------------------------------------------------------
-// STATUS
-// ----------------------------------------------------------------------
-// "Expired" is never stored — it is derived from `accessExpiresAt`, so
-// temporary access switches off on its own the moment it lapses.
-// ----------------------------------------------------------------------
 
 export const STATUS_OPTIONS = [
   { value: 'all', label: 'All Statuses' },
@@ -94,17 +67,9 @@ export function getEffectiveStatus(admin, now = Date.now()) {
   return admin?.status;
 }
 
-// Kept for the legacy detail modal, which colours by role name
 export const ROLE_COLOR = {
   'Super Admin': 'info',
 };
-
-// ----------------------------------------------------------------------
-// PERMISSION MATRIX
-// ----------------------------------------------------------------------
-// A matrix is `{ [module]: [actions] }`. Modules mirror the sidebar;
-// actions are the same five verbs for every module.
-// ----------------------------------------------------------------------
 
 export const PERMISSION_ACTIONS = [
   { value: 'view', label: 'View' },
@@ -134,14 +99,12 @@ export const PERMISSION_MODULES = [
 
 export const MODULE_LABEL = Object.fromEntries(PERMISSION_MODULES.map((module) => [module.value, module.label]));
 
-// Kept under its old name for existing imports
 export const MODULE_PERMISSION_OPTIONS = PERMISSION_MODULES;
 
 const ALL_ACTIONS = PERMISSION_ACTIONS.map((action) => action.value);
 
 export const TOTAL_PERMISSIONS = PERMISSION_MODULES.length * ALL_ACTIONS.length;
 
-// spec: { [module]: 'all' | [actions] }, with '*' as a fallback for every module
 export function buildMatrix(spec = {}) {
   const matrix = {};
 
@@ -169,7 +132,6 @@ export function countPermissions(matrix) {
   return Object.values(matrix || {}).reduce((sum, actions) => sum + actions.length, 0);
 }
 
-// overrides: { 'refunds.approve': true, 'payouts.approve': false } — true grants, false revokes
 export const permissionKey = (module, action) => `${module}.${action}`;
 
 export function getEffectivePermissions(roleMatrix, overrides = {}) {
@@ -179,17 +141,11 @@ export function getEffectivePermissions(roleMatrix, overrides = {}) {
   }, roleMatrix || {});
 }
 
-// ----------------------------------------------------------------------
-// MAKER–CHECKER
-// ----------------------------------------------------------------------
-
 export const describeLimitChange = (from, to) =>
   [to.refund !== from.refund && `refunds ${fUsd(from.refund)} → ${fUsd(to.refund)}`, to.payout !== from.payout && `payouts ${fUsd(from.payout)} → ${fUsd(to.payout)}`]
     .filter(Boolean)
     .join(', ');
 
-// Splits an edit into what applies now and what needs a checker: limit
-// decreases apply at once, increases and deactivation become requests.
 export function planAdminUpdate(currentUser, data) {
   const current = currentUser.approvalLimits;
   const requested = data.approvalLimits;
@@ -202,7 +158,6 @@ export function planAdminUpdate(currentUser, data) {
       ...data,
       status: nextStatus,
       approvalLimits: { refund: Math.min(requested.refund, current.refund), payout: Math.min(requested.payout, current.payout) },
-      // Anyone not active is signed out immediately
       sessions: nextStatus === 'Active' ? currentUser.sessions : [],
     },
     severity: data.roleId !== currentUser.roleId || nextStatus !== currentUser.status ? 'High' : 'Medium',
@@ -244,10 +199,6 @@ export const APPROVAL_TYPE_ICON = {
   'Commission change': 'solar:sale-bold',
 };
 
-// ----------------------------------------------------------------------
-// ACTIVITY & AUDIT
-// ----------------------------------------------------------------------
-
 export const ACTIVITY_TYPE_ICON = {
   login: 'solar:login-2-bold',
   logout: 'solar:logout-2-bold',
@@ -272,22 +223,12 @@ export const SEVERITY_COLOR = {
   Low: 'default',
 };
 
-// ----------------------------------------------------------------------
-// Period-over-period change for the KPI cards. Returns undefined when
-// there is nothing to compare against, so the card omits its trend chip
-// rather than showing a made-up movement.
-// ----------------------------------------------------------------------
-
 export function trend(current, previous) {
   if (previous == null) return undefined;
   if (previous === 0) return current > 0 ? 100 : undefined;
 
   return Number((((current - previous) / previous) * 100).toFixed(1));
 }
-
-// ----------------------------------------------------------------------
-// ADMINS TABLE
-// ----------------------------------------------------------------------
 
 export const TABLE_HEAD = [
   { id: 'sr', label: 'Sr #', width: 60 },
@@ -300,7 +241,6 @@ export const TABLE_HEAD = [
   { id: 'action', label: 'Actions', width: 200 },
 ];
 
-// Role options are filled in from the live roles list by the view
 export const ADMIN_USER_FILTER_FIELDS = [
   createFilterField.status({
     key: 'department',
@@ -329,17 +269,10 @@ export const ADMIN_USER_FILTER_FIELDS = [
   }),
 ];
 
-// Generate default filter values from field definitions
 export const DEFAULT_FILTERS = ADMIN_USER_FILTER_FIELDS.reduce((acc, field) => {
   acc[field.key] = field.defaultValue;
   return acc;
 }, {});
-
-// ----------------------------------------------------------------------
-// AUDIT TRAIL FILTERS
-// ----------------------------------------------------------------------
-// Admin options are filled in by the view.
-// ----------------------------------------------------------------------
 
 export const AUDIT_FILTER_FIELDS = [
   createFilterField.search({

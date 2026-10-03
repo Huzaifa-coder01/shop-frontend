@@ -6,9 +6,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-// filters: [{ id, label, value, options: [{ value, label }] | string[], onChange }]
-
 export function TableToolbar({ search, onSearch, searchPlaceholder = 'Search…', filters = [], onReset, canReset, children }) {
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ md: 'center' }} sx={{ p: 2.5 }}>

@@ -33,20 +33,17 @@ export const GroupsTableRow = memo(
       {
         key: 'members',
         icon: 'solar:users-group-rounded-bold',
-        // tooltip: 'View Members',
         onClick: membersDialog.onTrue,
       },
       {
         key: 'edit',
         icon: 'solar:pen-bold',
-        // tooltip: 'Edit Group',
         color: isEditing ? 'inherit' : 'default',
         onClick: onEditRow,
       },
       {
         key: 'delete',
         icon: 'solar:trash-bin-trash-bold',
-        // tooltip: 'Delete Group',
         color: 'error',
         onClick: onDeleteRow,
       },
@@ -119,7 +116,6 @@ export const GroupsTableRow = memo(
     );
   },
   (prevProps, nextProps) => {
-    // Custom comparison function for memo
     return (
       prevProps.row._id === nextProps.row._id &&
       prevProps.row.name === nextProps.row.name &&

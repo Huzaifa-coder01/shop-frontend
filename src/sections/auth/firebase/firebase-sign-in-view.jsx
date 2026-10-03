@@ -29,8 +29,6 @@ import {
   signInWithPassword,
 } from 'src/auth/context/firebase';
 
-// ----------------------------------------------------------------------
-
 export const SignInSchema = zod.object({
   email: zod
     .string()
@@ -41,8 +39,6 @@ export const SignInSchema = zod.object({
     .min(1, { message: 'Password is required!' })
     .min(6, { message: 'Password must be at least 6 characters!' }),
 });
-
-// ----------------------------------------------------------------------
 
 export function FirebaseSignInView() {
   const router = useRouter();

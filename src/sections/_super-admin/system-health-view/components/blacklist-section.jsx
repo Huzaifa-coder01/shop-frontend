@@ -25,8 +25,6 @@ import { TableHeadCustom, TableNoData } from 'src/components/table';
 import { BLACKLIST_TYPE_COLOR, BLACKLIST_TYPE_ICON, fCount, TABLE_MAX_HEIGHT } from '../system-health-config';
 import { getBlacklist, removeFromBlacklist } from '../mocks/mock-security';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'type', label: 'Type', minWidth: 160 },
   { id: 'value', label: 'Entry', minWidth: 320 },
@@ -37,8 +35,6 @@ const TABLE_HEAD = [
   { id: 'expires', label: 'Expires', minWidth: 130 },
   { id: 'actions', label: '', align: 'right', minWidth: 110 },
 ];
-
-// ----------------------------------------------------------------------
 
 export function BlacklistSection() {
   const [revision, setRevision] = useState(0);

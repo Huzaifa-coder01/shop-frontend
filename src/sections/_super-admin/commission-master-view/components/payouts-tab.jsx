@@ -32,8 +32,6 @@ import { useCurrentAdmin } from 'src/sections/_super-admin/admin-users-view/use-
 import { PAYOUT_CADENCES, PAYOUT_STATUS_COLOR, fUsd, needsSecondApproval } from '../commission-master-config';
 import { getPayoutBatches, getPayoutSchedules, getPayoutThresholds, savePayoutBatches, savePayoutSchedules, savePayoutThresholds } from '../mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const BATCH_HEAD = [
   { id: 'select', label: '', width: 52 },
   { id: 'id', label: 'Batch', minWidth: 120 },
@@ -63,8 +61,6 @@ const SCHEDULE_HEAD = [
 ];
 
 const RELEASABLE = ['Draft', 'Scheduled', 'Awaiting Approval'];
-
-// ----------------------------------------------------------------------
 
 export function PayoutsTab() {
   const currentAdmin = useCurrentAdmin();

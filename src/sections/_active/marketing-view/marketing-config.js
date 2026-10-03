@@ -1,27 +1,8 @@
 import { createFilterField } from 'src/components/generic-table/table-filter-fields';
 
-// ----------------------------------------------------------------------
-// Dense-mode / sorting toggles — matches the convention set by
-// Funds/Groups/payments-escrow/Disputes/Compliance/Notifications:
-// dense off, sorting off.
-// ----------------------------------------------------------------------
-export const SHOW_DENSE_TOGGLE = false; // true, false
-export const DEFAULT_DENSE = false; // true, false
-export const ENABLE_SORTING = false; // true, false
-
-// ----------------------------------------------------------------------
-// Marketing is a growth-tooling module rather than a single record type,
-// so it is split into six list views, each reached from its own entry in
-// the Marketing sidebar sub-menu and each owning one surface admins
-// publish to: app home banners, discount codes, the referral programme,
-// push campaigns, email campaigns (plus their template library) and paid
-// featured-listing slots. Every view is list + form driven so each one
-// rewires to its own API later without touching the others.
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-// Shared vocabulary
-// ----------------------------------------------------------------------
+export const SHOW_DENSE_TOGGLE = false;
+export const DEFAULT_DENSE = false;
+export const ENABLE_SORTING = false;
 
 export const AUDIENCE_SEGMENT_OPTIONS = [
   { value: 'All Users', label: 'All Users', reach: 48200 },
@@ -48,10 +29,6 @@ export const CAMPAIGN_STATUS_COLOR = {
   Cancelled: 'error',
   Failed: 'error',
 };
-
-// ----------------------------------------------------------------------
-// 1. Banner & promotion manager
-// ----------------------------------------------------------------------
 
 export const BANNER_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -103,10 +80,6 @@ export const BANNER_FILTER_FIELDS = [
   createFilterField.dateRange({ key: 'dateRange', startLabel: 'Live From', endLabel: 'Live To', size: 'small' }),
 ];
 
-// ----------------------------------------------------------------------
-// 2. Coupon & discount codes
-// ----------------------------------------------------------------------
-
 export const COUPON_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   { value: 'Active', label: 'Active', color: 'success' },
@@ -157,10 +130,6 @@ export const COUPON_FILTER_FIELDS = [
   createFilterField.dateRange({ key: 'dateRange', startLabel: 'Expires From', endLabel: 'Expires To', size: 'small' }),
 ];
 
-// ----------------------------------------------------------------------
-// 3. Referral programme configuration
-// ----------------------------------------------------------------------
-
 export const REFERRAL_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   { value: 'Active', label: 'Active', color: 'success' },
@@ -209,10 +178,6 @@ export const REFERRAL_FILTER_FIELDS = [
   createFilterField.search({ placeholder: 'Search by programme name or audience...', size: 'small' }),
 ];
 
-// ----------------------------------------------------------------------
-// 4. Push notification campaigns
-// ----------------------------------------------------------------------
-
 export const PUSH_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   { value: 'Draft', label: 'Draft', color: 'default' },
@@ -241,10 +206,6 @@ export const PUSH_FILTER_FIELDS = [
   createFilterField.select({ key: 'segment', label: 'Segment', options: SEGMENT_FILTER_OPTIONS, size: 'small' }),
   createFilterField.dateRange({ key: 'dateRange', startLabel: 'Send From', endLabel: 'Send To', size: 'small' }),
 ];
-
-// ----------------------------------------------------------------------
-// 5. Email campaigns + template editor
-// ----------------------------------------------------------------------
 
 export const EMAIL_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
@@ -303,10 +264,6 @@ export const EMAIL_FILTER_FIELDS = [
   createFilterField.dateRange({ key: 'dateRange', startLabel: 'Send From', endLabel: 'Send To', size: 'small' }),
 ];
 
-// ----------------------------------------------------------------------
-// 6. Featured listing slots & placement control
-// ----------------------------------------------------------------------
-
 export const FEATURED_STATUS_OPTIONS = [
   { value: 'all', label: 'All', color: 'default' },
   { value: 'Occupied', label: 'Occupied', color: 'success' },
@@ -353,11 +310,6 @@ export const FEATURED_FILTER_FIELDS = [
   createFilterField.select({ key: 'surface', label: 'Surface', options: FEATURED_SURFACE_OPTIONS, size: 'small' }),
   createFilterField.dateRange({ key: 'dateRange', startLabel: 'Runs From', endLabel: 'Runs To', size: 'small' }),
 ];
-
-// ----------------------------------------------------------------------
-// Each list view derives its own default filter state from its field
-// list, the same way the single-table modules build DEFAULT_FILTERS.
-// ----------------------------------------------------------------------
 
 export function buildDefaultFilters(filterFields) {
   return filterFields.reduce((acc, field) => {

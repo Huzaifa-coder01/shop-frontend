@@ -1,11 +1,3 @@
-// ----------------------------------------------------------------------
-// Payout mock data. Each record is one payout owed to an owner or driver:
-// - Pending approval, approved, processing, paid, on hold, failed,
-//   refunded, disputed
-// - Gross, commission withheld, service fee & tax, and the net paid out
-// - Who approved it, the payout schedule, and per-payee breakdown
-// ----------------------------------------------------------------------
-
 function member({ userId, name, amountOwed, paymentMethod, status, paidAt = null, failedAt = null, failureReason = null, note = null }) {
   return { userId, name, avatarUrl: '', amountOwed, paymentMethod, status, paidAt, failedAt, failureReason, note };
 }
@@ -299,8 +291,6 @@ function buildNotifications(txn) {
     };
   });
 }
-
-// ----------------------------------------------------------------------
 
 export const MOCK_PAYOUTS = RAW_PAYOUTS.map((txn) => ({
   ...txn,

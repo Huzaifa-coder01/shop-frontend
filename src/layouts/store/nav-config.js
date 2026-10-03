@@ -1,7 +1,5 @@
 import { paths } from 'src/routes/paths';
 
-// ----------------------------------------------------------------------
-
 export const STORE_NAV = [
   { title: 'Home', href: paths.shop.root },
   { title: 'All Fabrics', href: paths.shop.products },

@@ -9,8 +9,6 @@ import { OrderCompleteIllustration } from 'src/assets/illustrations';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function CheckoutOrderComplete({ open, onReset, onDownloadPDF }) {
   return (
     <Dialog

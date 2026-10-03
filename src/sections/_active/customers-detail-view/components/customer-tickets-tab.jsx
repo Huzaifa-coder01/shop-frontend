@@ -21,8 +21,6 @@ import { TICKET_STATUS } from '../../customers-view/mocks/mock-data';
 
 import { StatCard } from './stat-card';
 
-// ----------------------------------------------------------------------
-
 const STATUS_COLOR = {
   [TICKET_STATUS.OPEN]: 'error',
   [TICKET_STATUS.IN_PROGRESS]: 'warning',
@@ -75,8 +73,6 @@ const TABLE_HEAD = [
   },
 ];
 
-// ----------------------------------------------------------------------
-
 export function CustomerTicketsTab({ tickets = [] }) {
   const totalTickets = tickets.length;
 
@@ -96,7 +92,6 @@ export function CustomerTicketsTab({ tickets = [] }) {
 
   return (
     <Stack spacing={3}>
-      {/* Ticket Statistics */}
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
           <StatCard title="Total Tickets" value={totalTickets} icon="solar:ticket-bold" color="primary" />
@@ -115,7 +110,6 @@ export function CustomerTicketsTab({ tickets = [] }) {
         </Grid>
       </Grid>
 
-      {/* Tickets Table */}
       <Card>
         <CardHeader title="Support Tickets" subheader={`${totalTickets} ticket${totalTickets !== 1 ? 's' : ''} submitted by this customer`} />
 
@@ -126,7 +120,6 @@ export function CustomerTicketsTab({ tickets = [] }) {
             <TableBody>
               {tickets.map((ticket) => (
                 <TableRow key={ticket._id} hover>
-                  {/* Ticket Reference */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     <Stack direction="row" spacing={1.5} alignItems="center">
                       <Box
@@ -159,7 +152,6 @@ export function CustomerTicketsTab({ tickets = [] }) {
                     </Stack>
                   </TableCell>
 
-                  {/* Subject */}
                   <TableCell sx={{ minWidth: 220 }}>
                     <Box
                       sx={{
@@ -170,7 +162,6 @@ export function CustomerTicketsTab({ tickets = [] }) {
                     </Box>
                   </TableCell>
 
-                  {/* Category */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>
                     <Stack direction="row" spacing={1} alignItems="center">
                       <Iconify icon="solar:folder-with-files-bold" width={18} sx={{ color: 'text.disabled' }} />
@@ -179,21 +170,18 @@ export function CustomerTicketsTab({ tickets = [] }) {
                     </Stack>
                   </TableCell>
 
-                  {/* Priority */}
                   <TableCell>
                     <Label variant="soft" color={PRIORITY_COLOR[ticket.priority] || 'default'}>
                       {PRIORITY_LABEL[ticket.priority] || ticket.priority || 'N/A'}
                     </Label>
                   </TableCell>
 
-                  {/* Status */}
                   <TableCell>
                     <Label variant="soft" color={STATUS_COLOR[ticket.status] || 'default'}>
                       {STATUS_LABEL[ticket.status] || ticket.status || 'N/A'}
                     </Label>
                   </TableCell>
 
-                  {/* Created Date */}
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>{ticket.createdAt ? fDisplayDate(ticket.createdAt) : 'N/A'}</TableCell>
                 </TableRow>
               ))}

@@ -10,8 +10,6 @@ import { NavSectionMini, NavSectionVertical } from 'src/components/nav-section';
 import { NavUpgrade } from '../components/nav-upgrade';
 import { NavToggleButton } from '../components/nav-toggle-button';
 
-// ----------------------------------------------------------------------
-
 export function NavVertical({ sx, data, slots, isNavMini, layoutQuery, onToggleNav, ...other }) {
   const theme = useTheme();
 
@@ -26,7 +24,6 @@ export function NavVertical({ sx, data, slots, isNavMini, layoutQuery, onToggleN
       <Scrollbar fillContent>
         <NavSectionVertical data={data} sx={{ px: 2, pb: 1, flex: '1 1 auto' }} {...other} />
 
-        {/* {slots?.bottomArea ?? <NavUpgrade />} */}
       </Scrollbar>
     </>
   );

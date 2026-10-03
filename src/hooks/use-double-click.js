@@ -1,7 +1,5 @@
 import { useRef, useMemo, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useDoubleClick({ click, doubleClick, timeout = 250 }) {
   const clickTimeout = useRef(null);
 

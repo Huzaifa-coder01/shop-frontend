@@ -12,18 +12,12 @@ import { paths } from 'src/routes/paths';
 
 import { Field, Form } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const OtpVerifySchema = zod.object({
   otp: zod.string().min(4, { message: 'OTP is required!' }).max(6, { message: 'OTP must be 4-6 digits!' }),
 });
 
-// ----------------------------------------------------------------------
-
 // Mock only: the OTP this panel accepts while there is no mail delivery
 const MOCK_OTP = '835987';
-
-// ----------------------------------------------------------------------
 
 export function JwtVerifyPasswordView() {
   const router = useRouter();
@@ -44,7 +38,6 @@ export function JwtVerifyPasswordView() {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    // Navigate to reset password page after OTP verification
     router.push(paths.auth.jwt.resetPassword);
   });
 

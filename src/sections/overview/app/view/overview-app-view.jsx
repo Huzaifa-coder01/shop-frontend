@@ -25,8 +25,6 @@ import { AppUserGrowth } from '../app-user-growth';
 import { AppOperationsMap } from '../app-operations-map';
 import { AppExport } from '../app-export';
 
-// ----------------------------------------------------------------------
-
 export function OverviewAppView() {
   const [dateRange, setDateRange] = useState('Last 30 days');
 
@@ -42,7 +40,6 @@ export function OverviewAppView() {
 
   return (
     <DashboardContent maxWidth="xl">
-      {/* Header */}
       <Stack
         direction={{ xs: 'column', md: 'row' }}
         justifyContent="space-between"

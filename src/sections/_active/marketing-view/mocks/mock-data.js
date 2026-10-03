@@ -1,13 +1,3 @@
-// ----------------------------------------------------------------------
-// Mock marketing records, one dataset per tab. Shapes mirror the fields
-// backing the TABLE_HEAD entries in ../marketing-config.js so each tab
-// swaps to a real endpoint without a row/table rewrite.
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-// 1. Banners & promotions
-// ----------------------------------------------------------------------
-
 export const MARKETING_BANNER_DUMMY_DATA = [
   {
     id: 'BNR-1041',
@@ -106,10 +96,6 @@ export const MARKETING_BANNER_DUMMY_DATA = [
     clicks: 12487,
   },
 ];
-
-// ----------------------------------------------------------------------
-// 2. Coupons & discount codes
-// ----------------------------------------------------------------------
 
 export const MARKETING_COUPON_DUMMY_DATA = [
   {
@@ -233,10 +219,6 @@ export const MARKETING_COUPON_DUMMY_DATA = [
   },
 ];
 
-// ----------------------------------------------------------------------
-// 3. Referral programmes
-// ----------------------------------------------------------------------
-
 export const MARKETING_REFERRAL_DUMMY_DATA = [
   {
     id: 'REF-3011',
@@ -315,10 +297,6 @@ export const MARKETING_REFERRAL_DUMMY_DATA = [
     updatedAt: '2026-09-02T16:20:00Z',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 4. Push notification campaigns
-// ----------------------------------------------------------------------
 
 export const MARKETING_PUSH_DUMMY_DATA = [
   {
@@ -434,10 +412,6 @@ export const MARKETING_PUSH_DUMMY_DATA = [
     createdBy: 'Sarah Whitfield',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 5. Email campaigns + the template library behind them
-// ----------------------------------------------------------------------
 
 export const MARKETING_EMAIL_TEMPLATE_DUMMY_DATA = [
   {
@@ -645,10 +619,6 @@ export const MARKETING_EMAIL_DUMMY_DATA = [
     createdBy: 'Omar Siddiqui',
   },
 ];
-
-// ----------------------------------------------------------------------
-// 6. Featured listing slots
-// ----------------------------------------------------------------------
 
 export const MARKETING_FEATURED_DUMMY_DATA = [
   {

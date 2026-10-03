@@ -9,8 +9,6 @@ import DialogContentText from '@mui/material/DialogContentText';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-// ----------------------------------------------------------------------
-
 export function ScrollDialog() {
   const dialog = useBoolean();
 

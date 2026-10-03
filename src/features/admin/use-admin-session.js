@@ -5,10 +5,6 @@ import { CONFIG } from 'src/config-global';
 import { authService } from 'src/services/auth-service';
 import { logout, setUser, selectUser } from 'src/store/slices/userSlice';
 
-// ----------------------------------------------------------------------
-// Admin session on top of the project's existing (persisted) Redux user slice.
-// ----------------------------------------------------------------------
-
 export function useAdminSession() {
   const dispatch = useDispatch();
   const user = useSelector(selectUser);

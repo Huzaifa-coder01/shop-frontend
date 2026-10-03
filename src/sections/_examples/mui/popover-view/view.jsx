@@ -19,8 +19,6 @@ import { usePopover, CustomPopover } from 'src/components/custom-popover';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function PopoverView() {
   const [arrow, setArrow] = useState('top-left');
 

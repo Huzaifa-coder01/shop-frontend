@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { BackupsListView } from 'src/sections/_super-admin/backups-view/backups-list-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Backups - ${CONFIG.site.name}` };
 
 export default function Page() {

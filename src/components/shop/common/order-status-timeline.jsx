@@ -7,8 +7,6 @@ import { STATUS_ICONS, STATUS_COLORS } from 'src/utils/constants';
 
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 const FLOW = ['Pending', 'Processing', 'Shipped', 'Delivered'];
 
 const STEP_LABELS = {
@@ -19,9 +17,6 @@ const STEP_LABELS = {
   Cancelled: 'Cancelled',
 };
 
-/**
- * Shows the full delivery journey: completed steps (with dates) and upcoming ones.
- */
 export function OrderStatusTimeline({ order, sx }) {
   const events = Object.fromEntries(order.timeline.map((event) => [event.status, event]));
   const cancelled = order.status === 'Cancelled';

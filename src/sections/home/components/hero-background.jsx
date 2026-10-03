@@ -13,8 +13,6 @@ import { MotionContainer } from 'src/components/animate';
 
 import { Dots, Lines, Texts, Circles, PlusIcon } from './hero-svg';
 
-// ----------------------------------------------------------------------
-
 export function HeroBackground({ sx }) {
   const theme = useTheme();
 
@@ -32,22 +30,18 @@ export function HeroBackground({ sx }) {
       sx={{
         '--stroke-dasharray': 3,
         '--stroke-spacing': '80px',
-        /* line */
         '--hero-line-stroke-width': 1,
         '--hero-line-stroke-color': lightMode
           ? varAlpha(theme.vars.palette.grey['500Channel'], 0.32)
           : varAlpha(theme.vars.palette.grey['600Channel'], 0.16),
-        /* text */
         '--hero-text-stroke-width': 1,
         '--hero-text-stroke-color': lightMode
           ? varAlpha(theme.vars.palette.grey['500Channel'], 0.24)
           : varAlpha(theme.vars.palette.grey['600Channel'], 0.12),
-        /* circle */
         '--hero-circle-stroke-width': 1,
         '--hero-circle-stroke-color': lightMode
           ? varAlpha(theme.vars.palette.grey['500Channel'], 0.48)
           : varAlpha(theme.vars.palette.grey['600Channel'], 0.24),
-        /* plus */
         '--hero-plus-stroke-color': theme.vars.palette.text.disabled,
         top: 0,
         left: 0,

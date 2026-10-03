@@ -15,8 +15,6 @@ import { Label } from 'src/components/label';
 import { SERVICE_STATUS_MAP, fCount, fMs, fPct } from '../system-health-config';
 import { PUSH_PROVIDERS, PUSH_SERIES } from '../mocks/mock-system-health';
 
-// ----------------------------------------------------------------------
-
 export function PushHealthSection() {
   const theme = useTheme();
 

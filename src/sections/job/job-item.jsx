@@ -19,8 +19,6 @@ import { fCurrency } from 'src/utils/format-number';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function JobItem({ job, onView, onEdit, onDelete }) {
   const popover = usePopover();
 

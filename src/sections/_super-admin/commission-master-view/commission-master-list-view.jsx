@@ -37,8 +37,6 @@ import { CommissionRuleFormDialog } from './components/commission-master-form';
 import { concludeFromModal, getCommissionItems, runCommissionAction } from './mocks/commission-register';
 import { getCommissionRules, newRuleId, pushCommissionHistory, saveCommissionRules } from './mocks/mock-finance';
 
-// ----------------------------------------------------------------------
-
 const FILTER_FIELDS = [
   createFilterField.status({ key: 'type', label: 'Type', options: COMMISSION_TYPE_OPTIONS, showCounts: true }),
   createFilterField.search({ placeholder: 'Search by rule, scope, or who changed it...', size: 'small' }),
@@ -63,13 +61,6 @@ function matchesFilters(item, filterState) {
 
   return true;
 }
-
-// ----------------------------------------------------------------------
-// Commission Master is one register over the rules, their change
-// history, the fees and tax on top, and the experiments testing the next
-// rate. The list re-reads `getCommissionItems()` after every change, so
-// saving a rule shows both the new rate and the history entry it wrote.
-// ----------------------------------------------------------------------
 
 export function CommissionMasterListView() {
   const table = useTable({ defaultOrderBy: 'name', defaultOrder: 'asc', defaultRowsPerPage: 10, defaultDense: DEFAULT_DENSE });
@@ -193,10 +184,6 @@ export function CommissionMasterListView() {
     formDialog.onTrue();
   }, [formDialog]);
 
-  // ----------------------------------------------------------------------
-  // Saving a rule. One live rule per scope+target, otherwise the winning
-  // rate would be ambiguous — the form shows the error we return here.
-  // ----------------------------------------------------------------------
   const handleSaveRule = useCallback(
     (payload) => {
       const rules = getCommissionRules();

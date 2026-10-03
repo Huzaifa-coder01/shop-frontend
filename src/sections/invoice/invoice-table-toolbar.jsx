@@ -17,8 +17,6 @@ import { formHelperTextClasses } from '@mui/material/FormHelperText';
 import { Iconify } from 'src/components/iconify';
 import { usePopover, CustomPopover } from 'src/components/custom-popover';
 
-// ----------------------------------------------------------------------
-
 export function InvoiceTableToolbar({ filters, options, dateError, onResetPage }) {
   const popover = usePopover();
 

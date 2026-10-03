@@ -13,8 +13,6 @@ import { paper } from 'src/theme/styles';
 import { NavItem } from './nav-item';
 import { NavLi, NavUl, navSectionClasses } from '../../nav-section';
 
-// ----------------------------------------------------------------------
-
 export function NavList({ data, depth, render, cssVars, slotProps, enabledRootRedirect }) {
   const theme = useTheme();
 
@@ -47,13 +45,11 @@ export function NavList({ data, depth, render, cssVars, slotProps, enabledRootRe
     <NavItem
       ref={navItemRef}
       render={render}
-      // slots
       path={data.path}
       icon={data.icon}
       info={data.info}
       title={data.title}
       caption={data.caption}
-      // state
       depth={depth}
       active={active}
       disabled={data.disabled}
@@ -61,9 +57,7 @@ export function NavList({ data, depth, render, cssVars, slotProps, enabledRootRe
       open={data.children && openMenu}
       enabledRootRedirect={enabledRootRedirect}
       externalLink={isExternalLink(data.path)}
-      // styles
       slotProps={depth === 1 ? slotProps?.rootItem : slotProps?.subItem}
-      // actions
       onMouseEnter={handleOpenMenu}
       onMouseLeave={handleCloseMenu}
     />
@@ -129,8 +123,6 @@ export function NavList({ data, depth, render, cssVars, slotProps, enabledRootRe
 
   return <NavLi disabled={data.disabled}>{renderNavItem}</NavLi>;
 }
-
-// ----------------------------------------------------------------------
 
 function NavSubList({ data, depth, render, cssVars, slotProps, enabledRootRedirect }) {
   return (

@@ -1,7 +1,5 @@
 import { useRef, useEffect, useCallback } from 'react';
 
-// ----------------------------------------------------------------------
-
 export function useParallax(mainApi, parallax) {
   const tweenFactor = useRef(0);
 

@@ -1,7 +1,5 @@
 import { supabase } from './supabase';
 
-// ----------------------------------------------------------------------
-
 export async function signInWithPassword({ email, password }) {
   try {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
@@ -16,8 +14,6 @@ export async function signInWithPassword({ email, password }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function signUp({ email, password, firstName, lastName }) {
   try {
@@ -44,8 +40,6 @@ export async function signUp({ email, password, firstName, lastName }) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function signOut() {
   try {
     const { error } = await supabase.auth.signOut();
@@ -59,8 +53,6 @@ export async function signOut() {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export async function resetPassword({ email }) {
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(email);
@@ -73,8 +65,6 @@ export async function resetPassword({ email }) {
     throw error;
   }
 }
-
-// ----------------------------------------------------------------------
 
 export async function updatePassword({ password }) {
   try {

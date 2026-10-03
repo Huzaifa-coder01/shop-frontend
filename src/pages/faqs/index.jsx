@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { FaqsView } from 'src/sections/faqs/view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Faqs - ${CONFIG.site.name}` };
 
 export default function Page() {

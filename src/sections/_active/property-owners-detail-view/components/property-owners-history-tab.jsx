@@ -9,8 +9,6 @@ import Stack from '@mui/material/Stack';
 import { Iconify } from 'src/components/iconify';
 import { fDisplayDateTime } from 'src/utils/format-time';
 
-// ----------------------------------------------------------------------
-
 export function PropertyOwnerHistoryTab({ owner }) {
   const propertyHistory = (owner?.properties || []).flatMap((property) =>
     (property?.changeHistory || []).map((entry) => ({
@@ -52,8 +50,6 @@ export function PropertyOwnerHistoryTab({ owner }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function HistoryRow({ item }) {
   return (

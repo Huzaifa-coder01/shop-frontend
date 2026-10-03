@@ -8,8 +8,6 @@ import { fPercent, fCurrency } from 'src/utils/format-number';
 
 import { Chart, useChart, ChartSelect, ChartLegends } from 'src/components/chart';
 
-// ----------------------------------------------------------------------
-
 export function BankingBalanceStatistics({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 

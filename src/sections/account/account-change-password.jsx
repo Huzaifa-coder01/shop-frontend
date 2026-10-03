@@ -29,8 +29,6 @@ export const ChangePassWordSchema = zod
     path: ['confirmNewPassword'],
   });
 
-// ----------------------------------------------------------------------
-
 export function AccountChangePassword() {
   const password = useBoolean();
 

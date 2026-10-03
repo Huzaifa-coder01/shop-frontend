@@ -15,11 +15,7 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 const LABELS = ['1col', '2col', '3col', '4col', '6col', '12col'];
-
-// ----------------------------------------------------------------------
 
 export function GridView() {
   const theme = useTheme();

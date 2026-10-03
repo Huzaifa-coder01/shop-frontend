@@ -23,8 +23,6 @@ import { fUsd } from 'src/sections/_super-admin/commission-master-view/commissio
 import { AppModuleLink } from '../app-module-link';
 import { PNL_BY_CATEGORY, PNL_BY_CITY, PNL_PERIODS } from '../mocks/mock-analytics';
 
-// ----------------------------------------------------------------------
-
 const TABLE_HEAD = [
   { id: 'name', label: 'Segment', minWidth: 160 },
   { id: 'gmv', label: 'GMV', align: 'right', minWidth: 130 },
@@ -35,11 +33,8 @@ const TABLE_HEAD = [
   { id: 'margin', label: 'Margin', align: 'right', minWidth: 110 },
 ];
 
-// What the platform actually keeps once the costs of earning it are out
 const contributionOf = (row) => row.revenue - row.costs - row.marketing;
 const marginOf = (row) => (row.gmv ? (contributionOf(row) / row.gmv) * 100 : 0);
-
-// ----------------------------------------------------------------------
 
 export function PnlBreakdownCard({ sx, ...other }) {
   const [dimension, setDimension] = useState('city');

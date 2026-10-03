@@ -2,8 +2,6 @@ import axios from 'src/utils/axios';
 
 import { JWT_STORAGE_KEY } from './constant';
 
-// ----------------------------------------------------------------------
-
 export function jwtDecode(token) {
   try {
     if (!token) return null;
@@ -31,8 +29,6 @@ export function jwtDecode(token) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export function isValidToken(accessToken) {
   if (!accessToken) {
     return false;
@@ -54,8 +50,6 @@ export function isValidToken(accessToken) {
   }
 }
 
-// ----------------------------------------------------------------------
-
 export function tokenExpired(exp) {
   const currentTime = Date.now();
   const timeLeft = exp * 1000 - currentTime;
@@ -71,8 +65,6 @@ export function tokenExpired(exp) {
     }
   }, timeLeft);
 }
-
-// ----------------------------------------------------------------------
 
 export async function setSession(accessToken) {
   try {

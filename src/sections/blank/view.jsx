@@ -4,8 +4,6 @@ import Typography from '@mui/material/Typography';
 import { varAlpha } from 'src/theme/styles';
 import { DashboardContent } from 'src/layouts/dashboard';
 
-// ----------------------------------------------------------------------
-
 export function BlankView({ title = 'Blank' }) {
   return (
     <DashboardContent maxWidth="xl">

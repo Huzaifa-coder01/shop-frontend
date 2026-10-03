@@ -9,8 +9,6 @@ import { Iconify } from 'src/components/iconify';
 
 import { useLayoutSection } from 'src/features/homepage/use-homepage';
 
-// ----------------------------------------------------------------------
-
 const ROTATE_MS = 4500;
 
 export function AnnouncementBar() {
@@ -28,7 +26,6 @@ export function AnnouncementBar() {
 
   return (
     <Box component="aside" aria-label="Store announcements" sx={{ bgcolor: 'primary.darker', color: 'secondary.lighter', py: 0.9, px: 2 }}>
-      {/* Desktop: all messages inline */}
       <Stack direction="row" justifyContent="center" alignItems="center" spacing={2} sx={{ display: { xs: 'none', md: 'flex' } }}>
         {messages.map((message, i) => (
           <Stack key={message} direction="row" alignItems="center" spacing={2}>
@@ -40,7 +37,6 @@ export function AnnouncementBar() {
         ))}
       </Stack>
 
-      {/* Mobile: rotate one message at a time */}
       <Stack direction="row" justifyContent="center" alignItems="center" spacing={1} sx={{ display: { xs: 'flex', md: 'none' }, minHeight: 18 }} aria-live="polite">
         <Iconify icon="solar:star-shine-bold" width={12} sx={{ color: 'secondary.main' }} />
         <Fade in key={index} timeout={500}>

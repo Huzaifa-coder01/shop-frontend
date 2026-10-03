@@ -15,8 +15,6 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { ComponentHero } from '../../component-hero';
 import { ScrollToViewTemplate } from '../../component-template';
 
-// ----------------------------------------------------------------------
-
 const VARIANTS = [
   'h1',
   'h2',
@@ -37,8 +35,6 @@ const BASE = VARIANTS.map((variant) => ({
   name: variant[0].toUpperCase() + variant.substring(1),
   component: <BlockVariant variant={variant} />,
 }));
-
-// ----------------------------------------------------------------------
 
 export function TypographyView() {
   const DEMO = [

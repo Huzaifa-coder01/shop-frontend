@@ -2,8 +2,6 @@ import { Amplify } from 'aws-amplify';
 
 import { CONFIG } from 'src/config-global';
 
-// ----------------------------------------------------------------------
-
 export function AmplifyConfig() {
   Amplify.configure({
     Auth: {

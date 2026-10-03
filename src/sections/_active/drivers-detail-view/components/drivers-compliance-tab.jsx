@@ -18,14 +18,8 @@ import { COMPLIANCE_STATUS_COLOR, VEHICLE_STATUS_COLOR } from '../../drivers-vie
 
 import { COMPLIANCE_STATUS, EXPIRY_WARNING_DAYS, getVehicleComplianceItems, shouldAutoSuspend } from '../../drivers-view/mocks/mock-data';
 
-// ----------------------------------------------------------------------
-
 export function DriversComplianceTab({ owner }) {
   const [vehicles, setVehicles] = useState(owner?.vehicles || []);
-
-  // --------------------------------------------------------------------
-  // AUTO SUSPENSION TOGGLE
-  // --------------------------------------------------------------------
 
   const handleToggleAutoSuspend = (vehicleId) => {
     setVehicles((current) =>
@@ -43,10 +37,6 @@ export function DriversComplianceTab({ owner }) {
     );
   };
 
-  // --------------------------------------------------------------------
-  // SUMMARY
-  // --------------------------------------------------------------------
-
   const allItems = vehicles.flatMap((vehicle) => getVehicleComplianceItems(vehicle));
 
   const expired = allItems.filter((item) => item.status === COMPLIANCE_STATUS.EXPIRED).length;
@@ -59,9 +49,6 @@ export function DriversComplianceTab({ owner }) {
 
   return (
     <Stack spacing={3}>
-      {/* ============================================================ */}
-      {/* SUMMARY */}
-      {/* ============================================================ */}
 
       <Grid container spacing={3}>
         <Grid xs={12} sm={6} md={3}>
@@ -80,10 +67,6 @@ export function DriversComplianceTab({ owner }) {
           <SummaryTile label="Auto Suspended" value={autoSuspended} icon="solar:lock-bold" color="error" />
         </Grid>
       </Grid>
-
-      {/* ============================================================ */}
-      {/* PER VEHICLE TRACKING */}
-      {/* ============================================================ */}
 
       <Card>
         <CardHeader
@@ -111,8 +94,6 @@ export function DriversComplianceTab({ owner }) {
   );
 }
 
-// ----------------------------------------------------------------------
-
 function VehicleComplianceBlock({ vehicle, onToggleAutoSuspend }) {
   const items = getVehicleComplianceItems(vehicle);
 
@@ -122,7 +103,6 @@ function VehicleComplianceBlock({ vehicle, onToggleAutoSuspend }) {
 
   return (
     <Box sx={{ p: 2.5 }}>
-      {/* HEADER */}
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2} flexWrap="wrap" rowGap={1.5} sx={{ mb: 2 }}>
         <Stack direction="row" spacing={2} alignItems="center">
@@ -177,8 +157,6 @@ function VehicleComplianceBlock({ vehicle, onToggleAutoSuspend }) {
         </Stack>
       </Stack>
 
-      {/* AUTO SUSPENSION BANNER */}
-
       {vehicle?.compliance?.autoSuspend && autoSuspendPending && (
         <Stack
           direction="row"
@@ -219,8 +197,6 @@ function VehicleComplianceBlock({ vehicle, onToggleAutoSuspend }) {
         </Stack>
       )}
 
-      {/* DOCUMENT ROWS */}
-
       <Grid container spacing={2}>
         {items.map((item) => (
           <Grid key={item.key} xs={12} sm={6} md={3}>
@@ -248,8 +224,6 @@ VehicleComplianceBlock.propTypes = {
   vehicle: PropTypes.object.isRequired,
   onToggleAutoSuspend: PropTypes.func.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function ComplianceCard({ item }) {
   const daysLabel =
@@ -309,8 +283,6 @@ ComplianceCard.propTypes = {
   item: PropTypes.object.isRequired,
 };
 
-// ----------------------------------------------------------------------
-
 function SummaryTile({ label, value, icon, color }) {
   return (
     <Card sx={{ p: 2.5, height: '100%' }}>
@@ -354,8 +326,6 @@ SummaryTile.propTypes = {
   icon: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
-
-// ----------------------------------------------------------------------
 
 function formatStatus(value) {
   if (!value) return 'N/A';

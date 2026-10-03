@@ -4,8 +4,6 @@ import { Map, MapControl } from 'src/components/map';
 
 import { ControlPanel } from './control-panel';
 
-// ----------------------------------------------------------------------
-
 export function MapChangeTheme({ themes, ...other }) {
   const [selectTheme, setSelectTheme] = useState('outdoors');
 

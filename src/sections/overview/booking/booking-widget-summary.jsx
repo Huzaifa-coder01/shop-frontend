@@ -3,11 +3,7 @@ import Card from '@mui/material/Card';
 
 import { fPercent, fShortenNumber } from 'src/utils/format-number';
 
-// ----------------------------------------------------------------------
-
 import { Iconify } from 'src/components/iconify';
-
-// ----------------------------------------------------------------------
 
 export function BookingWidgetSummary({ title, percent, total, icon, sx, ...other }) {
   const renderTrending = (

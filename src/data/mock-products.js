@@ -1,9 +1,3 @@
-// ----------------------------------------------------------------------
-// Seed catalogue. Replace with GET /products once the backend exists.
-// `artwork` drives the generated fabric visual used until real photos are uploaded.
-// ----------------------------------------------------------------------
-
-// Placeholder photography (see public/assets/images/shop/CREDITS.md)
 const IMG = '/assets/images/shop/products';
 
 const DAY = 24 * 60 * 60 * 1000;

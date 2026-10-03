@@ -19,8 +19,6 @@ import { AvatarShape } from 'src/assets/illustrations';
 import { Image } from 'src/components/image';
 import { Iconify } from 'src/components/iconify';
 
-// ----------------------------------------------------------------------
-
 export function PostItem({ post }) {
   const theme = useTheme();
 
@@ -78,8 +76,6 @@ export function PostItem({ post }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function PostItemLatest({ post, index }) {
   const theme = useTheme();
@@ -147,8 +143,6 @@ export function PostItemLatest({ post, index }) {
     </Card>
   );
 }
-
-// ----------------------------------------------------------------------
 
 export function InfoBlock({ totalComments, totalViews, totalShares, sx }) {
   return (

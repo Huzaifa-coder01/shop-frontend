@@ -24,8 +24,6 @@ import { _tags, _tourGuides, TOUR_SERVICE_OPTIONS } from 'src/_mock';
 import { toast } from 'src/components/snackbar';
 import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
-// ----------------------------------------------------------------------
-
 export const NewTourSchema = zod
   .object({
     name: zod.string().min(1, { message: 'Name is required!' }),

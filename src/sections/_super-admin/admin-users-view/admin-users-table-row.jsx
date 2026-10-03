@@ -16,8 +16,6 @@ import { Label } from 'src/components/label';
 
 import { DEPARTMENT_MAP, STATUS_COLOR, STATUS_LABEL, formatLimit, getEffectiveStatus } from './admin-users-config';
 
-// ----------------------------------------------------------------------
-
 function AccessExpiryCaption({ accessExpiresAt, status }) {
   if (!accessExpiresAt) return null;
 
@@ -34,12 +32,6 @@ AccessExpiryCaption.propTypes = {
   accessExpiresAt: PropTypes.string,
   status: PropTypes.string,
 };
-
-// ----------------------------------------------------------------------
-// The Super Admin (system role) is view-only everywhere, and nobody can
-// suspend, force-logout or deactivate themselves. Deactivation is a
-// request — it goes through maker–checker.
-// ----------------------------------------------------------------------
 
 export const AdminUsersTableRow = memo(
   ({ row, role, serialNumber, selected, isSelf, onSelectRow, onViewRow, onEditRow, onToggleSuspendRow, onForceLogoutRow, onDeactivateRow }) => {

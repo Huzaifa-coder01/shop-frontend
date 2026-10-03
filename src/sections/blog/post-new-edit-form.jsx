@@ -27,8 +27,6 @@ import { Form, Field, schemaHelper } from 'src/components/hook-form';
 
 import { PostDetailsPreview } from './post-details-preview';
 
-// ----------------------------------------------------------------------
-
 export const NewPostSchema = zod.object({
   title: zod.string().min(1, { message: 'Title is required!' }),
   description: zod.string().min(1, { message: 'Description is required!' }),
@@ -36,12 +34,9 @@ export const NewPostSchema = zod.object({
   coverUrl: schemaHelper.file({ message: { required_error: 'Cover is required!' } }),
   tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
   metaKeywords: zod.string().array().nonempty({ message: 'Meta keywords is required!' }),
-  // Not required
   metaTitle: zod.string(),
   metaDescription: zod.string(),
 });
-
-// ----------------------------------------------------------------------
 
 export function PostNewEditForm({ currentPost }) {
   const router = useRouter();

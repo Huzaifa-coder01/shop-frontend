@@ -6,8 +6,6 @@ import { varAlpha, bgGradient, textGradient } from 'src/theme/styles';
 
 import { ComponentBlock, ComponentContainer } from '../../component-block';
 
-// ----------------------------------------------------------------------
-
 export function Gradient() {
   const theme = useTheme();
 

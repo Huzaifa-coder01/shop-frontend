@@ -4,8 +4,6 @@ import { CONFIG } from 'src/config-global';
 
 import { JwtResetPasswordView } from 'src/sections/auth/jwt/reset-password-view';
 
-// ----------------------------------------------------------------------
-
 const metadata = { title: `Reset Password | ${CONFIG.site.name}` };
 
 export default function Page() {
