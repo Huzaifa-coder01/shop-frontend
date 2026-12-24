@@ -29,6 +29,7 @@ import { CartItem, OrderSummary } from 'src/components/shop/ecommerce';
 import { EmptyState, LoadingState, ShopBreadcrumbs } from 'src/components/shop/common';
 
 import { useCart } from 'src/features/cart/use-cart';
+import { STICKY_TOP } from 'src/layouts/store/config-layout';
 import { getShippingFee } from 'src/features/cart/pricing';
 import { useCreateOrderMutation } from 'src/store/Reducer/shop-api';
 import { selectSavedCustomer, saveCustomerDetails, forgetCustomerDetails } from 'src/store/slices/browsing-slice';
@@ -98,8 +99,17 @@ export function CheckoutView() {
     control,
     setValue,
     handleSubmit,
-    formState: { isSubmitting, isDirty },
+    formState: { isSubmitting, isDirty, submitCount, errors },
   } = methods;
+
+  // The order button sits below the form, so bring the first field that needs fixing back into view
+  useEffect(() => {
+    if (!submitCount || !Object.keys(errors).length) return;
+    const field = document.querySelector('form [aria-invalid="true"]');
+    field?.focus({ preventScroll: true });
+    field?.scrollIntoView({ block: 'center' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitCount]);
 
   // Saved details load asynchronously (persisted store) — apply them if the shopper hasn't typed yet
   useEffect(() => {
@@ -185,7 +195,9 @@ export function CheckoutView() {
         </Alert>
       )}
 
-      <Box sx={{ display: 'grid', gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 400px' }, alignItems: 'start' }}>
+      <Box
+        sx={{ display: 'grid', gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 360px', lg: 'minmax(0, 1fr) 400px' }, alignItems: 'start' }}
+      >
         <Form methods={methods} onSubmit={onSubmit}>
           <Stack spacing={3}>
             <StepCard step={1} title="Contact information" subtitle="We’ll call to confirm your order before dispatch">
@@ -251,7 +263,7 @@ export function CheckoutView() {
                       value="standard"
                       checked={field.value === 'standard'}
                       onChange={field.onChange}
-                      icon="solar:box-bold-duotone"
+                      icon="solar:box-linear"
                       title="Standard Delivery"
                       description={`Within ${STORE_CITY} · ${shipping?.standardDays ?? '2-3 working days'}`}
                       extra={feeLabel('standard')}
@@ -261,7 +273,7 @@ export function CheckoutView() {
                       value="nationwide"
                       checked={field.value === 'nationwide'}
                       onChange={field.onChange}
-                      icon="solar:delivery-bold-duotone"
+                      icon="solar:delivery-linear"
                       title="Nationwide Delivery"
                       description={`All over Pakistan · ${shipping?.nationwideDays ?? '3-5 working days'}`}
                       extra={feeLabel('nationwide')}
@@ -283,7 +295,7 @@ export function CheckoutView() {
                       checked={field.value === 'COD'}
                       onChange={field.onChange}
                       disabled={payment && !payment.codEnabled}
-                      icon="solar:hand-money-bold-duotone"
+                      icon="solar:hand-money-linear"
                       title="Cash on Delivery"
                       description="Pay in cash when your parcel arrives"
                     />
@@ -293,7 +305,7 @@ export function CheckoutView() {
                       checked={field.value === 'Online'}
                       onChange={field.onChange}
                       disabled={!payment?.onlineEnabled}
-                      icon="solar:card-bold-duotone"
+                      icon="solar:card-linear"
                       title="Online Payment"
                       description={payment?.onlineEnabled ? 'Card, JazzCash or Easypaisa' : 'Coming soon — card, JazzCash & Easypaisa'}
                     />
@@ -305,13 +317,13 @@ export function CheckoutView() {
                   Prefer bank transfer? After placing your order, send payment to: <strong>{payment.bankDetails}</strong>
                 </Alert>
               )}
-              <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
+              <Divider sx={{ my: 2 }} />
               <Field.Checkbox name="rememberMe" label="Save my details on this device for faster checkout next time" />
             </StepCard>
           </Stack>
         </Form>
 
-        <Box sx={{ position: { md: 'sticky' }, top: { md: 176 } }}>
+        <Box sx={{ position: { md: 'sticky' }, top: { md: STICKY_TOP } }}>
           <OrderSummary
             totals={cart.totals}
             coupon={cart.coupon}
@@ -320,11 +332,12 @@ export function CheckoutView() {
             onRemoveCoupon={cart.clearCoupon}
             shipping={shipping}
             lines={
-              <Box sx={{ mb: 2, maxHeight: 320, overflowY: 'auto' }}>
-                {cart.lines.map((line) => (
-                  <CartItem key={line.key} compact line={line} />
-                ))}
-                <Divider sx={{ my: 1 }} />
+              <Box sx={{ mb: 2, borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}` }}>
+                <Box sx={{ maxHeight: { md: 400 }, overflowY: 'auto', pb: 1 }}>
+                  {cart.lines.map((line) => (
+                    <CartItem key={line.key} compact line={line} />
+                  ))}
+                </Box>
               </Box>
             }
             actions={

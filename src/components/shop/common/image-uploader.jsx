@@ -90,7 +90,7 @@ export function ImageUploader({ value = [], onChange, multiple = true, maxFiles 
           }}
         >
           <input {...getInputProps()} aria-label={`Upload ${label.toLowerCase()}`} />
-          <Iconify icon="solar:gallery-add-bold-duotone" width={40} sx={{ color: 'primary.main', mb: 1 }} />
+          <Iconify icon="solar:gallery-add-linear" width={40} sx={{ color: 'primary.main', mb: 1 }} />
           <Typography variant="subtitle2">{isDragActive ? 'Drop images here' : `Drag & drop or click to upload ${label.toLowerCase()}`}</Typography>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             JPG, PNG or WEBP · up to 8 MB{multiple ? ` · max ${maxFiles} images` : ''}

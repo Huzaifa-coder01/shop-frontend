@@ -23,8 +23,8 @@ import { useGetCustomerQuery, useUpdateCustomerMutation } from 'src/store/Reduce
 
 function Metric({ label, value }) {
   return (
-    <Box sx={{ textAlign: 'center', flex: 1 }}>
-      <Typography variant="h5" component="p">
+    <Box sx={{ textAlign: 'center', flex: '1 1 auto', px: 1 }}>
+      <Typography variant="subtitle1" component="p" noWrap>
         {value}
       </Typography>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -70,7 +70,7 @@ export function CustomerDetailsView() {
             variant="outlined"
             color={blocked ? 'primary' : 'error'}
             onClick={toggleBlock}
-            startIcon={<Iconify icon={blocked ? 'solar:lock-unlocked-bold' : 'solar:forbidden-circle-bold'} />}
+            startIcon={<Iconify icon={blocked ? 'solar:lock-unlocked-linear' : 'solar:forbidden-circle-linear'} />}
           >
             {blocked ? 'Unblock' : 'Block customer'}
           </Button>
@@ -81,7 +81,7 @@ export function CustomerDetailsView() {
         <Stack spacing={3}>
           <Card sx={{ ...adminCardSx, p: 3 }}>
             <Stack alignItems="center" spacing={1} sx={{ textAlign: 'center' }}>
-              <Avatar sx={{ width: 72, height: 72, fontSize: 26, fontWeight: 700, bgcolor: 'primary.main', color: 'secondary.lighter' }}>{initials(customer.name)}</Avatar>
+              <Avatar sx={{ width: 72, height: 72, fontSize: 26, fontWeight: 700, bgcolor: 'primary.main', color: 'common.white' }}>{initials(customer.name)}</Avatar>
               <Typography variant="h6">{customer.name}</Typography>
               <StatusChip status={customer.status} />
             </Stack>
@@ -90,26 +90,26 @@ export function CustomerDetailsView() {
               <Metric label="Spent" value={fPKR(customer.totalSpent)} />
               <Metric label="Avg. order" value={fPKR(avgOrder)} />
             </Stack>
-            <Divider sx={{ borderStyle: 'dashed', mb: 2 }} />
+            <Divider sx={{ mb: 2 }} />
             <Stack spacing={1.25}>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Iconify icon="solar:phone-bold" sx={{ color: 'text.secondary' }} />
+                <Iconify icon="solar:phone-linear" sx={{ color: 'text.secondary' }} />
                 <Link href={`tel:${customer.phone}`} variant="body2">
                   {customer.phone}
                 </Link>
               </Stack>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Iconify icon="solar:letter-bold" sx={{ color: 'text.secondary' }} />
+                <Iconify icon="solar:letter-linear" sx={{ color: 'text.secondary' }} />
                 <Typography variant="body2" noWrap>
                   {customer.email || 'No email'}
                 </Typography>
               </Stack>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Iconify icon="solar:map-point-bold" sx={{ color: 'text.secondary' }} />
+                <Iconify icon="solar:map-point-linear" sx={{ color: 'text.secondary' }} />
                 <Typography variant="body2">{customer.city}</Typography>
               </Stack>
               <Stack direction="row" spacing={1.5} alignItems="center">
-                <Iconify icon="solar:calendar-bold" sx={{ color: 'text.secondary' }} />
+                <Iconify icon="solar:calendar-linear" sx={{ color: 'text.secondary' }} />
                 <Typography variant="body2">Last order: {customer.lastOrderAt ? fShopDateTime(customer.lastOrderAt) : 'Never'}</Typography>
               </Stack>
             </Stack>
@@ -160,7 +160,7 @@ export function CustomerDetailsView() {
               <Box>
                 <Typography variant="subtitle2">{o.id}</Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {fShopDate(o.createdAt)} · {itemCount(o)} items
+                  {fShopDate(o.createdAt)} · {itemCount(o)} {itemCount(o) === 1 ? 'item' : 'items'}
                 </Typography>
               </Box>
               <Stack alignItems="flex-end" spacing={0.5}>

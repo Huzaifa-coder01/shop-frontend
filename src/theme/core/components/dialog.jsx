@@ -10,15 +10,15 @@ const MuiDialog = {
 };
 
 const MuiDialogTitle = {
-  styleOverrides: { root: ({ theme }) => ({ padding: theme.spacing(3) }) },
+  styleOverrides: { root: ({ theme }) => ({ padding: theme.spacing(2.5, 3) }) },
 };
 
 const MuiDialogContent = {
   styleOverrides: {
     root: ({ theme }) => ({ padding: theme.spacing(0, 3) }),
     dividers: ({ theme }) => ({
-      borderTop: 0,
-      borderBottomStyle: 'dashed',
+      // Room for the floating label of a first field, which would otherwise be clipped
+      paddingTop: theme.spacing(2.5),
       paddingBottom: theme.spacing(3),
     }),
   },
@@ -29,7 +29,7 @@ const MuiDialogActions = {
 
   styleOverrides: {
     root: ({ theme }) => ({
-      padding: theme.spacing(3),
+      padding: theme.spacing(2, 3),
       '& > :not(:first-of-type)': { marginLeft: theme.spacing(1.5) },
     }),
   },

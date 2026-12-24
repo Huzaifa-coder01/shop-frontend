@@ -14,6 +14,7 @@ import { CONFIG } from 'src/config-global';
 import { EmptyState, ErrorState, SectionHeading, ShopBreadcrumbs } from 'src/components/shop/common';
 import { ProductGrid } from 'src/components/shop/ecommerce';
 
+import { STICKY_TOP } from 'src/layouts/store/config-layout';
 import { getCatalogPage } from 'src/features/products/catalog-pages';
 import { trackProductView, selectRecentlyViewed } from 'src/store/slices/browsing-slice';
 import { useGetProductQuery, useGetReviewsQuery, useGetProductsQuery, useGetSettingsQuery } from 'src/store/Reducer/shop-api';
@@ -27,7 +28,7 @@ const FABRIC_SLUG = { Lawn: 'lawn', Cotton: 'cotton', 'Chiffon Dupatta': 'chiffo
 function DetailsSkeleton() {
   return (
     <Box aria-busy aria-label="Loading product" sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 1fr' } }}>
-      <Skeleton variant="rectangular" sx={{ aspectRatio: '4 / 5', height: 'auto', borderRadius: 2 }} />
+      <Skeleton variant="rectangular" sx={{ aspectRatio: '4 / 5', height: 'auto', borderRadius: 1 }} />
       <Box>
         <Skeleton height={60} width="80%" />
         <Skeleton height={30} width="40%" />
@@ -113,7 +114,7 @@ export function ProductDetailsView() {
         />
 
         <Box sx={{ display: 'grid', gap: { xs: 3, md: 6 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1.1fr 1fr' }, alignItems: 'start' }}>
-          <Box sx={{ position: { md: 'sticky' }, top: { md: 176 } }}>
+          <Box sx={{ position: { md: 'sticky' }, top: { md: STICKY_TOP } }}>
             <ProductGallery key={product.id} product={product} />
           </Box>
           <ProductSummary key={product.id} product={product} reviewCount={reviews.length} onShowReviews={showReviews} />
@@ -125,15 +126,15 @@ export function ProductDetailsView() {
 
         {!!related.length && (
           <Box component="section" aria-labelledby="related-title" sx={{ mt: { xs: 6, md: 10 } }}>
-            <SectionHeading id="related-title" title="You May Also Like" subtitle="More fabrics picked for you" />
-            <ProductGrid products={related} columns={{ xs: 2, md: 4 }} />
+            <SectionHeading id="related-title" title="You may also like" />
+            <ProductGrid rail products={related} columns={{ xs: 2, md: 4 }} />
           </Box>
         )}
 
         {!!recentlyViewed.length && (
           <Box component="section" aria-labelledby="recent-title" sx={{ mt: { xs: 6, md: 8 } }}>
-            <SectionHeading id="recent-title" title="Recently Viewed" align="left" />
-            <ProductGrid products={recentlyViewed} columns={{ xs: 2, md: 4 }} />
+            <SectionHeading id="recent-title" title="Recently viewed" />
+            <ProductGrid rail products={recentlyViewed} columns={{ xs: 2, md: 4 }} />
           </Box>
         )}
       </>

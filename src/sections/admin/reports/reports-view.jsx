@@ -32,10 +32,10 @@ const RANGES = [
 ];
 
 const TABS = [
-  { value: 'sales', label: 'Sales', icon: 'solar:wallet-money-bold-duotone' },
-  { value: 'orders', label: 'Orders', icon: 'solar:cart-large-2-bold-duotone' },
-  { value: 'products', label: 'Products', icon: 'solar:bag-4-bold-duotone' },
-  { value: 'customers', label: 'Customers', icon: 'solar:users-group-rounded-bold-duotone' },
+  { value: 'sales', label: 'Sales', icon: 'solar:wallet-money-linear' },
+  { value: 'orders', label: 'Orders', icon: 'solar:cart-large-2-linear' },
+  { value: 'products', label: 'Products', icon: 'solar:bag-4-linear' },
+  { value: 'customers', label: 'Customers', icon: 'solar:users-group-rounded-linear' },
 ];
 
 const grid = (columns) => ({ display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: columns } });
@@ -121,18 +121,19 @@ export function ReportsView() {
         columns={4}
         loading={isLoading}
         items={[
-          { title: 'Active products', total: inv.active, percent: inv.activeChange, icon: 'solar:check-circle-bold-duotone', color: 'success' },
-          { title: 'Drafts', total: inv.draft, percent: inv.draftChange, icon: 'solar:pen-bold-duotone', color: 'secondary' },
+          { title: 'Active products', total: inv.active, percent: inv.activeChange, icon: 'solar:check-circle-linear', color: 'success' },
+          { title: 'Drafts', total: inv.draft, percent: inv.draftChange, icon: 'solar:pen-linear', color: 'secondary' },
           {
             title: 'Low / out of stock',
             display: `${inv.lowStock ?? 0} / ${inv.outOfStock ?? 0}`,
             percent: inv.lowStockChange,
-            icon: 'solar:box-bold-duotone',
+            lowerIsBetter: true,
+            icon: 'solar:box-linear',
             color: 'warning',
             href: `${paths.admin.products.root}?status=Low Stock`,
             moduleLabel: 'Low stock products',
           },
-          { title: 'Stock value', display: fPKR(inv.stockValue), percent: inv.stockValueChange, icon: 'solar:wallet-money-bold-duotone', color: 'primary' },
+          { title: 'Stock value', display: fPKR(inv.stockValue), percent: inv.stockValueChange, icon: 'solar:wallet-money-linear', color: 'primary' },
         ]}
       />
       <Box sx={grid('2fr 1fr')}>
@@ -215,7 +216,7 @@ export function ReportsView() {
         <KpiGrid
           columns={1}
           loading={isLoading}
-          items={[{ title: `New customers · ${rangeLabel}`, total: s.newCustomers, percent: s.newCustomersChange, icon: 'solar:user-plus-bold-duotone', color: 'info' }]}
+          items={[{ title: `New customers · ${rangeLabel}`, total: s.newCustomers, percent: s.newCustomersChange, icon: 'solar:user-plus-linear', color: 'info' }]}
         />
         <ChartCard title="Customers by city" table={countTable(data?.cityBreakdown ?? [], 'City')}>
           <BarList items={data?.cityBreakdown ?? []} format={(v) => `${fCount(v)} orders`} />
@@ -239,7 +240,7 @@ export function ReportsView() {
                 </MenuItem>
               ))}
             </TextField>
-            <Button variant="outlined" color="inherit" onClick={exportReport} disabled={!series.length} startIcon={<Iconify icon="solar:export-bold" />}>
+            <Button variant="outlined" color="inherit" onClick={exportReport} disabled={!series.length} startIcon={<Iconify icon="solar:export-linear" />}>
               Export
             </Button>
           </>
@@ -251,15 +252,15 @@ export function ReportsView() {
         loading={isLoading}
         sx={{ mb: 3, opacity: isFetching && !isLoading ? 0.6 : 1, transition: 'opacity 0.2s' }}
         items={[
-          { title: 'Revenue', display: fPKR(s.revenue), percent: s.revenueChange, icon: 'solar:wallet-money-bold-duotone', color: 'primary' },
-          { title: 'Orders', total: s.orders, percent: s.ordersChange, icon: 'solar:cart-large-2-bold-duotone', color: 'info' },
-          { title: 'Average order value', display: fPKR(s.averageOrderValue), percent: s.averageOrderValueChange, icon: 'solar:tag-price-bold-duotone', color: 'secondary' },
-          { title: 'Units sold', total: s.unitsSold, percent: s.unitsSoldChange, icon: 'solar:bag-4-bold-duotone', color: 'success' },
+          { title: 'Revenue', display: fPKR(s.revenue), percent: s.revenueChange, icon: 'solar:wallet-money-linear', color: 'primary' },
+          { title: 'Orders', total: s.orders, percent: s.ordersChange, icon: 'solar:cart-large-2-linear', color: 'info' },
+          { title: 'Average order value', display: fPKR(s.averageOrderValue), percent: s.averageOrderValueChange, icon: 'solar:tag-price-linear', color: 'secondary' },
+          { title: 'Units sold', total: s.unitsSold, percent: s.unitsSoldChange, icon: 'solar:bag-4-linear', color: 'success' },
         ]}
       />
 
       <Card sx={{ ...adminCardSx, mb: 3 }}>
-        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" allowScrollButtonsMobile sx={{ px: 2 }} aria-label="Report type">
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" sx={{ px: 2 }} aria-label="Report type">
           {TABS.map((t) => (
             <Tab key={t.value} value={t.value} label={t.label} icon={<Iconify icon={t.icon} />} iconPosition="start" />
           ))}

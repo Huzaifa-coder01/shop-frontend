@@ -17,10 +17,11 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { PRICE_RANGES, AVAILABILITY_OPTIONS } from 'src/utils/constants';
 
 import { Iconify } from 'src/components/iconify';
-import { GoldDivider, ShopBreadcrumbs } from 'src/components/shop/common';
+import { ShopBreadcrumbs } from 'src/components/shop/common';
 import { ProductGrid, ProductSort, ProductFilters } from 'src/components/shop/ecommerce';
 
 import { SearchBar } from 'src/layouts/store/search-bar';
+import { STICKY_TOP, STORE_HEADER_HEIGHT } from 'src/layouts/store/config-layout';
 
 import { useProductListing } from 'src/features/products/use-product-listing';
 
@@ -65,13 +66,12 @@ export function ProductListingView({ page, isSearch = false }) {
         ]}
       />
 
-      <Box sx={{ mt: { xs: 2, md: 3 }, mb: { xs: 3, md: 4 } }}>
+      <Box sx={{ mt: { xs: 1.5, md: 2 }, mb: { xs: 2, md: 5 } }}>
         <Typography variant="h2" component="h1">
           {title}
         </Typography>
-        <GoldDivider align="left" sx={{ my: 1.5 }} />
         {description && (
-          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 640 }}>
+          <Typography variant="body1" sx={{ mt: 1, color: 'text.secondary', maxWidth: 640 }}>
             {description}
           </Typography>
         )}
@@ -86,8 +86,8 @@ export function ProductListingView({ page, isSearch = false }) {
             flexShrink: 0,
             display: { xs: 'none', md: 'block' },
             position: 'sticky',
-            top: 176,
-            maxHeight: 'calc(100vh - 196px)',
+            top: STICKY_TOP,
+            maxHeight: `calc(100vh - ${STICKY_TOP + 20}px)`,
             overflowY: 'auto',
             // overflow clips MUI's -11px FormControlLabel margin (and the checkbox ripple) without left padding
             pl: 1.5,
@@ -98,10 +98,34 @@ export function ProductListingView({ page, isSearch = false }) {
         </Box>
 
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1.5} sx={{ mb: 2 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            spacing={1.5}
+            sx={{
+              mb: 2,
+              // Phones and tablets: filter and sort stay reachable under the header while scrolling
+              position: { xs: 'sticky', md: 'static' },
+              top: STORE_HEADER_HEIGHT.xs,
+              zIndex: 2,
+              py: { xs: 1.25, md: 0 },
+              mx: { xs: -2, sm: -3, md: 0 },
+              px: { xs: 2, sm: 3, md: 0 },
+              bgcolor: 'background.default',
+              borderBottom: (theme) => ({ xs: `solid 1px ${theme.vars.palette.divider}`, md: 'none' }),
+            }}
+          >
             <Stack direction="row" alignItems="center" spacing={1.5}>
               <Badge badgeContent={activeFilterCount} color="primary" sx={{ display: { md: 'none' } }}>
-                <Button variant="outlined" color="inherit" onClick={filterDrawer.onTrue} startIcon={<Iconify icon="solar:filter-bold" />} aria-haspopup="dialog">
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  onClick={filterDrawer.onTrue}
+                  startIcon={<Iconify icon="solar:tuning-2-linear" />}
+                  aria-haspopup="dialog"
+                  sx={{ height: 40 }}
+                >
                   Filters
                 </Button>
               </Badge>
@@ -134,7 +158,7 @@ export function ProductListingView({ page, isSearch = false }) {
             loading={listing.isLoading}
             error={listing.isError}
             onRetry={listing.refetch}
-            columns={{ xs: 2, sm: 3, lg: 3, xl: 4 }}
+            columns={{ xs: 2, sm: 3, xl: 4 }}
             emptyTitle={isSearch && listing.query ? `No results for “${listing.query}”` : 'No products found'}
             emptyAction={
               activeFilterCount ? { actionLabel: 'Clear filters', onAction: listing.resetFilters } : { actionLabel: 'Browse all fabrics', actionHref: paths.shop.products }
@@ -148,7 +172,7 @@ export function ProductListingView({ page, isSearch = false }) {
               onChange={(_, value) => listing.setPage(value)}
               color="primary"
               shape="rounded"
-              sx={{ mt: 5, display: 'flex', justifyContent: 'center' }}
+              sx={{ mt: { xs: 5, md: 7 }, display: 'flex', justifyContent: 'center' }}
               getItemAriaLabel={(type, pageNumber) => (type === 'page' ? `Go to page ${pageNumber}` : `Go to ${type} page`)}
             />
           )}

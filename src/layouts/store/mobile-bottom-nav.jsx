@@ -16,7 +16,7 @@ import { openCartDrawer, selectCartCount } from 'src/store/slices/cart-slice';
 
 export const MOBILE_BOTTOM_NAV_HEIGHT = 64;
 
-const actionSx = { minWidth: 0, px: 0.5, '& .MuiBottomNavigationAction-label': { fontSize: 11, mt: 0.25 } };
+const actionSx = { minWidth: 0, px: 0.5, '& .MuiBottomNavigationAction-label': { fontSize: 11, mt: 0.25, '&.Mui-selected': { fontSize: 11, fontWeight: 600 } } };
 
 export function MobileBottomNav() {
   const dispatch = useDispatch();
@@ -35,13 +35,14 @@ export function MobileBottomNav() {
     <Paper
       component="nav"
       aria-label="Quick navigation"
-      elevation={8}
+      elevation={0}
       sx={{
         position: 'fixed',
         left: 0,
         right: 0,
         bottom: 0,
         zIndex: (theme) => theme.zIndex.appBar,
+        borderRadius: 0,
         display: { xs: 'block', md: 'none' },
         pb: 'env(safe-area-inset-bottom)',
         borderTop: (theme) => `solid 1px ${theme.vars.palette.divider}`,
@@ -72,7 +73,7 @@ export function MobileBottomNav() {
           component={RouterLink}
           href={paths.shop.wishlist}
           icon={
-            <Badge badgeContent={wishlistCount} color="secondary">
+            <Badge badgeContent={wishlistCount} color="primary">
               <Iconify icon="solar:heart-linear" width={22} />
             </Badge>
           }

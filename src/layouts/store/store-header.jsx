@@ -19,8 +19,6 @@ import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { varAlpha } from 'src/theme/styles';
-
 import { Iconify } from 'src/components/iconify';
 import { AppLogo } from 'src/components/shop/common';
 
@@ -30,6 +28,7 @@ import { selectWishlistIds } from 'src/store/slices/wishlist-slice';
 import { SearchBar } from './search-bar';
 import { MainNavigation } from './main-navigation';
 import { MobileNavDrawer } from './mobile-nav-drawer';
+import { STORE_HEADER_HEIGHT } from './config-layout';
 
 const ACCOUNT_LINKS = [
   { label: 'My Wishlist', href: paths.shop.wishlist, icon: 'solar:heart-linear' },
@@ -84,31 +83,30 @@ export function StoreHeader() {
         top: 0,
         zIndex: (theme) => theme.zIndex.appBar,
         color: 'text.primary',
-        backdropFilter: 'blur(10px)',
-        bgcolor: (theme) => varAlpha(theme.vars.palette.background.defaultChannel, 0.92),
+        bgcolor: 'background.paper',
         borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
       }}
     >
       <Container maxWidth="xl">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 80 }, gap: { xs: 0.5, md: 3 } }}>
+        <Toolbar disableGutters sx={{ minHeight: STORE_HEADER_HEIGHT, gap: { xs: 0.5, md: 1, lg: 3 } }}>
           <IconButton onClick={nav.onTrue} aria-label="Open menu" sx={{ display: { md: 'none' }, ml: -1 }}>
             <Iconify icon="solar:hamburger-menu-linear" width={24} />
           </IconButton>
 
           <AppLogo size={40} sx={{ mr: { xs: 'auto', md: 0 } }} />
 
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'center' }}>
-            <SearchBar sx={{ maxWidth: 520 }} />
-          </Box>
+          <MainNavigation sx={{ mr: 'auto', display: { xs: 'none', md: 'block' } }} />
 
-          <Stack direction="row" alignItems="center" spacing={{ xs: 0, sm: 0.5 }}>
-            <IconButton aria-label={search.value ? 'Close search' : 'Open search'} aria-expanded={search.value} onClick={search.onToggle} sx={{ display: { md: 'none' } }}>
+          <SearchBar sx={{ width: 240, flexShrink: 1, minWidth: 160, display: { xs: 'none', lg: 'block' } }} />
+
+          <Stack direction="row" alignItems="center" spacing={{ xs: 0, sm: 0.5, md: 0, lg: 0.5 }} sx={{ flexShrink: 0 }}>
+            <IconButton aria-label={search.value ? 'Close search' : 'Open search'} aria-expanded={search.value} onClick={search.onToggle} sx={{ display: { lg: 'none' } }}>
               <Iconify icon={search.value ? 'mingcute:close-line' : 'eva:search-fill'} width={22} />
             </IconButton>
 
             <Tooltip title="Wishlist">
-              <IconButton component={RouterLink} href={paths.shop.wishlist} aria-label={`Wishlist, ${wishlistCount} items`}>
-                <Badge badgeContent={wishlistCount} color="secondary">
+              <IconButton component={RouterLink} href={paths.shop.wishlist} aria-label={`Wishlist, ${wishlistCount} items`} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
+                <Badge badgeContent={wishlistCount} color="primary">
                   <Iconify icon="solar:heart-linear" width={24} />
                 </Badge>
               </IconButton>
@@ -128,14 +126,12 @@ export function StoreHeader() {
           </Stack>
         </Toolbar>
 
-        <Collapse in={search.value} unmountOnExit sx={{ display: { md: 'none' } }}>
+        <Collapse in={search.value} unmountOnExit sx={{ display: { lg: 'none' } }}>
           <Box sx={{ pb: 1.5 }}>
             <SearchBar autoFocus onDone={search.onFalse} />
           </Box>
         </Collapse>
       </Container>
-
-      <MainNavigation />
 
       <MobileNavDrawer open={nav.value} onClose={nav.onFalse} />
     </AppBar>

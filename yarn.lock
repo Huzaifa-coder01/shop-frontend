@@ -1340,6 +1340,11 @@
   resolved "https://registry.npmjs.org/@fontsource/public-sans/-/public-sans-5.0.18.tgz"
   integrity sha512-dYx/ULF7pRkjBO1ncCwIRXWWmI2oCsMsWxheHgjtNANm4+prtfq3gdGy3KOsuNcAhEKn6BQeIyg0hFqeoTpAaQ==
 
+"@fontsource/tenor-sans@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource/tenor-sans/-/tenor-sans-5.3.1.tgz"
+  integrity sha512-hWRAlW1ewCDfaX6RirxdLUyj9INV6MmhXUhcRC9zdnCzWLnrTI63kqZhRdBbNaWFjkRpJ34+5QGhzylQ2lUK5w==
+
 "@fullcalendar/core@^6.1.14", "@fullcalendar/core@~6.1.14":
   version "6.1.14"
   resolved "https://registry.npmjs.org/@fullcalendar/core/-/core-6.1.14.tgz"

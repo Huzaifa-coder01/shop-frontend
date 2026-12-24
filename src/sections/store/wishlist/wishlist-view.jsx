@@ -10,7 +10,7 @@ import { paths } from 'src/routes/paths';
 
 import { Iconify } from 'src/components/iconify';
 import { ProductGrid } from 'src/components/shop/ecommerce';
-import { EmptyState, GoldDivider, ShopBreadcrumbs } from 'src/components/shop/common';
+import { EmptyState, ShopBreadcrumbs } from 'src/components/shop/common';
 
 import { useWishlist } from 'src/features/cart/use-wishlist';
 import { useCartActions } from 'src/features/cart/use-cart';
@@ -41,9 +41,8 @@ export function WishlistView() {
           <Typography variant="h2" component="h1">
             My Wishlist
           </Typography>
-          <GoldDivider align="left" sx={{ my: 1.5 }} />
-          <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-            {items.length ? `${items.length} saved ${items.length === 1 ? 'item' : 'items'} — saved on this device` : 'Save your favourite fabrics to find them later.'}
+          <Typography variant="body1" sx={{ mt: 1, color: 'text.secondary' }}>
+            {items.length ? `${items.length} saved ${items.length === 1 ? 'item' : 'items'}, kept on this device` : 'Save your favourite fabrics to find them later.'}
           </Typography>
         </div>
 

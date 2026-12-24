@@ -21,10 +21,11 @@ export function OptionCard({ name, value, checked, onChange, title, description,
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.55 : 1,
         bgcolor: checked ? 'primary.lighter' : 'background.paper',
-        border: (theme) => `solid ${checked ? 2 : 1}px ${checked ? theme.vars.palette.primary.main : theme.vars.palette.divider}`,
+        border: (theme) => `solid 1px ${checked ? theme.vars.palette.primary.main : theme.vars.palette.grey[300]}`,
+        boxShadow: (theme) => (checked ? `inset 0 0 0 1px ${theme.vars.palette.primary.main}` : 'none'),
         transition: (theme) => theme.transitions.create(['border-color', 'background-color']),
         '&:hover': !disabled && { borderColor: 'primary.main' },
-        '&:focus-within': { outline: '2px solid', outlineColor: 'secondary.main', outlineOffset: 2 },
+        '&:focus-within': { outline: '2px solid', outlineColor: 'info.main', outlineOffset: 2 },
       }}
     >
       <Radio id={id} name={name} value={value} checked={checked} onChange={() => onChange(value)} disabled={disabled} sx={{ p: 0.5 }} />

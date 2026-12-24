@@ -33,9 +33,10 @@ const MuiTableRow = {
 
 const MuiTableCell = {
   styleOverrides: {
-    root: { borderBottomStyle: 'dashed' },
+    root: { borderBottomStyle: 'solid' },
     head: ({ theme }) => ({
-      fontSize: 14,
+      whiteSpace: 'nowrap',
+      fontSize: 13,
       color: theme.vars.palette.text.secondary,
       fontWeight: theme.typography.fontWeightSemiBold,
       backgroundColor: theme.vars.palette.background.neutral,

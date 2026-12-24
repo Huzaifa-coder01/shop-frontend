@@ -13,6 +13,8 @@ import { fPKR } from 'src/utils/currency';
 
 import { Iconify } from 'src/components/iconify';
 
+import { STICKY_TOP } from 'src/layouts/store/config-layout';
+
 import { ProductReviews } from './product-reviews';
 
 function BulletList({ items, icon = 'solar:check-circle-bold' }) {
@@ -20,7 +22,7 @@ function BulletList({ items, icon = 'solar:check-circle-bold' }) {
     <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
       {items.map((item) => (
         <Stack key={item} component="li" direction="row" spacing={1.25} alignItems="flex-start">
-          <Iconify icon={icon} width={18} sx={{ color: 'secondary.main', mt: 0.25, flexShrink: 0 }} />
+          <Iconify icon={icon} width={18} sx={{ color: 'primary.main', mt: 0.25, flexShrink: 0 }} />
           <Typography variant="body2">{item}</Typography>
         </Stack>
       ))}
@@ -35,7 +37,7 @@ function buildPanels(product, reviews, shipping) {
       value: 'description',
       label: 'Description',
       content: (
-        <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.9, maxWidth: 820 }}>
+        <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7, maxWidth: 680 }}>
           {product.description}
         </Typography>
       ),
@@ -95,12 +97,13 @@ export const ProductInfoTabs = forwardRef(({ product, reviews, shipping, tab, on
   const panels = buildPanels(product, reviews, shipping);
 
   return (
-    <Box ref={ref} sx={{ scrollMarginTop: 180 }}>
+    <Box ref={ref} sx={{ scrollMarginTop: STICKY_TOP }}>
       <Box sx={{ display: { xs: 'none', md: 'block' } }}>
         <Tabs
           value={tab}
           onChange={(_, value) => onTabChange(value)}
           variant="scrollable"
+          scrollButtons={false}
           aria-label="Product information"
           sx={{ borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}` }}
         >

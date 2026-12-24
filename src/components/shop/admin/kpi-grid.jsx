@@ -8,13 +8,14 @@ export function KpiGrid({ items, loading = false, columns = 3, sx }) {
     <Box
       sx={{
         display: 'grid',
-        gap: 2.5,
+        gap: { xs: 1.5, sm: 2, md: 2.5 },
         gridTemplateColumns: {
-          xs: 'minmax(0, 1fr)',
-          sm: `repeat(${Math.min(columns, 2)}, minmax(0, 1fr))`,
+          xs: `repeat(${Math.min(columns, 2)}, minmax(0, 1fr))`,
           md: `repeat(${Math.min(columns, 3)}, minmax(0, 1fr))`,
           lg: `repeat(${columns}, minmax(0, 1fr))`,
         },
+        // An odd last card fills its row while the grid has two columns
+        ...(columns > 1 && items.length % 2 === 1 && { '& > :last-child': { gridColumn: { xs: 'span 2', md: 'auto' } } }),
         ...sx,
       }}
     >

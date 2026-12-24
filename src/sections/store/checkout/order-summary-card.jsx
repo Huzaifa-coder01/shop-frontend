@@ -44,7 +44,7 @@ export function OrderSummaryCard({ order }) {
         ))}
       </Stack>
 
-      <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
+      <Divider sx={{ my: 2 }} />
 
       <Stack spacing={1}>
         <Row label="Subtotal" value={fPKR(order.subtotal)} />
@@ -53,11 +53,11 @@ export function OrderSummaryCard({ order }) {
         <Row label="Total" value={fPKR(order.total)} strong />
       </Stack>
 
-      <Divider sx={{ my: 2, borderStyle: 'dashed' }} />
+      <Divider sx={{ my: 2 }} />
 
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
         <Box>
-          <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          <Typography variant="body2" sx={{ mb: 0.5, color: 'text.secondary' }}>
             Deliver to
           </Typography>
           <Typography variant="subtitle2">{order.customer.name}</Typography>
@@ -67,7 +67,7 @@ export function OrderSummaryCard({ order }) {
           </Typography>
         </Box>
         <Box>
-          <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          <Typography variant="body2" sx={{ mb: 0.5, color: 'text.secondary' }}>
             Delivery & payment
           </Typography>
           <Typography variant="body2">{SHIPPING_METHODS.find((m) => m.value === order.shipping.method)?.label}</Typography>

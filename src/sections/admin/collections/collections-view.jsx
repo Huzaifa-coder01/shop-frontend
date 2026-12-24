@@ -75,7 +75,7 @@ function CollectionDrawer({ open, collection, products, onClose }) {
   const onSubmit = handleSubmit(async (values) => {
     const result = collection
       ? await updateCollection({ id: collection.id, ...values })
-      : await createCollection({ ...values, artwork: { base: '#F3EAD8', accent: '#6B1F2B', motif: 'damask' } });
+      : await createCollection({ ...values, artwork: { base: '#E3EFEA', accent: '#12493B', motif: 'damask' } });
     if (result.error) {
       toast.error(result.error.message);
       return;
@@ -273,7 +273,7 @@ export function CollectionsView() {
                   />
                 </Tooltip>
                 <IconButton aria-label={`Edit ${collection.name}`} onClick={() => setEditing(collection)}>
-                  <Iconify icon="solar:pen-bold" />
+                  <Iconify icon="solar:pen-linear" />
                 </IconButton>
                 <IconButton
                   color="error"
@@ -287,7 +287,7 @@ export function CollectionsView() {
                     })
                   }
                 >
-                  <Iconify icon="solar:trash-bin-trash-bold" />
+                  <Iconify icon="solar:trash-bin-trash-linear" />
                 </IconButton>
               </Stack>
             </Card>

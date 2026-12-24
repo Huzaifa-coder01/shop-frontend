@@ -31,7 +31,7 @@ const GROUPS = [
   {
     key: 'store',
     label: 'Store',
-    icon: 'solar:shop-2-bold-duotone',
+    icon: 'solar:shop-2-linear',
     description: 'Shown in the store footer, invoices and customer messages.',
     schema: zod.object({
       name: zod.string().trim().min(2, 'Store name is required'),
@@ -53,7 +53,7 @@ const GROUPS = [
   {
     key: 'shipping',
     label: 'Shipping',
-    icon: 'solar:delivery-bold-duotone',
+    icon: 'solar:delivery-linear',
     description: 'Delivery charges applied in the cart and checkout.',
     schema: zod.object({
       standardFee: zod.number().min(0),
@@ -73,7 +73,7 @@ const GROUPS = [
   {
     key: 'payment',
     label: 'Payment',
-    icon: 'solar:card-bold-duotone',
+    icon: 'solar:card-linear',
     description: 'Payment options offered at checkout.',
     schema: zod.object({ codEnabled: zod.boolean(), onlineEnabled: zod.boolean(), bankTransferEnabled: zod.boolean(), bankDetails: zod.string().optional() }),
     fields: [
@@ -86,7 +86,7 @@ const GROUPS = [
   {
     key: 'tax',
     label: 'Tax',
-    icon: 'solar:bill-list-bold-duotone',
+    icon: 'solar:bill-list-linear',
     description: 'Sales tax applied to orders.',
     schema: zod.object({ enabled: zod.boolean(), rate: zod.number().min(0).max(50, 'Maximum 50%'), pricesIncludeTax: zod.boolean() }),
     fields: [
@@ -98,7 +98,7 @@ const GROUPS = [
   {
     key: 'social',
     label: 'Social',
-    icon: 'solar:share-circle-bold-duotone',
+    icon: 'solar:share-circle-linear',
     description: 'Links shown in the store footer. Leave empty to hide.',
     schema: zod.object({ facebook: url, instagram: url, tiktok: url, youtube: url }),
     fields: [
@@ -111,7 +111,7 @@ const GROUPS = [
   {
     key: 'seo',
     label: 'SEO',
-    icon: 'solar:magnifer-bold-duotone',
+    icon: 'solar:magnifer-linear',
     description: 'How your store appears in Google search results.',
     schema: zod.object({
       title: zod.string().trim().min(10, 'At least 10 characters').max(70, 'Keep under 70 characters'),
@@ -127,7 +127,7 @@ const GROUPS = [
   {
     key: 'notifications',
     label: 'Notifications',
-    icon: 'solar:bell-bing-bold-duotone',
+    icon: 'solar:bell-bing-linear',
     description: 'Emails sent to the store team.',
     schema: zod.object({
       newOrderEmail: zod.boolean(),
@@ -207,7 +207,7 @@ function GroupForm({ group, values }) {
         <Button color="inherit" variant="outlined" disabled={!isDirty} onClick={() => reset(values)}>
           Discard
         </Button>
-        <LoadingButton type="submit" variant="contained" color="primary" loading={isSubmitting} disabled={!isDirty} startIcon={<Iconify icon="solar:diskette-bold" />}>
+        <LoadingButton type="submit" variant="contained" color="primary" loading={isSubmitting} disabled={!isDirty} startIcon={<Iconify icon="solar:diskette-linear" />}>
           Save changes
         </LoadingButton>
       </Stack>
@@ -247,7 +247,7 @@ export function SettingsView() {
               <Tab key={g.key} value={g.key} label={g.label} icon={<Iconify icon={g.icon} />} iconPosition="start" />
             ))}
           </Tabs>
-          <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" allowScrollButtonsMobile aria-label="Settings sections" sx={{ display: { md: 'none' } }}>
+          <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" aria-label="Settings sections" sx={{ px: 1, display: { md: 'none' } }}>
             {GROUPS.map((g) => (
               <Tab key={g.key} value={g.key} label={g.label} />
             ))}
@@ -273,7 +273,7 @@ export function SettingsView() {
                 variant="outlined"
                 color="error"
                 sx={{ flexShrink: 0 }}
-                startIcon={<Iconify icon="solar:restart-bold" />}
+                startIcon={<Iconify icon="solar:restart-linear" />}
                 onClick={() =>
                   confirm({
                     title: 'Reset all store data?',

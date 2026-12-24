@@ -84,7 +84,7 @@ export function CustomerListView() {
             variant="outlined"
             color="inherit"
             disabled={!rows.length}
-            startIcon={<Iconify icon="solar:export-bold" />}
+            startIcon={<Iconify icon="solar:export-linear" />}
             onClick={() =>
               exportToCsv(
                 'customers',
@@ -112,14 +112,14 @@ export function CustomerListView() {
         loading={summaryLoading}
         sx={{ mb: 3 }}
         items={[
-          { title: 'Total customers', total: summary?.total, percent: summary?.totalChange, icon: 'solar:users-group-rounded-bold-duotone', color: 'primary' },
-          { title: 'Repeat customers', total: summary?.repeat, percent: summary?.repeatChange, icon: 'solar:restart-bold-duotone', color: 'success' },
-          { title: 'New this month', total: summary?.newThisMonth, percent: summary?.newThisMonthChange, icon: 'solar:user-plus-bold-duotone', color: 'info' },
+          { title: 'Total customers', total: summary?.total, percent: summary?.totalChange, icon: 'solar:users-group-rounded-linear', color: 'primary' },
+          { title: 'Repeat customers', total: summary?.repeat, percent: summary?.repeatChange, icon: 'solar:restart-linear', color: 'success' },
+          { title: 'New this month', total: summary?.newThisMonth, percent: summary?.newThisMonthChange, icon: 'solar:user-plus-linear', color: 'info' },
           {
             title: 'Average lifetime spend',
             display: fPKR(summary?.averageSpend),
             percent: summary?.averageSpendChange,
-            icon: 'solar:wallet-money-bold-duotone',
+            icon: 'solar:wallet-money-linear',
             color: 'secondary',
           },
         ]}

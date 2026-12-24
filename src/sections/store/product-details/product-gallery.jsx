@@ -34,7 +34,7 @@ export function ProductGallery({ product }) {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row-reverse' }, gap: 1.5 }}>
-      <Box sx={{ flexGrow: 1, borderRadius: 2, overflow: 'hidden' }}>
+      <Box sx={{ flexGrow: 1, borderRadius: 1, overflow: 'hidden' }}>
         <Media
           key={active.key}
           src={active.src}
@@ -46,7 +46,12 @@ export function ProductGallery({ product }) {
       </Box>
 
       {slides.length > 1 && (
-        <ImageList cols={vertical ? 1 : slides.length} gap={10} aria-label="Product images" sx={{ m: 0, flexShrink: 0, width: { xs: 1, sm: 84 }, alignContent: 'start' }}>
+        <ImageList
+          cols={vertical ? 1 : Math.max(slides.length, 5)}
+          gap={10}
+          aria-label="Product images"
+          sx={{ m: 0, flexShrink: 0, width: { xs: 'auto', sm: 84 }, alignContent: 'start', p: 0.5 }}
+        >
           {slides.map((slide, i) => (
             <ImageListItem key={slide.key}>
               <ButtonBase
@@ -55,7 +60,7 @@ export function ProductGallery({ product }) {
                 aria-pressed={i === index}
                 sx={{
                   width: 1,
-                  borderRadius: 1.5,
+                  borderRadius: 1,
                   overflow: 'hidden',
                   outline: '2px solid',
                   outlineOffset: 2,

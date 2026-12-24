@@ -104,7 +104,7 @@ const MOTIFS = {
 
 function FabricArtBase({ artwork, label = 'Fabric pattern', width = 300, height = 400, sx, ...other }) {
   const id = useId().replace(/:/g, '');
-  const { base = '#F3EAD8', accent = '#6B1F2B', motif = 'floral' } = artwork ?? {};
+  const { base = '#E3EFEA', accent = '#12493B', motif = 'floral' } = artwork ?? {};
   const Motif = MOTIFS[motif] ?? MOTIFS.floral;
   const light = 'rgba(255,253,249,0.92)';
 

@@ -36,7 +36,7 @@ export function MobileNavDrawer({ open, onClose }) {
         onClick={onClose}
         selected={active}
         aria-current={active ? 'page' : undefined}
-        sx={{ borderRadius: 1, typography: 'body2', fontWeight: active ? 600 : 500, color: item.highlight ? 'error.main' : 'text.primary' }}
+        sx={{ minHeight: 44, borderRadius: 1, typography: 'body1', fontWeight: active ? 600 : 400, color: item.highlight ? 'error.main' : 'text.primary' }}
       >
         {item.title}
       </ListItemButton>
@@ -44,7 +44,7 @@ export function MobileNavDrawer({ open, onClose }) {
   };
 
   return (
-    <Drawer open={open} onClose={onClose} PaperProps={{ sx: { width: 300, bgcolor: 'background.default' } }}>
+    <Drawer open={open} onClose={onClose} PaperProps={{ sx: { width: 320, maxWidth: '86vw' } }}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 2 }}>
         <AppLogo size={38} />
         <IconButton onClick={onClose} aria-label="Close menu">
@@ -59,7 +59,7 @@ export function MobileNavDrawer({ open, onClose }) {
             key={group.label}
             dense
             subheader={
-              <ListSubheader disableSticky sx={{ bgcolor: 'transparent', typography: 'overline', color: 'secondary.dark', lineHeight: 3 }}>
+              <ListSubheader disableSticky sx={{ bgcolor: 'transparent', typography: 'subtitle2', color: 'text.secondary', lineHeight: 3 }}>
                 {group.label}
               </ListSubheader>
             }
@@ -71,17 +71,17 @@ export function MobileNavDrawer({ open, onClose }) {
 
       <Stack spacing={1} sx={{ mt: 'auto', p: 2 }}>
         {[
-          { label: 'My Wishlist', href: paths.shop.wishlist, icon: 'solar:heart-bold-duotone' },
-          { label: 'Track My Order', href: paths.shop.trackOrder, icon: 'solar:delivery-bold-duotone' },
+          { label: 'My Wishlist', href: paths.shop.wishlist, icon: 'solar:heart-linear' },
+          { label: 'Track My Order', href: paths.shop.trackOrder, icon: 'solar:delivery-linear' },
         ].map((link) => (
           <ListItemButton
             key={link.href}
             component={RouterLink}
             href={link.href}
             onClick={onClose}
-            sx={{ borderRadius: 1, border: (theme) => `solid 1px ${theme.vars.palette.divider}` }}
+            sx={{ minHeight: 48, borderRadius: 1, border: (theme) => `solid 1px ${theme.vars.palette.divider}` }}
           >
-            <Iconify icon={link.icon} sx={{ mr: 1.5, color: 'primary.main' }} />
+            <Iconify icon={link.icon} sx={{ mr: 1.5 }} />
             {link.label}
           </ListItemButton>
         ))}

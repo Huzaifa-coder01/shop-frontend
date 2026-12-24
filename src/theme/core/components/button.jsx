@@ -23,8 +23,7 @@ const MuiButtonBase = {
 
 const softVariant = {
   colors: COLORS.map((color) => ({
-    props: ({ ownerState }) =>
-      !ownerState.disabled && ownerState.variant === 'soft' && ownerState.color === color,
+    props: ({ ownerState }) => !ownerState.disabled && ownerState.variant === 'soft' && ownerState.color === color,
     style: ({ theme }) => ({
       color: theme.vars.palette[color].dark,
       backgroundColor: varAlpha(theme.vars.palette[color].mainChannel, 0.16),
@@ -55,15 +54,13 @@ const softVariant = {
 const MuiButton = {
   defaultProps: { color: 'inherit', disableElevation: true },
 
-  variants: [
-    ...[...softVariant.base, ...softVariant.colors],
-  ],
+  variants: [...[...softVariant.base, ...softVariant.colors]],
 
   styleOverrides: {
     contained: ({ theme, ownerState }) => {
       const styled = {
         colors: styleColors(ownerState, (color) => ({
-          '&:hover': { boxShadow: theme.customShadows[color] },
+          '&:hover': { boxShadow: 'none', backgroundColor: theme.vars.palette[color].dark },
         })),
         inheritColor: {
           ...(ownerState.color === 'inherit' &&
@@ -71,7 +68,7 @@ const MuiButton = {
               color: theme.vars.palette.common.white,
               backgroundColor: theme.vars.palette.grey[800],
               '&:hover': {
-                boxShadow: theme.customShadows.z8,
+                boxShadow: 'none',
                 backgroundColor: theme.vars.palette.grey[700],
               },
               [stylesMode.dark]: {
@@ -92,12 +89,12 @@ const MuiButton = {
         inheritColor: {
           ...(ownerState.color === 'inherit' &&
             !ownerState.disabled && {
-              borderColor: varAlpha(theme.vars.palette.grey['500Channel'], 0.32),
+              borderColor: theme.vars.palette.grey[400],
               '&:hover': { backgroundColor: theme.vars.palette.action.hover },
             }),
         },
         base: {
-          '&:hover': { borderColor: 'currentColor', boxShadow: '0 0 0 0.75px currentColor' },
+          '&:hover': { borderColor: 'currentColor' },
         },
       };
       return { ...styled.base, ...styled.inheritColor, ...styled.colors };
@@ -115,20 +112,14 @@ const MuiButton = {
     },
     sizeSmall: ({ ownerState }) => ({
       height: 30,
-      ...(ownerState.variant === 'text'
-        ? { paddingLeft: '4px', paddingRight: '4px' }
-        : { paddingLeft: '8px', paddingRight: '8px' }),
+      ...(ownerState.variant === 'text' ? { paddingLeft: '4px', paddingRight: '4px' } : { paddingLeft: '10px', paddingRight: '10px' }),
     }),
     sizeMedium: ({ ownerState }) => ({
-      ...(ownerState.variant === 'text'
-        ? { paddingLeft: '8px', paddingRight: '8px' }
-        : { paddingLeft: '12px', paddingRight: '12px' }),
+      ...(ownerState.variant === 'text' ? { paddingLeft: '8px', paddingRight: '8px' } : { paddingLeft: '16px', paddingRight: '16px' }),
     }),
     sizeLarge: ({ ownerState }) => ({
       height: 48,
-      ...(ownerState.variant === 'text'
-        ? { paddingLeft: '10px', paddingRight: '10px' }
-        : { paddingLeft: '16px', paddingRight: '16px' }),
+      ...(ownerState.variant === 'text' ? { paddingLeft: '10px', paddingRight: '10px' } : { paddingLeft: '24px', paddingRight: '24px' }),
     }),
   },
 };

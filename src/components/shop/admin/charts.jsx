@@ -12,6 +12,7 @@ import TableHead from '@mui/material/TableHead';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { fCount } from 'src/utils/formatters';
 import { fPKR, fPKRCompact } from 'src/utils/currency';
@@ -79,11 +80,13 @@ export function SeriesTable({ rows, labelHeader = 'Period', valueHeader = 'Value
 
 function useBaseOptions(categories, format) {
   const theme = useTheme();
+  const isPhone = useMediaQuery(theme.breakpoints.down('sm'));
+  const maxTicks = isPhone && categories.length > 7 ? 4 : 8;
   return {
     colors: [theme.palette.primary.main],
     xaxis: {
       categories,
-      tickAmount: Math.min(categories.length, 8),
+      tickAmount: Math.min(categories.length, maxTicks),
       crosshairs: { show: true, stroke: { color: theme.palette.text.disabled, width: 1, dashArray: 0 } },
       labels: { style: { colors: theme.palette.text.secondary }, hideOverlappingLabels: true, rotate: 0 },
       tooltip: { enabled: false },
@@ -132,6 +135,8 @@ export function CountColumnChart({ data, name = 'Orders', height = 240 }) {
     plotOptions: { bar: { columnWidth: '22px', borderRadius: 4, borderRadiusApplication: 'end' } },
     yaxis: { ...base.yaxis, forceNiceScale: true, decimalsInFloat: 0 },
   });
+
+  if (!data.some((d) => d.value)) return <EmptyState compact icon="solar:chart-2-linear" title="No orders in this period" />;
 
   return <Chart type="bar" height={height} series={[{ name, data: data.map((d) => d.value) }]} options={options} role="img" aria-label={`${name} per period chart`} />;
 }

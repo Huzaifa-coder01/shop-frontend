@@ -17,13 +17,13 @@ export function PriceDisplay({ price, salePrice, size = 'medium', showPercent = 
 
   return (
     <Stack direction="row" alignItems="baseline" flexWrap="wrap" columnGap={1} sx={{ position: 'relative', ...sx }}>
-      <Typography variant={variant.price} component="span" sx={{ color: onSale ? 'error.dark' : 'text.primary', fontWeight: 700 }}>
+      <Typography variant={variant.price} component="span" sx={{ color: onSale ? 'error.main' : 'text.primary', fontWeight: 600 }}>
         <VisuallyHidden>{onSale ? 'Sale price ' : 'Price '}</VisuallyHidden>
         {fPKR(onSale ? salePrice : price)}
       </Typography>
 
       {onSale && (
-        <Typography variant={variant.old} component="del" sx={{ color: 'text.disabled' }}>
+        <Typography variant={variant.old} component="del" sx={{ color: 'text.secondary' }}>
           <VisuallyHidden>Original price </VisuallyHidden>
           {fPKR(price)}
         </Typography>

@@ -12,7 +12,7 @@ import { RouterLink } from 'src/routes/components';
 import { BRAND } from 'src/utils/constants';
 
 import { Iconify } from 'src/components/iconify';
-import { AppLogo, FabricArt } from 'src/components/shop/common';
+import { AppLogo, Selvedge } from 'src/components/shop/common';
 
 import { useGetSettingsQuery } from 'src/store/Reducer/shop-api';
 import { useLayoutSection } from 'src/features/homepage/use-homepage';
@@ -36,7 +36,7 @@ export function StoreFooter() {
   // The footer can be hidden from the CMS; keep a minimal copyright line for legal clarity
   if (!section) {
     return (
-      <Box component="footer" sx={{ py: 3, textAlign: 'center', bgcolor: 'primary.darker', color: 'grey.400' }}>
+      <Box component="footer" sx={{ py: 3, textAlign: 'center', bgcolor: 'primary.darker', color: 'rgba(255, 255, 255, 0.72)' }}>
         <Typography variant="caption">
           © {new Date().getFullYear()} {BRAND.name}
         </Typography>
@@ -53,16 +53,14 @@ export function StoreFooter() {
   ].filter(Boolean);
 
   return (
-    <Box component="footer" sx={{ position: 'relative', bgcolor: 'primary.darker', color: 'grey.300', overflow: 'hidden' }}>
-      <Box aria-hidden sx={{ position: 'absolute', inset: 0, opacity: 0.07, pointerEvents: 'none' }}>
-        <FabricArt artwork={{ base: '#300C13', accent: '#D4B98A', motif: 'damask' }} width={1600} height={600} label="" />
-      </Box>
+    <Box component="footer" sx={{ bgcolor: 'primary.darker', color: 'rgba(255, 255, 255, 0.78)' }}>
+      <Selvedge />
 
-      <Container maxWidth="xl" sx={{ position: 'relative', pt: { xs: 6, md: 9 }, pb: 4 }}>
+      <Container maxWidth="xl" sx={{ pt: { xs: 5, md: 8 }, pb: 4 }}>
         <Unstable_Grid2 container spacing={{ xs: 4, md: 6 }}>
           <Unstable_Grid2 xs={12} md={4}>
             <AppLogo inverted size={48} />
-            <Typography variant="body2" sx={{ mt: 2.5, maxWidth: 360, lineHeight: 1.8 }}>
+            <Typography variant="body2" sx={{ mt: 2.5, maxWidth: 360, lineHeight: 1.7 }}>
               {section.content.about}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 3 }}>
@@ -74,7 +72,7 @@ export function StoreFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${BRAND.name} on ${social.label}`}
-                  sx={{ color: 'secondary.light', border: '1px solid', borderColor: 'rgba(212,185,138,0.35)', '&:hover': { bgcolor: 'rgba(212,185,138,0.12)' } }}
+                  sx={{ width: 44, height: 44, color: 'common.white', border: '1px solid rgba(255, 255, 255, 0.24)', '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' } }}
                 >
                   <Iconify icon={social.icon} width={18} />
                 </IconButton>
@@ -84,13 +82,13 @@ export function StoreFooter() {
 
           {FOOTER_LINKS.map((group) => (
             <Unstable_Grid2 key={group.heading} xs={6} sm={4} md={1.75}>
-              <Typography component="h2" variant="overline" sx={{ color: 'secondary.light', letterSpacing: '0.18em' }}>
+              <Typography component="h2" variant="subtitle2" sx={{ color: 'common.white' }}>
                 {group.heading}
               </Typography>
-              <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', p: 0, m: 0, mt: 2 }}>
+              <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', p: 0, m: 0, mt: 2 }}>
                 {group.items.map((item) => (
                   <li key={item.title}>
-                    <Link component={RouterLink} href={item.href} variant="body2" underline="hover" sx={{ color: 'grey.300', '&:hover': { color: 'common.white' } }}>
+                    <Link component={RouterLink} href={item.href} variant="body2" underline="hover" sx={{ color: 'inherit', '&:hover': { color: 'common.white' } }}>
                       {item.title}
                     </Link>
                   </li>
@@ -100,19 +98,19 @@ export function StoreFooter() {
           ))}
 
           <Unstable_Grid2 xs={12} sm={12} md={2.75}>
-            <Typography component="h2" variant="overline" sx={{ color: 'secondary.light', letterSpacing: '0.18em' }}>
-              Contact Us
+            <Typography component="h2" variant="subtitle2" sx={{ color: 'common.white' }}>
+              Contact us
             </Typography>
             <Stack component="address" spacing={1.5} sx={{ mt: 2, fontStyle: 'normal' }}>
               {contacts.map((item) => (
                 <Stack key={item.label} direction="row" spacing={1.25} alignItems="flex-start">
-                  <Iconify icon={item.icon} width={18} sx={{ color: 'secondary.main', mt: 0.25 }} />
+                  <Iconify icon={item.icon} width={18} sx={{ mt: 0.25, flexShrink: 0, opacity: 0.8 }} />
                   {item.href ? (
                     <Link
                       href={item.href}
                       variant="body2"
                       underline="hover"
-                      sx={{ color: 'grey.300' }}
+                      sx={{ minWidth: 0, color: 'inherit', overflowWrap: 'anywhere' }}
                       {...(item.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                     >
                       {item.label}
@@ -126,7 +124,7 @@ export function StoreFooter() {
           </Unstable_Grid2>
         </Unstable_Grid2>
 
-        <Divider sx={{ my: 4, borderColor: 'rgba(212,185,138,0.2)' }} />
+        <Divider sx={{ my: 4, borderColor: 'rgba(255, 255, 255, 0.16)' }} />
 
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems="center" justifyContent="space-between">
           <Typography variant="caption">
@@ -134,7 +132,7 @@ export function StoreFooter() {
           </Typography>
           <Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="center" useFlexGap>
             {PAYMENT_BADGES.map((badge) => (
-              <Box key={badge} sx={{ px: 1.25, py: 0.5, borderRadius: 0.75, typography: 'caption', border: '1px solid rgba(212,185,138,0.35)', color: 'secondary.lighter' }}>
+              <Box key={badge} sx={{ px: 1.25, py: 0.5, borderRadius: 0.75, typography: 'caption', border: '1px solid rgba(255, 255, 255, 0.24)' }}>
                 {badge}
               </Box>
             ))}

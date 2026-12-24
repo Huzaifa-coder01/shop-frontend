@@ -1,16 +1,17 @@
 import { memo } from 'react';
 
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Chip from '@mui/material/Chip';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import CardContent from '@mui/material/CardContent';
 
 import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
+
+import { colorHex } from 'src/utils/constants';
+import { discountPercent } from 'src/utils/currency';
 
 import { Iconify } from 'src/components/iconify';
 
@@ -20,116 +21,147 @@ import { isLowStock, getProductBadge } from 'src/features/products/product-utils
 import { WishlistButton } from './wishlist-button';
 import { ProductMedia, PriceDisplay } from '../common';
 
-const BADGE_COLORS = {
-  Sale: 'error',
-  New: 'primary',
-  Bestseller: 'secondary',
-  'Limited Stock': 'warning',
-};
+// Mouse users get a full button on hover; touch screens, which can't hover, get a compact one that is always there
+const CAN_HOVER = '@media (hover: hover)';
 
 function ProductCardBase({ product, onAddToCart, hideActions = false }) {
   const { add } = useCartActions();
   const href = paths.shop.product(product.id);
   const badge = getProductBadge(product);
+  const onSale = badge === 'Sale';
   const soldOut = product.stock <= 0;
+  const addLabel = `Add ${product.name} to cart`;
 
   const handleAdd = () => (onAddToCart ? onAddToCart(product) : add(product));
 
   return (
-    <Card
+    <Box
       component="article"
       className="media-hover"
       sx={{
         height: 1,
         display: 'flex',
         flexDirection: 'column',
-        borderRadius: 2,
-        boxShadow: 'none',
-        bgcolor: 'background.paper',
-        border: (theme) => `solid 1px ${theme.vars.palette.divider}`,
-        transition: (theme) => theme.transitions.create(['box-shadow', 'transform']),
-        '&:hover': { boxShadow: (theme) => theme.customShadows.z12, transform: { md: 'translateY(-2px)' } },
-        '&:hover .product-media img, &:hover .product-media svg': { transform: 'scale(1.04)' },
+        [CAN_HOVER]: {
+          '& .quick-add': { opacity: 0, transform: 'translateY(6px)' },
+          '&:hover .quick-add, &:focus-within .quick-add': { opacity: 1, transform: 'none' },
+        },
       }}
     >
       <Box sx={{ position: 'relative' }}>
-        <Link component={RouterLink} href={href} tabIndex={-1} aria-hidden>
-          <ProductMedia
-            product={product}
-            className="product-media"
-            sx={{ '& img, & svg': { transition: (theme) => theme.transitions.create('transform', { duration: 600 }) }, ...(soldOut && { opacity: 0.6 }) }}
-          />
+        <Link component={RouterLink} href={href} tabIndex={-1} aria-hidden sx={{ display: 'block' }}>
+          <ProductMedia product={product} sx={{ borderRadius: 1, ...(soldOut && { opacity: 0.55 }) }} />
         </Link>
 
-        {soldOut ? (
-          <Chip label="Sold Out" size="small" sx={{ ...chipSx, bgcolor: 'grey.800', color: 'common.white' }} />
-        ) : (
-          badge && <Chip label={badge} size="small" color={BADGE_COLORS[badge]} sx={chipSx} />
+        {(soldOut || badge) && (
+          <Box
+            component="span"
+            sx={{
+              top: 10,
+              left: 10,
+              px: 1,
+              py: 0.375,
+              fontSize: 12,
+              fontWeight: 600,
+              lineHeight: 1.4,
+              borderRadius: 0.5,
+              position: 'absolute',
+              color: onSale ? 'error.contrastText' : 'grey.900',
+              bgcolor: onSale ? 'error.main' : 'common.white',
+            }}
+          >
+            {(soldOut && 'Sold out') || (onSale && `−${discountPercent(product.price, product.salePrice)}%`) || badge}
+          </Box>
         )}
 
-        <WishlistButton product={product} size="small" sx={{ position: 'absolute', top: 10, right: 10 }} />
+        <WishlistButton product={product} size="small" sx={{ position: 'absolute', top: 8, right: 8, width: 36, height: 36 }} />
+
+        {!hideActions && !soldOut && (
+          <>
+            <Button
+              fullWidth
+              variant="contained"
+              color="primary"
+              className="quick-add"
+              onClick={handleAdd}
+              aria-label={addLabel}
+              sx={{
+                left: 10,
+                right: 10,
+                bottom: 10,
+                height: 42,
+                width: 'auto',
+                display: 'none',
+                position: 'absolute',
+                transition: (theme) => theme.transitions.create(['opacity', 'transform', 'background-color'], { duration: 180 }),
+                [CAN_HOVER]: { display: 'inline-flex' },
+              }}
+            >
+              Add to cart
+            </Button>
+
+            <IconButton
+              onClick={handleAdd}
+              aria-label={addLabel}
+              sx={{
+                right: 8,
+                bottom: 8,
+                width: 40,
+                height: 40,
+                position: 'absolute',
+                color: 'grey.900',
+                bgcolor: 'common.white',
+                '&:hover': { bgcolor: 'common.white' },
+                [CAN_HOVER]: { display: 'none' },
+              }}
+            >
+              <Iconify icon="solar:bag-4-linear" width={20} />
+            </IconButton>
+          </>
+        )}
       </Box>
 
-      <CardContent sx={{ p: { xs: 1.5, sm: 2 }, pb: { xs: '12px !important', sm: '16px !important' }, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
-        <Typography variant="caption" sx={{ color: 'secondary.dark', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }} noWrap>
-          {product.fabricType} · {product.suitType}
-        </Typography>
-
+      <Box sx={{ pt: 1.5, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         <Link
           component={RouterLink}
           href={href}
           color="inherit"
           underline="none"
-          variant="subtitle2"
           sx={{
-            mt: 0.5,
+            typography: 'body2',
+            fontWeight: 500,
+            overflow: 'hidden',
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-            minHeight: 44,
             fontSize: { sm: 15 },
-            '&:hover': { color: 'primary.main' },
+            '&:hover': { textDecoration: 'underline', textUnderlineOffset: 3 },
           }}
         >
           {product.name}
         </Link>
 
-        {product.subtitle && (
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontStyle: 'italic' }} noWrap>
-            {product.subtitle}
-          </Typography>
-        )}
+        <Typography variant="body2" sx={{ mt: 0.25, fontSize: 13, color: 'text.secondary' }} noWrap>
+          {product.fabricType}, {product.suitType?.toLowerCase()}
+        </Typography>
 
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 1, mb: hideActions ? 0 : 1.5 }}>
-          <PriceDisplay price={product.price} salePrice={product.salePrice} size="small" />
+        <PriceDisplay price={product.price} salePrice={product.salePrice} size="small" sx={{ mt: 0.75 }} />
+
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mt: 1, minHeight: 18 }}>
+          <Stack direction="row" spacing={0.5} role="img" aria-label={`Colours: ${(product.colors ?? []).join(', ')}`}>
+            {(product.colors ?? []).slice(0, 5).map((color) => (
+              <Box key={color} sx={{ width: 14, height: 14, borderRadius: 0.5, bgcolor: colorHex(color), border: '1px solid rgba(21, 27, 24, 0.16)' }} />
+            ))}
+          </Stack>
           {!soldOut && isLowStock(product) && (
-            <Typography variant="caption" sx={{ color: 'warning.dark', fontWeight: 600, display: { xs: 'none', sm: 'block' } }}>
-              {product.stock} left
+            <Typography variant="caption" sx={{ color: 'warning.dark', fontWeight: 600 }}>
+              Only {product.stock} left
             </Typography>
           )}
         </Stack>
-
-        {!hideActions && (
-          <Button
-            fullWidth
-            size="small"
-            variant={soldOut ? 'outlined' : 'contained'}
-            color="primary"
-            disabled={soldOut}
-            onClick={handleAdd}
-            startIcon={<Iconify icon={soldOut ? 'solar:bell-off-linear' : 'solar:bag-4-linear'} width={18} />}
-            aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart`}
-            sx={{ mt: 'auto', minHeight: 36 }}
-          >
-            {soldOut ? 'Sold Out' : 'Add to Cart'}
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+      </Box>
+    </Box>
   );
 }
-
-const chipSx = { position: 'absolute', top: 12, left: 12, height: 22, fontSize: 11, fontWeight: 700, borderRadius: 0.75, letterSpacing: '0.04em' };
 
 export const ProductCard = memo(ProductCardBase);

@@ -83,7 +83,7 @@ export function ProductEditView() {
         links={[{ name: 'Products', href: paths.admin.products.root }, { name: product.name }]}
         actions={
           product.status === 'Active' && (
-            <Button href={paths.shop.product(product.id)} target="_blank" rel="noopener" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:eye-bold" />}>
+            <Button href={paths.shop.product(product.id)} target="_blank" rel="noopener" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:eye-linear" />}>
               View in store
             </Button>
           )

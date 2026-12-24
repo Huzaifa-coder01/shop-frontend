@@ -19,8 +19,8 @@ export const common = createPaletteChannel(COLORS.common);
 
 export const text = {
   light: createPaletteChannel({
-    primary: '#2D2523',
-    secondary: '#6E625E',
+    primary: grey[900],
+    secondary: grey[600],
     disabled: grey[500],
   }),
   dark: createPaletteChannel({
@@ -32,14 +32,14 @@ export const text = {
 
 export const background = {
   light: createPaletteChannel({
-    paper: '#FFFDF9',
-    default: '#F8F4EF',
-    neutral: '#F1EAE1',
+    paper: '#FFFFFF',
+    default: '#FFFFFF',
+    neutral: grey[100],
   }),
   dark: createPaletteChannel({
     paper: grey[800],
     default: grey[900],
-    neutral: '#28323D',
+    neutral: '#2C3530',
   }),
 };
 

@@ -11,9 +11,8 @@ export function StatusTabs({ value, onChange, options, ariaLabel = 'Filter by st
       value={value}
       onChange={(_, next) => onChange(next)}
       variant="scrollable"
-      allowScrollButtonsMobile
       aria-label={ariaLabel}
-      sx={{ px: 2.5, boxShadow: (theme) => `inset 0 -2px 0 0 ${theme.vars.palette.divider}` }}
+      sx={{ px: { xs: 2, md: 2.5 }, boxShadow: (theme) => `inset 0 -1px 0 0 ${theme.vars.palette.divider}` }}
     >
       {options.map((option) => (
         <Tab

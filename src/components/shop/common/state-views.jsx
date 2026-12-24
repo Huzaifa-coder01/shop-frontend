@@ -65,7 +65,7 @@ export function ErrorState({ title = 'Something went wrong', description = 'Plea
       sx={sx}
       action={
         onRetry && (
-          <Button variant="outlined" color="primary" onClick={onRetry} startIcon={<Iconify icon="solar:restart-bold" />}>
+          <Button variant="outlined" color="primary" onClick={onRetry} startIcon={<Iconify icon="solar:restart-linear" />}>
             Try again
           </Button>
         )
@@ -94,7 +94,7 @@ export function ProductGridSkeleton({ count = 8, columns = { xs: 2, sm: 3, md: 4
     >
       {Array.from({ length: count }, (_, index) => (
         <Box key={index}>
-          <Skeleton variant="rectangular" sx={{ aspectRatio: '3 / 4', height: 'auto', borderRadius: 2 }} />
+          <Skeleton variant="rectangular" sx={{ aspectRatio: '3 / 4', height: 'auto', borderRadius: 1 }} />
           <Skeleton sx={{ mt: 1.5, width: '80%' }} />
           <Skeleton sx={{ width: '40%' }} />
         </Box>

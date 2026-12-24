@@ -1,63 +1,63 @@
 {
   "primary": {
-    "lighter": "#F4DDE0",
-    "light": "#B5525F",
-    "main": "#6B1F2B",
-    "dark": "#4E1520",
-    "darker": "#300C13",
+    "lighter": "#E3EFEA",
+    "light": "#5B9782",
+    "main": "#12493B",
+    "dark": "#0C352B",
+    "darker": "#08241D",
     "contrastText": "#FFFFFF"
   },
   "secondary": {
-    "lighter": "#F5EBDA",
-    "light": "#D4B98A",
-    "main": "#B08D57",
-    "dark": "#8A6B3C",
-    "darker": "#5C4526",
-    "contrastText": "#2D2523"
+    "lighter": "#E6E9F4",
+    "light": "#8A96C8",
+    "main": "#3D4A8A",
+    "dark": "#2B3567",
+    "darker": "#1A2146",
+    "contrastText": "#FFFFFF"
   },
   "info": {
-    "lighter": "#CAFDF5",
-    "light": "#61F3F3",
-    "main": "#00B8D9",
-    "dark": "#006C9C",
-    "darker": "#003768",
+    "lighter": "#E0EEF9",
+    "light": "#6FAEDD",
+    "main": "#1F6FB2",
+    "dark": "#154F80",
+    "darker": "#0B304F",
     "contrastText": "#FFFFFF"
   },
   "success": {
-    "lighter": "#D3FCD2",
-    "light": "#77ED8B",
-    "main": "#22C55E",
-    "dark": "#118D57",
-    "darker": "#065E49",
-    "contrastText": "#ffffff"
+    "lighter": "#DFF5E7",
+    "light": "#6CCB8E",
+    "main": "#1F9254",
+    "dark": "#146B3C",
+    "darker": "#0B4226",
+    "contrastText": "#FFFFFF"
   },
   "warning": {
-    "lighter": "#FFF5CC",
-    "light": "#FFD666",
-    "main": "#FFAB00",
-    "dark": "#B76E00",
-    "darker": "#7A4100",
-    "contrastText": "#1C252E"
+    "lighter": "#FFF3D6",
+    "light": "#F7C65B",
+    "main": "#D98A00",
+    "dark": "#8F5800",
+    "darker": "#5E3A00",
+    "contrastText": "#151B18"
   },
   "error": {
-    "lighter": "#FFE9D5",
-    "light": "#FFAC82",
-    "main": "#FF5630",
-    "dark": "#B71D18",
-    "darker": "#7A0916",
+    "lighter": "#FBE5E4",
+    "light": "#E88A85",
+    "main": "#C62F2F",
+    "dark": "#961F22",
+    "darker": "#5E1013",
     "contrastText": "#FFFFFF"
   },
   "grey": {
-    "50": "#FCFDFD",
-    "100": "#F9FAFB",
-    "200": "#F4F6F8",
-    "300": "#DFE3E8",
-    "400": "#C4CDD5",
-    "500": "#919EAB",
-    "600": "#637381",
-    "700": "#454F5B",
-    "800": "#1C252E",
-    "900": "#141A21"
+    "50": "#FAFBFA",
+    "100": "#F4F6F5",
+    "200": "#EBEEEC",
+    "300": "#DDE2DF",
+    "400": "#BFC8C3",
+    "500": "#8C9792",
+    "600": "#5F6A65",
+    "700": "#424C47",
+    "800": "#232B27",
+    "900": "#151B18"
   },
   "common": {
     "black": "#000000",

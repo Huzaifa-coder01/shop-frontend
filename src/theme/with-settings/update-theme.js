@@ -2,7 +2,7 @@ import COLORS from '../core/colors.json';
 import PRIMARY_COLOR from './primary-color.json';
 import { components as coreComponents } from '../core/components';
 import { hexToRgbChannel, createPaletteChannel } from '../styles';
-import { grey as coreGreyPalette, primary as corePrimaryPalette } from '../core/palette';
+import { grey as coreGreyPalette, primary as corePrimaryPalette, background as coreBackground } from '../core/palette';
 import { createShadowColor, customShadows as coreCustomShadows } from '../core/custom-shadows';
 
 export function updateCoreWithSettings(theme, settings) {
@@ -32,10 +32,7 @@ export function updateCoreWithSettings(theme, settings) {
     },
     customShadows: {
       ...customShadows,
-      primary:
-        settings.primaryColor === 'default'
-          ? coreCustomShadows('light').primary
-          : createShadowColor(getPalettePrimary(settings.primaryColor).mainChannel),
+      primary: settings.primaryColor === 'default' ? coreCustomShadows('light').primary : createShadowColor(getPalettePrimary(settings.primaryColor).mainChannel),
     },
   };
 }
@@ -88,5 +85,5 @@ function getPalettePrimary(primaryColorName) {
 }
 
 function getBackgroundDefault(contrast) {
-  return contrast === 'default' ? '#F8F4EF' : coreGreyPalette[200];
+  return contrast === 'default' ? coreBackground.light.default : coreGreyPalette[200];
 }

@@ -184,18 +184,22 @@ export function CategoriesView() {
         onReorder={handleReorder}
         renderItem={(category, { handle, moveUp, moveDown }) => (
           <Card sx={{ ...adminCardSx, p: 1.5, opacity: category.enabled ? 1 : 0.65 }}>
-            <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 2 }}>
+            <Stack direction="row" alignItems="center" spacing={{ xs: 0.5, sm: 2 }}>
               {handle}
-              <Media src={category.image} artwork={category.artwork} alt="" ratio="1 / 1" sx={{ width: 56, borderRadius: 1, flexShrink: 0 }} />
-              <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+              <Media src={category.image} artwork={category.artwork} alt="" ratio="1 / 1" sx={{ width: { xs: 44, sm: 56 }, borderRadius: 1, flexShrink: 0 }} />
+              <Box sx={{ minWidth: 0, flexGrow: 1, pl: { xs: 1, sm: 0 } }}>
                 <Stack direction="row" alignItems="center" spacing={1}>
-                  <Typography variant="subtitle1" noWrap>
+                  <Typography variant="subtitle1" noWrap sx={{ fontSize: { xs: 14, sm: 16 } }}>
                     {category.name}
                   </Typography>
                   {!category.enabled && <Chip size="small" label="Hidden" />}
                 </Stack>
                 <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} noWrap>
-                  {category.group}: {category.filterValue} · {countCategoryProducts(category, products)} products · {categoryHref(category)}
+                  {countCategoryProducts(category, products)} products
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                    {' '}
+                    · {category.group}: {category.filterValue} · {categoryHref(category)}
+                  </Box>
                 </Typography>
               </Box>
               <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
@@ -204,12 +208,13 @@ export function CategoriesView() {
               <Tooltip title={category.enabled ? 'Visible on store' : 'Hidden from store'}>
                 <Switch checked={category.enabled} onChange={() => toggle(category)} inputProps={{ 'aria-label': `Show ${category.name} on store` }} />
               </Tooltip>
-              <IconButton aria-label={`Edit ${category.name}`} onClick={() => setEditing(category)}>
-                <Iconify icon="solar:pen-bold" />
+              <IconButton aria-label={`Edit ${category.name}`} onClick={() => setEditing(category)} sx={{ px: { xs: 0.5, sm: 1 } }}>
+                <Iconify icon="solar:pen-linear" />
               </IconButton>
               <IconButton
                 aria-label={`Delete ${category.name}`}
                 color="error"
+                sx={{ px: { xs: 0.5, sm: 1 } }}
                 onClick={() =>
                   confirm({
                     title: `Delete “${category.name}”?`,
@@ -219,7 +224,7 @@ export function CategoriesView() {
                   })
                 }
               >
-                <Iconify icon="solar:trash-bin-trash-bold" />
+                <Iconify icon="solar:trash-bin-trash-linear" />
               </IconButton>
             </Stack>
           </Card>
@@ -235,7 +240,7 @@ export function CategoriesView() {
         links={[{ name: 'Categories' }]}
         actions={
           <>
-            <Button href={paths.shop.root} target="_blank" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:eye-bold" />}>
+            <Button href={paths.shop.root} target="_blank" variant="outlined" color="inherit" startIcon={<Iconify icon="solar:eye-linear" />}>
               Preview
             </Button>
             <Button variant="contained" color="primary" onClick={() => setEditing({})} startIcon={<Iconify icon="mingcute:add-line" />}>

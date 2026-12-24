@@ -131,7 +131,7 @@ function BadgesField({ control }) {
               <Iconify icon="eva:arrow-ios-upward-fill" />
             </IconButton>
             <IconButton size="small" aria-label="Remove badge" color="error" onClick={() => remove(index)}>
-              <Iconify icon="solar:trash-bin-trash-bold" />
+              <Iconify icon="solar:trash-bin-trash-linear" />
             </IconButton>
           </Stack>
         </Stack>
@@ -258,9 +258,11 @@ export function SectionEditorDialog({ section, collections = [], banners = [], o
                 <Typography variant="h6" component="span" sx={{ display: 'block' }}>
                   Edit {section.title}
                 </Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {meta?.label}
-                </Typography>
+                {meta?.label !== section.title && (
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    {meta?.label}
+                  </Typography>
+                )}
               </Box>
             </Stack>
           </DialogTitle>

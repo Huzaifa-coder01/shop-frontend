@@ -27,8 +27,8 @@ export function AdminLayout({ children }) {
   const badges = useAdminBadges();
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-      <Drawer variant="permanent" open sx={{ display: { xs: 'none', lg: 'block' } }} PaperProps={{ sx: { width: ADMIN_SIDEBAR_WIDTH, border: 'none' } }}>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.neutral' }}>
+      <Drawer variant="permanent" open sx={{ display: { xs: 'none', lg: 'block' } }} PaperProps={{ sx: { width: ADMIN_SIDEBAR_WIDTH } }}>
         <AdminSidebar badges={badges} />
       </Drawer>
 
@@ -38,14 +38,14 @@ export function AdminLayout({ children }) {
         onClose={nav.onFalse}
         ModalProps={{ keepMounted: true }}
         sx={{ display: { lg: 'none' } }}
-        PaperProps={{ sx: { width: ADMIN_SIDEBAR_WIDTH, border: 'none' } }}
+        PaperProps={{ sx: { width: ADMIN_SIDEBAR_WIDTH, maxWidth: '86vw' } }}
       >
         <AdminSidebar badges={badges} onNavigate={nav.onFalse} />
       </Drawer>
 
       <AdminHeader onOpenNav={nav.onTrue} badges={badges} />
 
-      <Box component="main" sx={{ ml: { lg: `${ADMIN_SIDEBAR_WIDTH}px` }, px: { xs: 2, sm: 3, lg: 4 }, py: { xs: 3, md: 4 }, maxWidth: { xl: 1600 + ADMIN_SIDEBAR_WIDTH } }}>
+      <Box component="main" sx={{ ml: { lg: `${ADMIN_SIDEBAR_WIDTH}px` }, px: { xs: 2, sm: 3, lg: 4 }, py: { xs: 2.5, md: 4 }, maxWidth: { xl: 1600 + ADMIN_SIDEBAR_WIDTH } }}>
         <Suspense fallback={<LoadingState />}>{children}</Suspense>
       </Box>
     </Box>

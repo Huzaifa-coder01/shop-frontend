@@ -5,8 +5,6 @@ import Fade from '@mui/material/Fade';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { Iconify } from 'src/components/iconify';
-
 import { useLayoutSection } from 'src/features/homepage/use-homepage';
 
 const ROTATE_MS = 4500;
@@ -25,22 +23,18 @@ export function AnnouncementBar() {
   if (!messages.length) return null;
 
   return (
-    <Box component="aside" aria-label="Store announcements" sx={{ bgcolor: 'primary.darker', color: 'secondary.lighter', py: 0.9, px: 2 }}>
-      <Stack direction="row" justifyContent="center" alignItems="center" spacing={2} sx={{ display: { xs: 'none', md: 'flex' } }}>
-        {messages.map((message, i) => (
-          <Stack key={message} direction="row" alignItems="center" spacing={2}>
-            {i > 0 && <Box aria-hidden sx={{ width: 4, height: 4, bgcolor: 'secondary.main', transform: 'rotate(45deg)' }} />}
-            <Typography variant="caption" sx={{ letterSpacing: '0.08em', fontWeight: 500 }}>
-              {message}
-            </Typography>
-          </Stack>
+    <Box component="aside" aria-label="Store announcements" sx={{ bgcolor: 'primary.main', color: 'common.white', py: 1, px: 2 }}>
+      <Stack direction="row" justifyContent="center" spacing={6} sx={{ display: { xs: 'none', md: 'flex' } }}>
+        {messages.map((message) => (
+          <Typography key={message} variant="body2" sx={{ fontSize: 13, lineHeight: 1.4 }}>
+            {message}
+          </Typography>
         ))}
       </Stack>
 
-      <Stack direction="row" justifyContent="center" alignItems="center" spacing={1} sx={{ display: { xs: 'flex', md: 'none' }, minHeight: 18 }} aria-live="polite">
-        <Iconify icon="solar:star-shine-bold" width={12} sx={{ color: 'secondary.main' }} />
+      <Stack direction="row" justifyContent="center" sx={{ display: { xs: 'flex', md: 'none' } }} aria-live="polite">
         <Fade in key={index} timeout={500}>
-          <Typography variant="caption" noWrap sx={{ letterSpacing: '0.04em', fontWeight: 500 }}>
+          <Typography variant="body2" noWrap sx={{ fontSize: 13, lineHeight: 1.4 }}>
             {messages[index % messages.length]}
           </Typography>
         </Fade>

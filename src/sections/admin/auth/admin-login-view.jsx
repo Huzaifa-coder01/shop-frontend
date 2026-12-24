@@ -25,7 +25,7 @@ import { CONFIG } from 'src/config-global';
 import { toast } from 'src/components/snackbar';
 import { Iconify } from 'src/components/iconify';
 import { Form, Field } from 'src/components/hook-form';
-import { Media, AppLogo, GoldDivider } from 'src/components/shop/common';
+import { Media, AppLogo } from 'src/components/shop/common';
 
 import { DEMO_ADMIN_CREDENTIALS } from 'src/data/mock-admins';
 import { useAdminSession } from 'src/features/admin/use-admin-session';
@@ -36,9 +36,9 @@ const LoginSchema = zod.object({
 });
 
 const HIGHLIGHTS = [
-  { icon: 'solar:cart-large-2-bold-duotone', text: 'Manage orders and deliveries' },
-  { icon: 'solar:bag-4-bold-duotone', text: 'Update products, prices and stock' },
-  { icon: 'solar:monitor-smartphone-bold-duotone', text: 'Control your homepage in real time' },
+  { icon: 'solar:cart-large-2-linear', text: 'Manage orders and deliveries' },
+  { icon: 'solar:bag-4-linear', text: 'Update products, prices and stock' },
+  { icon: 'solar:monitor-smartphone-linear', text: 'Control your homepage in real time' },
 ];
 
 // Only allow returning to admin pages (prevents open redirects)
@@ -85,19 +85,18 @@ export function AdminLoginView() {
       <Box sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 1fr', lg: '1.1fr 1fr' }, bgcolor: 'background.default' }}>
         <Box sx={{ position: 'relative', display: { xs: 'none', md: 'block' }, bgcolor: 'primary.darker', overflow: 'hidden' }}>
           <Media src="/assets/images/shop/hero/hero-white-dupatta.jpg" alt="" ratio="auto" sx={{ position: 'absolute', inset: 0, '& img': { objectPosition: '50% 25%' } }} />
-          <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(48,12,19,0.35) 0%, rgba(48,12,19,0.92) 70%)' }} />
+          <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8, 36, 29, 0.3) 0%, rgba(8, 36, 29, 0.9) 78%)' }} />
           <Stack justifyContent="space-between" sx={{ position: 'relative', height: 1, p: 6, color: 'common.white' }}>
             <AppLogo href={paths.shop.root} inverted size={48} />
             <Box>
               <Typography variant="h2" sx={{ maxWidth: 440 }}>
-                Run your store with grace.
+                Run your store from one place.
               </Typography>
-              <GoldDivider align="left" sx={{ my: 2 }} />
-              <Stack spacing={1.5}>
+              <Stack spacing={1.5} sx={{ mt: 3 }}>
                 {HIGHLIGHTS.map((item) => (
                   <Stack key={item.text} direction="row" spacing={1.5} alignItems="center">
-                    <Iconify icon={item.icon} width={24} sx={{ color: 'secondary.light' }} />
-                    <Typography variant="body1" sx={{ color: 'grey.300' }}>
+                    <Iconify icon={item.icon} width={24} />
+                    <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.88)' }}>
                       {item.text}
                     </Typography>
                   </Stack>
@@ -113,10 +112,7 @@ export function AdminLoginView() {
               <AppLogo href={paths.shop.root} size={44} />
             </Box>
 
-            <Typography variant="overline" sx={{ color: 'secondary.dark', letterSpacing: '0.2em' }}>
-              Admin Panel
-            </Typography>
-            <Typography variant="h3" component="h1" sx={{ mt: 0.5 }}>
+            <Typography variant="h3" component="h1">
               Sign in
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1, mb: 4 }}>
@@ -141,7 +137,7 @@ export function AdminLoginView() {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton onClick={showPassword.onToggle} edge="end" aria-label={showPassword.value ? 'Hide password' : 'Show password'}>
-                          <Iconify icon={showPassword.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                          <Iconify icon={showPassword.value ? 'solar:eye-linear' : 'solar:eye-closed-linear'} />
                         </IconButton>
                       </InputAdornment>
                     ),
@@ -156,8 +152,8 @@ export function AdminLoginView() {
 
             <Alert
               severity="info"
-              icon={<Iconify icon="solar:key-minimalistic-square-bold-duotone" />}
-              sx={{ mt: 3, bgcolor: 'secondary.lighter', color: 'secondary.darker', '& .MuiAlert-icon': { color: 'secondary.dark' } }}
+              icon={<Iconify icon="solar:key-minimalistic-square-linear" />}
+              sx={{ mt: 3, bgcolor: 'background.neutral', color: 'text.primary', '& .MuiAlert-icon': { color: 'text.secondary' } }}
               action={
                 <Button size="small" color="inherit" onClick={fillDemo}>
                   Use

@@ -83,7 +83,7 @@ export function ProductReviews({ product, reviews }) {
                 <LinearProgress
                   variant="determinate"
                   value={reviews.length ? (count / reviews.length) * 100 : 0}
-                  color="secondary"
+                  color="primary"
                   sx={{ flexGrow: 1, height: 6, borderRadius: 1 }}
                   aria-label={`${count} ${star} star reviews`}
                 />
@@ -99,14 +99,14 @@ export function ProductReviews({ product, reviews }) {
 
       <Box>
         {reviews.length ? (
-          <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />} spacing={2.5}>
+          <Stack divider={<Divider />} spacing={2.5}>
             {reviews.map((review) => (
               <Stack key={review.id} direction="row" spacing={2} component="article">
                 <Avatar sx={{ bgcolor: 'primary.lighter', color: 'primary.dark', fontWeight: 700 }}>{initials(review.customerName)}</Avatar>
                 <Box>
                   <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap">
                     <Typography variant="subtitle2">{review.customerName}</Typography>
-                    <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       {fShopDate(review.date)}
                     </Typography>
                   </Stack>

@@ -115,11 +115,11 @@ export function HomepageContentView() {
               variant="outlined"
               color="inherit"
               onClick={() => setPreviewing({ id: 'full-page', title: 'Home page' })}
-              startIcon={<Iconify icon="solar:monitor-smartphone-bold" />}
+              startIcon={<Iconify icon="solar:monitor-smartphone-linear" />}
             >
               Preview Home Page
             </Button>
-            <Button href={paths.shop.root} target="_blank" variant="contained" color="primary" startIcon={<Iconify icon="solar:eye-bold" />}>
+            <Button href={paths.shop.root} target="_blank" variant="contained" color="primary" startIcon={<Iconify icon="solar:eye-linear" />}>
               Open Live Store
             </Button>
           </>
@@ -129,7 +129,7 @@ export function HomepageContentView() {
       <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', xl: 'minmax(0, 1fr) minmax(0, 1fr)' }, alignItems: 'start' }}>
         <Stack spacing={3}>
           <Box component="section" aria-labelledby="layout-sections">
-            <Typography id="layout-sections" variant="overline" sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>
+            <Typography id="layout-sections" variant="subtitle2" component="h2" sx={{ mb: 1 }}>
               Site-wide
             </Typography>
             <Stack spacing={1.5}>
@@ -141,7 +141,7 @@ export function HomepageContentView() {
 
           <Box component="section" aria-labelledby="body-sections">
             <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ mb: 1 }}>
-              <Typography id="body-sections" variant="overline" sx={{ color: 'text.secondary' }}>
+              <Typography id="body-sections" variant="subtitle2" component="h2">
                 Home page sections
               </Typography>
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -168,10 +168,7 @@ export function HomepageContentView() {
             spacing={1}
             sx={{ px: 2, py: 1.25, borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`, bgcolor: 'background.neutral' }}
           >
-            {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
-              <Box key={c} sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: c }} />
-            ))}
-            <Typography variant="caption" sx={{ color: 'text.secondary', pl: 1 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               Live preview · updates as you edit
             </Typography>
           </Stack>

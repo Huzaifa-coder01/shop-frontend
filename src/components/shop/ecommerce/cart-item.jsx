@@ -27,7 +27,7 @@ function CartItemBase({ line, onQuantityChange, onRemove, compact = false }) {
   return (
     <Stack direction="row" spacing={{ xs: 1.5, sm: 2.5 }} sx={{ py: compact ? 1.5 : 2.5 }}>
       <Link component={RouterLink} href={paths.shop.product(product.id)} sx={{ flexShrink: 0 }} tabIndex={-1} aria-hidden>
-        <ProductMedia product={product} sx={{ width: compact ? 64 : { xs: 84, sm: 110 }, borderRadius: 1.5 }} />
+        <ProductMedia product={product} sx={{ width: compact ? 64 : { xs: 84, sm: 110 }, borderRadius: 1 }} />
       </Link>
 
       <Stack sx={{ minWidth: 0, flexGrow: 1 }} spacing={0.75}>
@@ -51,7 +51,7 @@ function CartItemBase({ line, onQuantityChange, onRemove, compact = false }) {
 
         {color && (
           <Stack direction="row" alignItems="center" spacing={0.75}>
-            <Box sx={{ width: 12, height: 12, borderRadius: '50%', bgcolor: colorHex(color), border: (theme) => `solid 1px ${theme.vars.palette.divider}` }} />
+            <Box sx={{ width: 14, height: 14, borderRadius: 0.5, bgcolor: colorHex(color), border: '1px solid rgba(21, 27, 24, 0.16)' }} />
             <Typography variant="caption">{color}</Typography>
           </Stack>
         )}
@@ -75,7 +75,7 @@ function CartItemBase({ line, onQuantityChange, onRemove, compact = false }) {
               </Typography>
             )}
             {quantity === 1 && line.price < product.price && (
-              <Typography variant="caption" component="del" sx={{ color: 'text.disabled' }}>
+              <Typography variant="caption" component="del" sx={{ color: 'text.secondary' }}>
                 {fPKR(product.price)}
               </Typography>
             )}

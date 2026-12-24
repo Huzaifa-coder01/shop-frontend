@@ -16,7 +16,8 @@ export function BackToTop({ value = 90, sx, ...other }) {
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const isEnd = Math.floor(latest * 100) > value;
-    setShow(isEnd);
+    // Progress reads 100% while the page is still loading and too short to scroll
+    setShow(isEnd && window.scrollY > 0);
   });
 
   return (
@@ -37,7 +38,7 @@ export function BackToTop({ value = 90, sx, ...other }) {
       }}
       {...other}
     >
-      <Iconify width={24} icon="solar:double-alt-arrow-up-bold-duotone" />
+      <Iconify width={24} icon="eva:arrow-ios-upward-fill" />
     </Fab>
   );
 }

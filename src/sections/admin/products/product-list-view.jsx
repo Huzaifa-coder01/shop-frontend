@@ -118,10 +118,10 @@ export function ProductListView() {
     );
 
   const actionsFor = (product) => [
-    { label: 'Edit', icon: 'solar:pen-bold', href: paths.admin.products.edit(product.id) },
-    { label: 'Duplicate', icon: 'solar:copy-bold', onClick: () => handleDuplicate(product) },
-    { label: 'View in store', icon: 'solar:eye-bold', href: paths.shop.product(product.id), target: '_blank', hidden: product.status !== 'Active' },
-    { label: 'Delete', icon: 'solar:trash-bin-trash-bold', color: 'error', onClick: () => handleDelete([product.id]) },
+    { label: 'Edit', icon: 'solar:pen-linear', href: paths.admin.products.edit(product.id) },
+    { label: 'Duplicate', icon: 'solar:copy-linear', onClick: () => handleDuplicate(product) },
+    { label: 'View in store', icon: 'solar:eye-linear', href: paths.shop.product(product.id), target: '_blank', hidden: product.status !== 'Active' },
+    { label: 'Delete', icon: 'solar:trash-bin-trash-linear', color: 'error', onClick: () => handleDelete([product.id]) },
   ];
 
   const featuredSwitch = (product) => (
@@ -153,9 +153,20 @@ export function ProductListView() {
   const columns = [
     { id: 'name', label: 'Product', minWidth: 260, render: productCell },
     { id: 'sku', label: 'SKU' },
-    { id: 'season', label: 'Season' },
-    { id: 'suitType', label: 'Suit Type' },
-    { id: 'fabricType', label: 'Fabric Type' },
+    {
+      id: 'fabricType',
+      label: 'Fabric',
+      render: (p) => (
+        <>
+          <Typography variant="body2" noWrap>
+            {p.fabricType}
+          </Typography>
+          <Typography variant="caption" component="p" sx={{ color: 'text.secondary' }} noWrap>
+            {p.season}, {p.suitType}
+          </Typography>
+        </>
+      ),
+    },
     { id: 'price', label: 'Price', sortValue: (p) => p.salePrice ?? p.price, render: (p) => <PriceDisplay price={p.price} salePrice={p.salePrice} size="small" /> },
     {
       id: 'stock',
@@ -180,7 +191,7 @@ export function ProductListView() {
         links={[{ name: 'Products' }]}
         actions={
           <>
-            <Button variant="outlined" color="inherit" onClick={handleExport} disabled={!rows.length} startIcon={<Iconify icon="solar:export-bold" />}>
+            <Button variant="outlined" color="inherit" onClick={handleExport} disabled={!rows.length} startIcon={<Iconify icon="solar:export-linear" />}>
               Export
             </Button>
             <Button variant="contained" color="primary" onClick={() => router.push(paths.admin.products.new)} startIcon={<Iconify icon="mingcute:add-line" />}>
@@ -236,7 +247,7 @@ export function ProductListView() {
               size="small"
               color="inherit"
               onClick={() => handleBulk(ids, { status: 'Draft' }, `${ids.length} products moved to draft`, clear)}
-              startIcon={<Iconify icon="solar:pen-bold" />}
+              startIcon={<Iconify icon="solar:pen-linear" />}
             >
               Draft
             </Button>
@@ -248,7 +259,7 @@ export function ProductListView() {
             >
               Feature
             </Button>
-            <Button size="small" color="error" onClick={() => handleDelete(ids, clear)} startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}>
+            <Button size="small" color="error" onClick={() => handleDelete(ids, clear)} startIcon={<Iconify icon="solar:trash-bin-trash-linear" />}>
               Delete
             </Button>
           </Stack>
@@ -264,10 +275,10 @@ export function ProductListView() {
               <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} noWrap>
                 {p.sku} · {p.fabricType} · Stock {p.stock}
               </Typography>
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
-                <PriceDisplay price={p.price} salePrice={p.salePrice} size="small" />
+              <PriceDisplay price={p.price} salePrice={p.salePrice} size="small" sx={{ mt: 0.25, flexWrap: 'nowrap' }} />
+              <Box sx={{ mt: 0.75 }}>
                 <StatusChip status={p.displayStatus} />
-              </Stack>
+              </Box>
             </Box>
             <Box onClick={(e) => e.stopPropagation()}>
               <RowActions label={`Actions for ${p.name}`} actions={actionsFor(p)} />

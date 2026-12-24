@@ -220,11 +220,11 @@ export function CouponsView() {
         <RowActions
           label={`Actions for ${c.code}`}
           actions={[
-            { label: 'Edit', icon: 'solar:pen-bold', onClick: () => setEditing(c) },
-            { label: 'Copy code', icon: 'solar:copy-bold', onClick: () => copy(c.code) },
+            { label: 'Edit', icon: 'solar:pen-linear', onClick: () => setEditing(c) },
+            { label: 'Copy code', icon: 'solar:copy-linear', onClick: () => copy(c.code) },
             {
               label: 'Delete',
-              icon: 'solar:trash-bin-trash-bold',
+              icon: 'solar:trash-bin-trash-linear',
               color: 'error',
               onClick: () =>
                 confirm({
@@ -257,9 +257,9 @@ export function CouponsView() {
         loading={summaryLoading}
         sx={{ mb: 3 }}
         items={[
-          { title: 'Active coupons', total: summary?.active, percent: summary?.activeChange, icon: 'solar:ticket-sale-bold-duotone', color: 'success' },
-          { title: 'Scheduled', total: summary?.scheduled, percent: summary?.scheduledChange, icon: 'solar:calendar-bold-duotone', color: 'info' },
-          { title: 'Total redemptions', total: summary?.redemptions, percent: summary?.redemptionsChange, icon: 'solar:cart-check-bold-duotone', color: 'primary' },
+          { title: 'Active coupons', total: summary?.active, percent: summary?.activeChange, icon: 'solar:ticket-sale-linear', color: 'success' },
+          { title: 'Scheduled', total: summary?.scheduled, percent: summary?.scheduledChange, icon: 'solar:calendar-linear', color: 'info' },
+          { title: 'Total redemptions', total: summary?.redemptions, percent: summary?.redemptionsChange, icon: 'solar:cart-check-linear', color: 'primary' },
         ]}
       />
 

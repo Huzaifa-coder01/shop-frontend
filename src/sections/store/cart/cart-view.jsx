@@ -14,6 +14,7 @@ import { CartItem, OrderSummary } from 'src/components/shop/ecommerce';
 import { EmptyState, ErrorState, LoadingState, ShopBreadcrumbs } from 'src/components/shop/common';
 
 import { useCart } from 'src/features/cart/use-cart';
+import { STICKY_TOP } from 'src/layouts/store/config-layout';
 
 export function CartView() {
   const cart = useCart();
@@ -34,7 +35,9 @@ export function CartView() {
     );
   else {
     content = (
-      <Box sx={{ display: 'grid', gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr 380px' }, alignItems: 'start' }}>
+      <Box
+        sx={{ display: 'grid', gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 340px', lg: 'minmax(0, 1fr) 380px' }, alignItems: 'start' }}
+      >
         <Card sx={{ px: { xs: 2, md: 3 }, borderRadius: 2, boxShadow: 'none', border: (theme) => `solid 1px ${theme.vars.palette.divider}` }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ py: 2 }}>
             <Typography variant="subtitle1" component="h2">
@@ -45,7 +48,7 @@ export function CartView() {
             </Button>
           </Stack>
           <Divider />
-          <Stack component="ul" divider={<Divider sx={{ borderStyle: 'dashed' }} />} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+          <Stack component="ul" divider={<Divider />} sx={{ listStyle: 'none', p: 0, m: 0 }}>
             {cart.lines.map((line) => (
               <li key={line.key}>
                 <CartItem line={line} onQuantityChange={cart.setQuantity} onRemove={cart.remove} />
@@ -54,7 +57,7 @@ export function CartView() {
           </Stack>
         </Card>
 
-        <Box sx={{ position: { md: 'sticky' }, top: { md: 176 } }}>
+        <Box sx={{ position: { md: 'sticky' }, top: { md: STICKY_TOP } }}>
           <OrderSummary
             totals={cart.totals}
             coupon={cart.coupon}

@@ -27,8 +27,11 @@ const formatValue = (item) => {
 };
 
 export function AppKpiCard({ item }) {
-  const isPositive = item.percent >= 0;
   const hasTrend = item.percent != null;
+  const isUp = item.percent > 0;
+  // For some metrics (pending orders, low stock) going down is the good news
+  const isGood = item.lowerIsBetter ? !isUp : isUp;
+  const trendColor = item.percent ? (isGood ? 'success' : 'error') : 'default';
 
   // `href` is optional. Given one, the whole card becomes the way through
   // to the module the number comes from; without one it renders exactly
@@ -40,27 +43,26 @@ export function AppKpiCard({ item }) {
       {...(isLinked && { component: RouterLink, href: item.href })}
       sx={{
         height: '100%',
-        p: 2.5,
+        p: { xs: 2, sm: 2.5 },
         ...(isLinked && {
           display: 'block',
           textDecoration: 'none',
           color: 'inherit',
           transition: (theme) => theme.transitions.create(['box-shadow', 'transform'], { duration: theme.transitions.duration.shorter }),
           '&:hover': {
-            transform: 'translateY(-2px)',
-            boxShadow: (theme) => theme.customShadows?.z16,
+            boxShadow: (theme) => theme.customShadows?.z12,
           },
           '&:hover .kpi-go': { opacity: 1 },
         }),
       }}
     >
       <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
-        <Box>
+        <Box sx={{ minWidth: 0 }}>
           <Typography variant="body2" color="text.secondary">
             {item.title}
           </Typography>
 
-          <Typography variant="h4" sx={{ mt: 1 }}>
+          <Typography variant="h4" sx={{ mt: 0.5, whiteSpace: 'nowrap', fontSize: { xs: 18, sm: 22, md: 24 } }}>
             {formatValue(item)}
           </Typography>
 
@@ -68,35 +70,27 @@ export function AppKpiCard({ item }) {
             {hasTrend && (
               <Chip
                 size="small"
-                icon={<Iconify icon={isPositive ? 'eva:trending-up-fill' : 'eva:trending-down-fill'} />}
-                label={`${isPositive ? '+' : ''}${item.percent}%`}
-                color={isPositive ? 'success' : 'error'}
+                icon={item.percent ? <Iconify icon={isUp ? 'eva:trending-up-fill' : 'eva:trending-down-fill'} /> : undefined}
+                label={item.percent ? `${isUp ? '+' : ''}${item.percent}%` : 'No change'}
+                color={trendColor}
                 variant="soft"
               />
             )}
 
             {isLinked && item.moduleLabel && (
-              <Typography className="kpi-go" variant="caption" color="text.secondary" sx={{ opacity: 0, transition: (theme) => theme.transitions.create('opacity') }}>
+              <Typography
+                className="kpi-go"
+                variant="caption"
+                color="text.secondary"
+                sx={{ opacity: 0, display: { xs: 'none', md: 'block' }, transition: (theme) => theme.transitions.create('opacity') }}
+              >
                 {item.moduleLabel} →
               </Typography>
             )}
           </Stack>
         </Box>
 
-        <Box
-          sx={{
-            width: 44,
-            height: 44,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderRadius: 1.5,
-            bgcolor: `${item.color}.lighter`,
-            color: `${item.color}.main`,
-          }}
-        >
-          <Iconify icon={item.icon} width={24} />
-        </Box>
+        <Iconify icon={item.icon} width={22} sx={{ flexShrink: 0, color: 'text.secondary', display: { xs: 'none', sm: 'inline-flex' } }} />
       </Stack>
     </Card>
   );

@@ -1,192 +1,94 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { keyframes } from '@mui/system';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { RouterLink } from 'src/routes/components';
 
-import { Iconify } from 'src/components/iconify';
-import { Media, FabricArt, GoldDivider } from 'src/components/shop/common';
+import { Media, pinkedBottomSx } from 'src/components/shop/common';
 
-const SWATCHES = [
-  { base: '#6B1F2B', accent: '#D4B98A', motif: 'damask' },
-  { base: '#F2D7D9', accent: '#6B1F2B', motif: 'floral' },
-  { base: '#1F5E4B', accent: '#D4B98A', motif: 'paisley' },
+// Shown until a hero photo is set in the admin panel
+const FALLBACK_LENGTHS = [
+  { artwork: { base: '#12493B', accent: '#A7D3BE', motif: 'damask' } },
+  { artwork: { base: '#F2D7D9', accent: '#6B1F2B', motif: 'floral' } },
+  { artwork: { base: '#1E2A4A', accent: '#8DB7D6', motif: 'paisley' } },
 ];
 
-const HIGHLIGHTS = [
-  { value: '25+', label: 'Years of trust' },
-  { value: '7', label: 'Premium fabrics' },
-  { value: 'COD', label: 'Nationwide' },
-];
+const COLUMNS = { 1: '1fr', 2: '1.7fr 1fr', 3: '2.1fr 1fr 1fr' };
+// Whole pixels: a fractional height leaves a hairline under the pinked edge
+const HANG_HEIGHTS = { xs: 300, sm: 460, md: 560, lg: 640 };
+const drop = (ratio) => Object.fromEntries(Object.entries(HANG_HEIGHTS).map(([key, height]) => [key, Math.round(height * ratio)]));
+const DROPS = [drop(1), drop(0.82), drop(0.64)];
 
-const frameSx = {
-  borderRadius: 3,
-  overflow: 'hidden',
-  border: '6px solid',
-  borderColor: 'background.paper',
-  boxShadow: (theme) => theme.customShadows.z24,
-};
+const unroll = keyframes`
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+`;
 
-function HeroVisual({ image, gallery = [], alt }) {
-  if (image) {
-    const [left, right] = gallery;
-    return (
-      <Box sx={{ position: 'relative', width: 1, maxWidth: 560, mx: 'auto', px: { xs: 4, sm: 8 }, py: 2 }}>
-        {left && (
-          <Box sx={{ ...frameSx, position: 'absolute', left: 0, top: '14%', width: '36%', transform: 'rotate(-5deg)', zIndex: 1 }}>
-            <Media src={left} alt="" ratio="3 / 4" />
-          </Box>
-        )}
-        {right && (
-          <Box sx={{ ...frameSx, position: 'absolute', right: 0, bottom: '8%', width: '36%', transform: 'rotate(5deg)', zIndex: 1 }}>
-            <Media src={right} alt="" ratio="3 / 4" />
-          </Box>
-        )}
-        <Box sx={{ ...frameSx, position: 'relative', zIndex: 2, mx: 'auto', width: { xs: '78%', sm: '70%' } }}>
-          <Media src={image} alt={alt} ratio="4 / 5" loading="eager" />
-        </Box>
-        <Box
-          sx={{
-            position: 'absolute',
-            zIndex: 3,
-            left: { xs: 0, sm: 16 },
-            bottom: 24,
-            px: 2,
-            py: 1.25,
-            borderRadius: 2,
-            bgcolor: 'background.paper',
-            boxShadow: (theme) => theme.customShadows.z16,
-            borderLeft: '3px solid',
-            borderColor: 'secondary.main',
-          }}
-        >
-          <Typography variant="overline" sx={{ color: 'secondary.dark', display: 'block', lineHeight: 1.6 }}>
-            Just In
-          </Typography>
-          <Typography variant="subtitle2">Lawn & Chiffon Edit</Typography>
-        </Box>
-      </Box>
-    );
-  }
-
-  // Layered fabric swatches — an editorial "fabric bolt" composition
+// Lengths of cloth hung side by side, each with a pinked edge, like the display rail in a fabric shop
+function HangingLengths({ lengths, alt }) {
   return (
-    <Box role="img" aria-label="Folded premium fabrics in maroon, blush and emerald" sx={{ position: 'relative', aspectRatio: '4 / 5', width: 1, maxWidth: 520, mx: 'auto' }}>
-      {SWATCHES.map((artwork, index) => (
+    <Box sx={{ display: 'grid', gap: { xs: 1, sm: 1.5, md: 2 }, gridTemplateColumns: COLUMNS[lengths.length], alignItems: 'start' }}>
+      {lengths.map((length, index) => (
         <Box
-          key={artwork.motif}
+          key={length.src ?? index}
           sx={{
-            position: 'absolute',
-            width: '62%',
-            height: '78%',
-            borderRadius: 3,
-            overflow: 'hidden',
-            boxShadow: (theme) => theme.customShadows.z24,
-            border: '6px solid',
-            borderColor: 'background.paper',
-            ...[
-              { top: 0, left: 0, transform: 'rotate(-6deg)', zIndex: 1 },
-              { top: '6%', right: 0, transform: 'rotate(5deg)', zIndex: 2 },
-              { bottom: 0, left: '19%', transform: 'rotate(-1deg)', zIndex: 3 },
-            ][index],
+            minWidth: 0,
+            height: DROPS[index],
+            ...pinkedBottomSx(8),
+            '@media (prefers-reduced-motion: no-preference)': { animation: `${unroll} 900ms cubic-bezier(0.22, 1, 0.36, 1) ${index * 120}ms both` },
           }}
         >
-          <FabricArt artwork={artwork} label="" aria-hidden />
+          <Media src={length.src} artwork={length.artwork} alt={index === 0 ? alt : ''} ratio="auto" loading="eager" sx={{ height: 1, '& img': { objectPosition: '50% 25%' } }} />
         </Box>
       ))}
-      <Box
-        sx={{
-          position: 'absolute',
-          zIndex: 4,
-          right: { xs: 8, md: -8 },
-          bottom: '10%',
-          px: 2.5,
-          py: 1.5,
-          borderRadius: 2,
-          bgcolor: 'background.paper',
-          boxShadow: (theme) => theme.customShadows.z16,
-          borderLeft: '3px solid',
-          borderColor: 'secondary.main',
-        }}
-      >
-        <Typography variant="overline" sx={{ color: 'secondary.dark' }}>
-          New Season
-        </Typography>
-        <Typography variant="subtitle1">Lawn & Chiffon Edit</Typography>
-      </Box>
     </Box>
   );
 }
 
 export function HomeHero({ content }) {
+  const photos = [content.image, ...(content.gallery ?? [])].filter(Boolean).slice(0, 3);
+  const lengths = content.image ? photos.map((src) => ({ src })) : FALLBACK_LENGTHS;
+
   return (
-    <Box
-      component="section"
-      aria-labelledby="hero-heading"
-      sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        bgcolor: 'background.neutral',
-        background: (theme) => `radial-gradient(circle at 85% 20%, ${theme.vars.palette.secondary.lighter} 0%, transparent 45%), ${theme.vars.palette.background.neutral}`,
-      }}
-    >
-      <Container maxWidth="xl" sx={{ py: { xs: 5, md: 10 } }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} alignItems="center" spacing={{ xs: 5, md: 8 }}>
-          <Stack spacing={3} sx={{ flex: 1, textAlign: { xs: 'center', md: 'left' }, alignItems: { xs: 'center', md: 'flex-start' } }}>
-            {content.eyebrow && (
-              <Typography variant="overline" sx={{ color: 'secondary.dark', letterSpacing: '0.28em' }}>
-                {content.eyebrow}
+    <Box component="section" aria-labelledby="hero-heading" sx={{ bgcolor: 'background.neutral' }}>
+      <Container maxWidth="xl">
+        <Box sx={{ display: 'grid', columnGap: { md: 6, lg: 10 }, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 5fr) minmax(0, 7fr)' } }}>
+          <Stack spacing={{ xs: 2, md: 3 }} justifyContent="center" alignItems="flex-start" sx={{ order: { xs: 1, md: 0 }, pt: { xs: 3, md: 6 }, pb: { xs: 5, md: 8 } }}>
+            <div>
+              {content.eyebrow && (
+                <Typography variant="body1" sx={{ mb: 1, color: 'primary.main', fontWeight: 500 }}>
+                  {content.eyebrow}
+                </Typography>
+              )}
+              <Typography id="hero-heading" variant="h1" sx={{ textWrap: 'balance' }}>
+                {content.headline}
               </Typography>
-            )}
-            <Typography id="hero-heading" variant="h1" sx={{ color: 'primary.main', maxWidth: 560 }}>
-              {content.headline}
-            </Typography>
-            <GoldDivider align={{ xs: 'center', md: 'left' }} />
-            <Typography variant="h6" component="p" sx={{ color: 'text.secondary', fontWeight: 400, maxWidth: 460 }}>
+            </div>
+            <Typography variant="body1" sx={{ maxWidth: 420, color: 'text.secondary', fontSize: { xs: 16, md: 18 } }}>
               {content.subtext}
             </Typography>
 
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 1, width: { xs: 1, sm: 'auto' } }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} flexWrap={{ sm: 'wrap' }} useFlexGap spacing={1.5} sx={{ pt: 1, width: { xs: 1, sm: 'auto' } }}>
               {content.ctaText && (
-                <Button
-                  component={RouterLink}
-                  href={content.ctaLink || '/products'}
-                  size="large"
-                  variant="contained"
-                  color="primary"
-                  endIcon={<Iconify icon="eva:arrow-forward-fill" />}
-                  sx={{ px: 4, height: 52 }}
-                >
+                <Button component={RouterLink} href={content.ctaLink || '/products'} size="large" variant="contained" color="primary" sx={{ height: 52, whiteSpace: 'nowrap' }}>
                   {content.ctaText}
                 </Button>
               )}
               {content.secondaryCtaText && (
-                <Button component={RouterLink} href={content.secondaryCtaLink || '/products'} size="large" variant="outlined" color="primary" sx={{ px: 4, height: 52 }}>
+                <Button component={RouterLink} href={content.secondaryCtaLink || '/products'} size="large" variant="outlined" sx={{ height: 52, whiteSpace: 'nowrap' }}>
                   {content.secondaryCtaText}
                 </Button>
               )}
             </Stack>
-
-            <Stack direction="row" spacing={{ xs: 3, sm: 5 }} sx={{ pt: 3 }}>
-              {HIGHLIGHTS.map((item) => (
-                <Box key={item.label}>
-                  <Typography variant="h4" component="p" sx={{ color: 'primary.main' }}>
-                    {item.value}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    {item.label}
-                  </Typography>
-                </Box>
-              ))}
-            </Stack>
           </Stack>
 
-          <Box sx={{ flex: 1, width: 1, maxWidth: { xs: 380, md: 'none' } }}>
-            <HeroVisual image={content.image} gallery={content.gallery} alt="Model wearing an ivory embroidered 3 piece suit with chiffon dupatta" />
+          <Box sx={{ pb: { md: 6 } }}>
+            <HangingLengths lengths={lengths} alt="Model wearing an ivory embroidered 3 piece suit with chiffon dupatta" />
           </Box>
-        </Stack>
+        </Box>
       </Container>
     </Box>
   );

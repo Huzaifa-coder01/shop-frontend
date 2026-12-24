@@ -1,14 +1,12 @@
 import { useRef, useState, useEffect } from 'react';
 
 import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Paper from '@mui/material/Paper';
 import Slide from '@mui/material/Slide';
 import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
-import Divider from '@mui/material/Divider';
 import Tooltip from '@mui/material/Tooltip';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
@@ -16,27 +14,51 @@ import Typography from '@mui/material/Typography';
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 
-import { colorHex } from 'src/utils/constants';
-
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 import { WishlistButton } from 'src/components/shop/ecommerce';
-import { PriceDisplay, QuantitySelector } from 'src/components/shop/common';
+import { Swatch, PriceDisplay, QuantitySelector } from 'src/components/shop/common';
 
 import { useCartActions } from 'src/features/cart/use-cart';
+import { useGetSettingsQuery } from 'src/store/Reducer/shop-api';
 import { CART_MAX_QUANTITY } from 'src/store/slices/cart-slice';
 import { MOBILE_BOTTOM_NAV_HEIGHT } from 'src/layouts/store/mobile-bottom-nav';
 import { isOnSale, getStockLabel } from 'src/features/products/product-utils';
 
 const PERKS = [
-  { icon: 'solar:delivery-bold-duotone', text: 'Nationwide delivery in 3–5 working days' },
-  { icon: 'solar:hand-money-bold-duotone', text: 'Cash on Delivery available' },
-  { icon: 'solar:restart-bold-duotone', text: 'Easy exchange within 7 days (unused fabric)' },
+  { icon: 'solar:delivery-linear', text: 'Nationwide delivery in 3–5 working days' },
+  { icon: 'solar:hand-money-linear', text: 'Cash on Delivery available' },
+  { icon: 'solar:restart-linear', text: 'Easy exchange within 7 days (unused fabric)' },
 ];
+
+// "Shirt: 2.5 meters printed Lawn" → what the buyer has to work with, piece by piece
+function PieceTable({ pieces = [] }) {
+  if (!pieces.length) return null;
+  return (
+    <Box component="dl" sx={{ m: 0, borderTop: (theme) => `solid 1px ${theme.vars.palette.divider}` }}>
+      {pieces.map((piece) => {
+        const [name, ...rest] = piece.split(':');
+        const detail = rest.join(':').trim();
+        return (
+          <Stack key={piece} direction="row" spacing={2} sx={{ py: 1.25, borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}` }}>
+            <Typography component="dt" variant="body2" sx={{ width: 84, flexShrink: 0, color: 'text.secondary' }}>
+              {detail ? name : 'Includes'}
+            </Typography>
+            <Typography component="dd" variant="body2" sx={{ m: 0, fontWeight: 500 }}>
+              {detail || name}
+            </Typography>
+          </Stack>
+        );
+      })}
+    </Box>
+  );
+}
 
 export function ProductSummary({ product, reviewCount, onShowReviews }) {
   const router = useRouter();
   const { add } = useCartActions();
+  const { data: settings } = useGetSettingsQuery();
+  const whatsapp = settings?.store?.whatsapp?.replace(/\D/g, '');
   const [color, setColor] = useState(product.color ?? product.colors?.[0]);
   const [quantity, setQuantity] = useState(1);
   const stock = getStockLabel(product);
@@ -48,7 +70,9 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
   useEffect(() => {
     const node = actionsRef.current;
     if (!node || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(([entry]) => setActionsVisible(entry.isIntersecting || entry.boundingClientRect.top > 0));
+    // The tall bottom margin counts everything below the screen as visible, so only scrolling past the
+    // buttons hides them, even when the page jumps straight over them
+    const observer = new IntersectionObserver(([entry]) => setActionsVisible(entry.isIntersecting), { rootMargin: '0px 0px 9999px 0px' });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -64,24 +88,22 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         {isOnSale(product) && <Label color="error">Sale</Label>}
         {product.newArrival && <Label color="primary">New Arrival</Label>}
-        {product.bestseller && <Label color="secondary">Bestseller</Label>}
-        <Label variant="outlined" startIcon={<Iconify icon={product.season === 'Summer' ? 'solar:sun-2-bold' : 'solar:snowflake-bold'} />}>
-          {product.season}
-        </Label>
+        {product.bestseller && <Label>Bestseller</Label>}
+        <Label startIcon={<Iconify icon={product.season === 'Summer' ? 'solar:sun-2-bold' : 'solar:snowflake-bold'} />}>{product.season}</Label>
       </Stack>
 
       <Box>
-        <Typography variant="h3" component="h1">
+        <Typography variant="h2" component="h1" sx={{ textWrap: 'balance', fontSize: { md: 36, lg: 40 } }}>
           {product.name}
         </Typography>
         {product.subtitle && (
-          <Typography variant="subtitle1" sx={{ color: 'secondary.dark', fontStyle: 'italic', fontWeight: 500 }}>
+          <Typography variant="body1" sx={{ mt: 0.5, color: 'text.secondary' }}>
             {product.subtitle}
           </Typography>
         )}
       </Box>
 
-      <Stack direction="row" alignItems="center" spacing={1.5} flexWrap="wrap" useFlexGap divider={<Divider orientation="vertical" flexItem />}>
+      <Stack direction="row" alignItems="center" columnGap={2} rowGap={1} flexWrap="wrap">
         <Stack direction="row" alignItems="center" spacing={0.75}>
           <Rating value={product.rating} precision={0.1} readOnly size="small" aria-label={`Rated ${product.rating} out of 5`} />
           <Link component="button" variant="body2" onClick={onShowReviews} color="text.secondary">
@@ -102,17 +124,7 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
         {product.shortDescription}
       </Typography>
 
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        {[
-          { label: 'Fabric', value: product.fabricType },
-          { label: 'Suit', value: product.suitType },
-          { label: 'Season', value: product.season },
-        ].map((item) => (
-          <Chip key={item.label} variant="outlined" label={`${item.label}: ${item.value}`} />
-        ))}
-      </Stack>
-
-      <Divider sx={{ borderStyle: 'dashed' }} />
+      <PieceTable pieces={product.whatsIncluded} />
 
       {!!product.colors?.length && (
         <Box component="fieldset" sx={{ border: 0, p: 0, m: 0 }}>
@@ -131,17 +143,15 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
                   aria-label={option}
                   onClick={() => setColor(option)}
                   sx={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: '50%',
-                    bgcolor: colorHex(option),
-                    border: (theme) => `solid 1px ${theme.vars.palette.divider}`,
-                    outline: option === color ? '2px solid' : 'none',
-                    outlineColor: 'primary.main',
-                    outlineOffset: 3,
-                    '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'secondary.main' },
+                    p: 0.5,
+                    borderRadius: 1,
+                    outline: '2px solid',
+                    outlineColor: option === color ? 'primary.main' : 'transparent',
+                    '&.Mui-focusVisible': { outlineColor: 'info.main' },
                   }}
-                />
+                >
+                  <Swatch color={option} size={40} />
+                </ButtonBase>
               </Tooltip>
             ))}
           </Stack>
@@ -162,27 +172,34 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
         <Button
           fullWidth
           size="large"
-          variant="outlined"
+          variant="contained"
           color="primary"
           disabled={soldOut}
           onClick={handleAdd}
-          startIcon={<Iconify icon="solar:bag-4-bold" />}
+          startIcon={<Iconify icon="solar:bag-4-linear" />}
           sx={{ height: 52 }}
         >
           {soldOut ? 'Sold Out' : 'Add to Cart'}
         </Button>
-        <Button fullWidth size="large" variant="contained" color="primary" disabled={soldOut} onClick={handleBuyNow} sx={{ height: 52 }}>
+        <Button fullWidth size="large" variant="outlined" disabled={soldOut} onClick={handleBuyNow} sx={{ height: 52 }}>
           Buy Now
         </Button>
         <WishlistButton
           product={product}
-          sx={{ width: 52, height: 52, flexShrink: 0, alignSelf: { xs: 'center', sm: 'auto' }, boxShadow: 'none', border: (theme) => `solid 1px ${theme.vars.palette.divider}` }}
+          sx={{
+            width: 52,
+            height: 52,
+            flexShrink: 0,
+            borderRadius: 1,
+            display: { xs: 'none', sm: 'inline-flex' },
+            border: (theme) => `solid 1px ${theme.vars.palette.grey[400]}`,
+          }}
         />
       </Stack>
 
       <Slide direction="up" in={!actionsVisible && !soldOut} mountOnEnter unmountOnExit>
         <Paper
-          elevation={12}
+          elevation={0}
           sx={{
             position: 'fixed',
             left: 0,
@@ -204,19 +221,34 @@ export function ProductSummary({ product, reviewCount, onShowReviews }) {
             </Typography>
             <PriceDisplay price={product.price} salePrice={product.salePrice} size="small" />
           </Box>
-          <Button variant="contained" color="primary" onClick={handleAdd} startIcon={<Iconify icon="solar:bag-4-bold" />} sx={{ flexShrink: 0 }}>
+          <Button variant="contained" color="primary" onClick={handleAdd} sx={{ height: 44, flexShrink: 0 }}>
             Add to Cart
           </Button>
         </Paper>
       </Slide>
 
-      <Stack spacing={1.25} sx={{ p: 2, borderRadius: 1.5, bgcolor: 'background.neutral' }}>
+      <Stack spacing={1.25} sx={{ pt: 1 }}>
         {PERKS.map((perk) => (
           <Stack key={perk.text} direction="row" spacing={1.5} alignItems="center">
-            <Iconify icon={perk.icon} width={22} sx={{ color: 'primary.main' }} />
+            <Iconify icon={perk.icon} width={22} sx={{ flexShrink: 0, color: 'primary.main' }} />
             <Typography variant="body2">{perk.text}</Typography>
           </Stack>
         ))}
+        {whatsapp && (
+          <Stack direction="row" spacing={1.5} alignItems="center">
+            <Iconify icon="ri:whatsapp-line" width={22} sx={{ flexShrink: 0, color: 'primary.main' }} />
+            <Link
+              variant="body2"
+              color="inherit"
+              underline="always"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Assalam o Alaikum! I have a question about ${product.name} (${product.sku}).`)}`}
+            >
+              Ask about this suit on WhatsApp
+            </Link>
+          </Stack>
+        )}
       </Stack>
     </Stack>
   );

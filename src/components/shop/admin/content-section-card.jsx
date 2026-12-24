@@ -17,7 +17,6 @@ export function ContentSectionCard({ title, typeLabel, icon, summary, visible, o
       sx={{
         ...adminCardSx,
         p: 1.5,
-        borderLeft: (theme) => `solid 3px ${visible ? theme.vars.palette.primary.main : theme.vars.palette.divider}`,
         bgcolor: visible ? 'background.paper' : 'background.neutral',
       }}
     >
@@ -31,8 +30,8 @@ export function ContentSectionCard({ title, typeLabel, icon, summary, visible, o
             borderRadius: 1.5,
             display: { xs: 'none', sm: 'grid' },
             placeItems: 'center',
-            color: visible ? 'primary.main' : 'text.disabled',
-            bgcolor: visible ? 'primary.lighter' : 'background.paper',
+            color: visible ? 'text.primary' : 'text.disabled',
+            bgcolor: visible ? 'background.neutral' : 'background.paper',
           }}
         >
           <Iconify icon={icon} width={24} />
@@ -42,9 +41,11 @@ export function ContentSectionCard({ title, typeLabel, icon, summary, visible, o
             <Typography variant="subtitle1" noWrap sx={{ color: visible ? 'text.primary' : 'text.secondary' }}>
               {title}
             </Typography>
-            <Typography variant="caption" sx={{ color: 'text.disabled', display: { xs: 'none', md: 'inline' } }} noWrap>
-              {typeLabel}
-            </Typography>
+            {typeLabel !== title && (
+              <Typography variant="caption" sx={{ color: 'text.secondary', display: { xs: 'none', md: 'inline' } }} noWrap>
+                {typeLabel}
+              </Typography>
+            )}
           </Stack>
           <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }} noWrap>
             {visible ? summary : 'Hidden from the home page'}
@@ -61,13 +62,13 @@ export function ContentSectionCard({ title, typeLabel, icon, summary, visible, o
         {onPreview && (
           <Tooltip title="Preview">
             <IconButton onClick={onPreview} aria-label={`Preview ${title}`}>
-              <Iconify icon="solar:eye-bold" />
+              <Iconify icon="solar:eye-linear" />
             </IconButton>
           </Tooltip>
         )}
         <Tooltip title="Edit">
           <IconButton onClick={onEdit} aria-label={`Edit ${title}`} color="primary">
-            <Iconify icon="solar:pen-bold" />
+            <Iconify icon="solar:pen-linear" />
           </IconButton>
         </Tooltip>
       </Stack>

@@ -18,8 +18,6 @@ import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
-import { varAlpha } from 'src/theme/styles';
-
 import { initials } from 'src/utils/formatters';
 
 import { toast } from 'src/components/snackbar';
@@ -51,8 +49,7 @@ export function AdminHeader({ onOpenNav, badges }) {
       sx={{
         width: { lg: `calc(100% - ${ADMIN_SIDEBAR_WIDTH}px)` },
         ml: { lg: `${ADMIN_SIDEBAR_WIDTH}px` },
-        backdropFilter: 'blur(8px)',
-        bgcolor: (theme) => varAlpha(theme.vars.palette.background.defaultChannel, 0.9),
+        bgcolor: 'background.paper',
         borderBottom: (theme) => `solid 1px ${theme.vars.palette.divider}`,
       }}
     >
@@ -68,21 +65,21 @@ export function AdminHeader({ onOpenNav, badges }) {
         <Box sx={{ flexGrow: 1 }} />
 
         <Tooltip title="Add product">
-          <IconButton component={RouterLink} href={paths.admin.products.new} aria-label="Add product" color="primary">
-            <Iconify icon="solar:add-square-bold-duotone" width={24} />
+          <IconButton component={RouterLink} href={paths.admin.products.new} aria-label="Add product">
+            <Iconify icon="solar:add-square-linear" width={24} />
           </IconButton>
         </Tooltip>
 
         <Tooltip title="Notifications">
           <IconButton aria-label={`Notifications, ${notifications} items need attention`} onClick={(e) => setAnchor({ type: 'notifications', el: e.currentTarget })}>
             <Badge badgeContent={notifications} color="error" max={99}>
-              <Iconify icon="solar:bell-bing-bold-duotone" width={24} />
+              <Iconify icon="solar:bell-linear" width={24} />
             </Badge>
           </IconButton>
         </Tooltip>
 
         <IconButton aria-label={`Account menu for ${userName}`} onClick={(e) => setAnchor({ type: 'account', el: e.currentTarget })} sx={{ p: 0.5 }}>
-          <Avatar sx={{ width: 36, height: 36, bgcolor: 'primary.main', color: 'secondary.lighter', fontSize: 14, fontWeight: 700 }}>{initials(userName)}</Avatar>
+          <Avatar sx={{ width: 36, height: 36, bgcolor: 'primary.main', color: 'common.white', fontSize: 14, fontWeight: 600 }}>{initials(userName)}</Avatar>
         </IconButton>
 
         <Menu
@@ -91,20 +88,20 @@ export function AdminHeader({ onOpenNav, badges }) {
           onClose={() => setAnchor(null)}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
           transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-          slotProps={{ paper: { sx: { width: 300 } } }}
+          slotProps={{ paper: { sx: { width: 320, maxWidth: 'calc(100vw - 32px)' } } }}
         >
           <Typography variant="subtitle2" sx={{ px: 2, py: 1 }}>
             Needs attention
           </Typography>
           <Divider />
           {[
-            { label: 'Pending orders', value: badges?.pendingOrders, href: `${paths.admin.orders.root}?status=Pending`, icon: 'solar:cart-large-2-bold-duotone' },
-            { label: 'Reviews awaiting approval', value: badges?.pendingReviews, href: paths.admin.reviews, icon: 'solar:star-bold-duotone' },
-            { label: 'Low / out of stock products', value: badges?.lowStock, href: `${paths.admin.products.root}?status=Low Stock`, icon: 'solar:box-bold-duotone' },
+            { label: 'Pending orders', value: badges?.pendingOrders, href: `${paths.admin.orders.root}?status=Pending`, icon: 'solar:cart-large-2-linear' },
+            { label: 'Reviews awaiting approval', value: badges?.pendingReviews, href: paths.admin.reviews, icon: 'solar:star-linear' },
+            { label: 'Low / out of stock products', value: badges?.lowStock, href: `${paths.admin.products.root}?status=Low Stock`, icon: 'solar:box-linear' },
           ].map((row) => (
             <MenuItem key={row.label} component={RouterLink} href={row.href} onClick={() => setAnchor(null)}>
               <ListItemIcon>
-                <Iconify icon={row.icon} sx={{ color: 'primary.main' }} />
+                <Iconify icon={row.icon} />
               </ListItemIcon>
               <Typography variant="body2" sx={{ flexGrow: 1 }}>
                 {row.label}
@@ -126,7 +123,7 @@ export function AdminHeader({ onOpenNav, badges }) {
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               {user?.basicInfo?.email}
             </Typography>
-            <Typography variant="caption" sx={{ color: 'secondary.dark', fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               {user?.role ?? 'Administrator'}
             </Typography>
           </Stack>

@@ -72,7 +72,7 @@ export function OrderConfirmationView() {
           size="large"
           variant="outlined"
           color="primary"
-          startIcon={<Iconify icon="solar:delivery-bold" />}
+          startIcon={<Iconify icon="solar:delivery-linear" />}
         >
           Track this order
         </Button>

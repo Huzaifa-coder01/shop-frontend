@@ -124,7 +124,7 @@ export function OrderDetailsView() {
         links={[{ name: 'Orders', href: paths.admin.orders.root }, { name: order.id }]}
         actions={
           <>
-            <Button variant="outlined" color="inherit" onClick={() => window.print()} startIcon={<Iconify icon="solar:printer-bold" />}>
+            <Button variant="outlined" color="inherit" onClick={() => window.print()} startIcon={<Iconify icon="solar:printer-linear" />}>
               Print Invoice
             </Button>
             {actions.map((action) => (
@@ -149,7 +149,7 @@ export function OrderDetailsView() {
             <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
               Products ({order.items.length})
             </Typography>
-            <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />}>
+            <Stack divider={<Divider />}>
               {order.items.map((item) => {
                 const product = productMap.get(String(item.productId));
                 return (
@@ -251,7 +251,7 @@ export function OrderDetailsView() {
         <Stack spacing={3}>
           <InfoCard
             title="Customer"
-            icon="solar:user-rounded-bold-duotone"
+            icon="solar:user-rounded-linear"
             action={
               <Link component={RouterLink} href={paths.admin.customers.details(order.customerId)} variant="body2">
                 View profile
@@ -281,15 +281,15 @@ export function OrderDetailsView() {
             </Button>
           </InfoCard>
 
-          <InfoCard title="Shipping address" icon="solar:map-point-bold-duotone">
+          <InfoCard title="Shipping address" icon="solar:map-point-linear">
             <Typography variant="body2">{order.shipping.address}</Typography>
             <Typography variant="body2">{order.shipping.city}, Pakistan</Typography>
-            <Divider sx={{ my: 1, borderStyle: 'dashed' }} />
+            <Divider sx={{ my: 1 }} />
             <Line label="Method" value={SHIPPING_METHODS.find((m) => m.value === order.shipping.method)?.label} />
             <Line label="Fee" value={order.shippingFee ? fPKR(order.shippingFee) : 'Free'} />
           </InfoCard>
 
-          <InfoCard title="Payment" icon="solar:wallet-money-bold-duotone">
+          <InfoCard title="Payment" icon="solar:wallet-money-linear">
             <Line label="Method" value={PAYMENT_METHODS.find((m) => m.value === order.payment.method)?.label} />
             <Stack direction="row" justifyContent="space-between" alignItems="center">
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>

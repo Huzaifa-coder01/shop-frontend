@@ -26,10 +26,9 @@ function WishlistButtonBase({ product, size = 'medium', sx }) {
           toggle(product);
         }}
         sx={{
-          color: active ? 'primary.main' : 'text.primary',
+          color: active ? 'error.main' : 'text.primary',
           bgcolor: 'background.paper',
-          boxShadow: (theme) => theme.customShadows.z4,
-          '&:hover': { bgcolor: 'background.paper', color: 'primary.main' },
+          '&:hover': { bgcolor: 'background.paper', color: 'error.main' },
           ...sx,
         }}
       >

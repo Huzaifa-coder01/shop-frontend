@@ -107,7 +107,7 @@ export function DataTable({
                 <Stack direction="row">{bulkActions?.(table.selected, () => table.setSelected([]))}</Stack>
               </Stack>
             )}
-            <Stack divider={<Box sx={{ borderTop: (theme) => `dashed 1px ${theme.vars.palette.divider}` }} />}>
+            <Stack divider={<Box sx={{ borderTop: (theme) => `solid 1px ${theme.vars.palette.divider}` }} />}>
               {loading
                 ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} variant="rectangular" height={88} sx={{ m: 2, borderRadius: 1.5 }} />)
                 : pageRows.map((row) => (

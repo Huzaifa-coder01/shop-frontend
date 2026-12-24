@@ -16,6 +16,19 @@ export const STORE_NAV = [
   { title: 'Sale', href: paths.shop.category('sale'), highlight: true },
 ];
 
+const navGroup = (season) => STORE_NAV.filter((item) => item.group === season).map(({ title, href }) => ({ title, href }));
+
+// Desktop header: fabrics are grouped by season so everything fits on one row
+export const MAIN_NAV = [
+  { title: 'New Arrivals', href: paths.shop.category('new-arrivals') },
+  { title: '2 Piece', href: paths.shop.category('2-piece') },
+  { title: '3 Piece', href: paths.shop.category('3-piece') },
+  { title: 'Summer', href: paths.shop.category('summer'), children: navGroup('Summer') },
+  { title: 'Winter', href: paths.shop.category('winter'), children: navGroup('Winter') },
+  { title: 'All Fabrics', href: paths.shop.products },
+  { title: 'Sale', href: paths.shop.category('sale'), highlight: true },
+];
+
 export const FOOTER_LINKS = [
   {
     heading: 'Shop',

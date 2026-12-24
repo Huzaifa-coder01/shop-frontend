@@ -110,14 +110,14 @@ export function OrderListView() {
     );
 
   const actionsFor = (order) => [
-    { label: 'View details', icon: 'solar:eye-bold', href: paths.admin.orders.details(order.id) },
+    { label: 'View details', icon: 'solar:eye-linear', href: paths.admin.orders.details(order.id) },
     ...getOrderActions(order.status).map((action) => ({
       label: action.label,
       icon: action.icon,
       color: action.key === 'cancel' ? 'error' : undefined,
       onClick: () => changeStatus(order, action),
     })),
-    { label: 'Print invoice', icon: 'solar:printer-bold', href: `${paths.admin.orders.details(order.id)}?print=1` },
+    { label: 'Print invoice', icon: 'solar:printer-linear', href: `${paths.admin.orders.details(order.id)}?print=1` },
   ];
 
   const columns = [
@@ -160,7 +160,7 @@ export function OrderListView() {
         subtitle="Track, confirm and ship customer orders"
         links={[{ name: 'Orders' }]}
         actions={
-          <Button variant="outlined" color="inherit" onClick={handleExport} disabled={!rows.length} startIcon={<Iconify icon="solar:export-bold" />}>
+          <Button variant="outlined" color="inherit" onClick={handleExport} disabled={!rows.length} startIcon={<Iconify icon="solar:export-linear" />}>
             Export CSV
           </Button>
         }
@@ -202,7 +202,7 @@ export function OrderListView() {
                 {o.id} · {o.customer.name}
               </Typography>
               <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
-                {itemCount(o)} items · {o.payment.method} · {fShopDate(o.createdAt)}
+                {itemCount(o)} {itemCount(o) === 1 ? 'item' : 'items'} · {o.payment.method} · {fShopDate(o.createdAt)}
               </Typography>
             </Box>
             <Stack alignItems="flex-end" spacing={0.5} sx={{ flexShrink: 0 }}>

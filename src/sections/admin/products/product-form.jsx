@@ -307,7 +307,7 @@ export function ProductForm({ product, collections = [], onSubmit, onCancel, sub
           <Button color="inherit" variant="outlined" onClick={onCancel}>
             Cancel
           </Button>
-          <LoadingButton type="submit" variant="contained" color="primary" loading={isSubmitting} startIcon={<Iconify icon="solar:diskette-bold" />}>
+          <LoadingButton type="submit" variant="contained" color="primary" loading={isSubmitting} startIcon={<Iconify icon="solar:diskette-linear" />}>
             {submitLabel}
           </LoadingButton>
         </Stack>

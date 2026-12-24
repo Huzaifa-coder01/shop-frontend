@@ -87,7 +87,7 @@ export function ReviewsView() {
       )}
       <Tooltip title="Delete">
         <IconButton color="error" aria-label={`Delete review by ${r.customerName}`} onClick={() => remove([r.id])}>
-          <Iconify icon="solar:trash-bin-trash-bold" />
+          <Iconify icon="solar:trash-bin-trash-linear" />
         </IconButton>
       </Tooltip>
     </Stack>
@@ -160,7 +160,7 @@ export function ReviewsView() {
             <Button size="small" color="warning" onClick={() => moderate(ids, 'Rejected', clear)} startIcon={<Iconify icon="solar:close-circle-bold" />}>
               Reject
             </Button>
-            <Button size="small" color="error" onClick={() => remove(ids, clear)} startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}>
+            <Button size="small" color="error" onClick={() => remove(ids, clear)} startIcon={<Iconify icon="solar:trash-bin-trash-linear" />}>
               Delete
             </Button>
           </Stack>

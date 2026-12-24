@@ -7,50 +7,28 @@ import { RouterLink } from 'src/routes/components';
 
 import { Iconify } from 'src/components/iconify';
 
-const toJustify = (align) => (align === 'center' ? 'center' : 'flex-start');
-
-export function GoldDivider({ align = 'center', sx }) {
-  const justify = typeof align === 'object' ? Object.fromEntries(Object.entries(align).map(([bp, v]) => [bp, toJustify(v)])) : toJustify(align);
-
+export function SectionHeading({ id, title, subtitle, actionLabel, actionHref, component = 'h2', sx }) {
   return (
-    <Stack direction="row" alignItems="center" justifyContent={justify} spacing={1} aria-hidden sx={sx}>
-      <Box sx={{ width: 36, height: '1px', bgcolor: 'secondary.main' }} />
-      <Box sx={{ width: 6, height: 6, bgcolor: 'secondary.main', transform: 'rotate(45deg)' }} />
-      <Box sx={{ width: 36, height: '1px', bgcolor: 'secondary.main' }} />
-    </Stack>
-  );
-}
-
-export function SectionHeading({ id, title, subtitle, eyebrow, align = 'center', actionLabel, actionHref, component = 'h2', sx }) {
-  const centered = align === 'center' && !actionHref;
-
-  return (
-    <Stack
-      direction={{ xs: 'column', sm: centered ? 'column' : 'row' }}
-      alignItems={centered ? 'center' : { xs: 'flex-start', sm: 'flex-end' }}
-      justifyContent="space-between"
-      spacing={2}
-      sx={{ mb: { xs: 3, md: 5 }, textAlign: centered ? 'center' : 'left', ...sx }}
-    >
-      <Box>
-        {eyebrow && (
-          <Typography variant="overline" sx={{ color: 'secondary.dark', letterSpacing: '0.2em', display: 'block', mb: 1 }}>
-            {eyebrow}
-          </Typography>
-        )}
-        <Typography id={id} variant="h3" component={component}>
+    <Stack direction="row" alignItems="flex-end" justifyContent="space-between" spacing={2} sx={{ mb: { xs: 2.5, md: 4 }, ...sx }}>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography id={id} variant="h2" component={component} sx={{ textWrap: 'balance' }}>
           {title}
         </Typography>
-        <GoldDivider align={centered ? 'center' : 'left'} sx={{ my: 1.5 }} />
         {subtitle && (
-          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 560, mx: centered ? 'auto' : 0 }}>
+          <Typography variant="body1" sx={{ mt: 0.75, color: 'text.secondary', maxWidth: 560, fontSize: { xs: 15, md: 16 } }}>
             {subtitle}
           </Typography>
         )}
       </Box>
 
       {actionHref && (
-        <Button component={RouterLink} href={actionHref} color="primary" endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />} sx={{ flexShrink: 0 }}>
+        <Button
+          component={RouterLink}
+          href={actionHref}
+          aria-label={`${actionLabel ?? 'View all'}: ${title}`}
+          endIcon={<Iconify icon="eva:arrow-forward-fill" width={18} />}
+          sx={{ flexShrink: 0, mr: -1, whiteSpace: 'nowrap' }}
+        >
           {actionLabel ?? 'View all'}
         </Button>
       )}

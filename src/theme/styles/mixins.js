@@ -3,9 +3,7 @@ import { checkboxClasses } from '@mui/material/Checkbox';
 import { menuItemClasses } from '@mui/material/MenuItem';
 import { autocompleteClasses } from '@mui/material/Autocomplete';
 
-import { CONFIG } from 'src/config-global';
-
-import { remToPx, varAlpha, mediaQueries } from './utils';
+import { remToPx, mediaQueries } from './utils';
 
 export const hideScrollX = {
   msOverflowStyle: 'none',
@@ -140,17 +138,8 @@ export function maxLine({ line, persistent }) {
 
 export function paper({ theme, color, dropdown }) {
   return {
-    ...bgBlur({
-      color: color ?? varAlpha(theme.vars.palette.background.paperChannel, 0.9),
-      blur: 20,
-    }),
-    backgroundImage: `url(${CONFIG.site.basePath}/assets/cyan-blur.png), url(${CONFIG.site.basePath}/assets/red-blur.png)`,
-    backgroundRepeat: 'no-repeat, no-repeat',
-    backgroundPosition: 'top right, left bottom',
-    backgroundSize: '50%, 50%',
-    ...(theme.direction === 'rtl' && {
-      backgroundPosition: 'top left, right bottom',
-    }),
+    backgroundColor: color ?? theme.vars.palette.background.paper,
+    backgroundImage: 'none',
     ...(dropdown && {
       padding: theme.spacing(0.5),
       boxShadow: theme.customShadows.dropdown,

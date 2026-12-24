@@ -75,7 +75,7 @@ function BannerDialog({ open, banner, onClose }) {
   }, [open, banner, reset]);
 
   const onSubmit = handleSubmit(async (data) => {
-    const payload = banner ? data : { ...data, artwork: { base: '#6B1F2B', accent: '#D4B98A', motif: 'damask' } };
+    const payload = banner ? data : { ...data, artwork: { base: '#12493B', accent: '#A7D3BE', motif: 'damask' } };
     const result = banner ? await updateBanner({ id: banner.id, ...payload }) : await createBanner(payload);
     if (result.error) {
       toast.error(result.error.message);
@@ -90,7 +90,7 @@ function BannerDialog({ open, banner, onClose }) {
       <Form methods={methods} onSubmit={onSubmit}>
         <DialogTitle>{banner ? 'Edit banner' : 'New banner'}</DialogTitle>
         <DialogContent dividers>
-          <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          <Typography variant="subtitle2" component="p">
             Preview
           </Typography>
           <PromoBanner compact disableLink banner={{ ...banner, ...values }} sx={{ mt: 1, mb: 3 }} />
@@ -176,7 +176,9 @@ export function BannersView() {
                       {banner.title}
                     </Typography>
                     <StatusChip status={state} />
-                    {featuredId === banner.id && <Chip size="small" color="secondary" variant="soft" label="On home page" icon={<Iconify icon="solar:home-2-bold" width={14} />} />}
+                    {featuredId === banner.id && (
+                      <Chip size="small" color="secondary" variant="soft" label="On home page" icon={<Iconify icon="solar:home-2-linear" width={14} />} />
+                    )}
                   </Stack>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {fShopDate(banner.startDate)} – {fShopDate(banner.endDate)} · links to {banner.ctaLink}
@@ -194,7 +196,7 @@ export function BannersView() {
                   />
                 </Tooltip>
                 <IconButton aria-label={`Edit ${banner.title}`} color="primary" onClick={() => setEditing(banner)}>
-                  <Iconify icon="solar:pen-bold" />
+                  <Iconify icon="solar:pen-linear" />
                 </IconButton>
                 <IconButton
                   aria-label={`Delete ${banner.title}`}
@@ -203,7 +205,7 @@ export function BannersView() {
                     confirm({ title: 'Delete banner?', content: `“${banner.title}” will be removed.`, successMessage: 'Banner deleted', onConfirm: () => deleteBanner(banner.id) })
                   }
                 >
-                  <Iconify icon="solar:trash-bin-trash-bold" />
+                  <Iconify icon="solar:trash-bin-trash-linear" />
                 </IconButton>
               </Stack>
             </Card>
@@ -220,7 +222,7 @@ export function BannersView() {
         links={[{ name: 'Banners' }]}
         actions={
           <>
-            <Button component={RouterLink} href={paths.admin.homepage} variant="outlined" color="inherit" startIcon={<Iconify icon="solar:monitor-smartphone-bold" />}>
+            <Button component={RouterLink} href={paths.admin.homepage} variant="outlined" color="inherit" startIcon={<Iconify icon="solar:monitor-smartphone-linear" />}>
               Homepage Content
             </Button>
             <Button variant="contained" color="primary" onClick={() => setEditing({})} startIcon={<Iconify icon="mingcute:add-line" />}>

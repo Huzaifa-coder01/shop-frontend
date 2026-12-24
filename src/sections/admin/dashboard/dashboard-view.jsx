@@ -26,25 +26,25 @@ import { useAdminSession } from 'src/features/admin/use-admin-session';
 import { useGetMessagesQuery, useGetDashboardQuery, useMarkMessageReadMutation } from 'src/store/Reducer/shop-api';
 
 const QUICK_ACTIONS = [
-  { label: 'Add Product', icon: 'solar:add-square-bold-duotone', href: paths.admin.products.new },
-  { label: 'Update Banner', icon: 'solar:gallery-wide-bold-duotone', href: paths.admin.banners },
-  { label: 'Manage Collections', icon: 'solar:bookmark-square-bold-duotone', href: paths.admin.collections },
-  { label: 'Add Coupon', icon: 'solar:ticket-sale-bold-duotone', href: paths.admin.coupons },
-  { label: 'Edit Homepage', icon: 'solar:monitor-smartphone-bold-duotone', href: paths.admin.homepage },
-  { label: 'View Orders', icon: 'solar:cart-large-2-bold-duotone', href: paths.admin.orders.root },
+  { label: 'Add Product', icon: 'solar:add-square-linear', href: paths.admin.products.new },
+  { label: 'Update Banner', icon: 'solar:gallery-wide-linear', href: paths.admin.banners },
+  { label: 'Manage Collections', icon: 'solar:bookmark-square-linear', href: paths.admin.collections },
+  { label: 'Add Coupon', icon: 'solar:ticket-sale-linear', href: paths.admin.coupons },
+  { label: 'Edit Homepage', icon: 'solar:monitor-smartphone-linear', href: paths.admin.homepage },
+  { label: 'View Orders', icon: 'solar:cart-large-2-linear', href: paths.admin.orders.root },
 ];
 
 const greeting = () => {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good Morning';
-  if (hour < 17) return 'Good Afternoon';
-  return 'Good Evening';
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
 };
 
 function SectionCard({ title, action, children, sx }) {
   return (
     <Card sx={{ ...adminCardSx, height: 1, ...sx }}>
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 3, pt: 2.5, pb: 1.5 }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: { xs: 2, md: 3 }, pt: 2.5, pb: 1.5 }}>
         <Typography variant="h6" component="h2">
           {title}
         </Typography>
@@ -78,7 +78,7 @@ export function DashboardView() {
       title: 'Total Sales',
       display: fPKR(kpis.totalSales),
       percent: kpis.salesChange,
-      icon: 'solar:wallet-money-bold-duotone',
+      icon: 'solar:wallet-money-linear',
       color: 'primary',
       href: paths.admin.reports,
       moduleLabel: 'Reports',
@@ -87,7 +87,7 @@ export function DashboardView() {
       title: 'Total Orders',
       total: kpis.totalOrders,
       percent: kpis.ordersChange,
-      icon: 'solar:cart-large-2-bold-duotone',
+      icon: 'solar:cart-large-2-linear',
       color: 'info',
       href: paths.admin.orders.root,
       moduleLabel: 'Orders',
@@ -96,7 +96,7 @@ export function DashboardView() {
       title: 'Total Products',
       total: kpis.totalProducts,
       percent: kpis.productsChange,
-      icon: 'solar:bag-4-bold-duotone',
+      icon: 'solar:bag-4-linear',
       color: 'secondary',
       href: paths.admin.products.root,
       moduleLabel: 'Products',
@@ -105,7 +105,7 @@ export function DashboardView() {
       title: 'Total Customers',
       total: kpis.totalCustomers,
       percent: kpis.customersChange,
-      icon: 'solar:users-group-rounded-bold-duotone',
+      icon: 'solar:users-group-rounded-linear',
       color: 'success',
       href: paths.admin.customers.root,
       moduleLabel: 'Customers',
@@ -114,7 +114,8 @@ export function DashboardView() {
       title: 'Pending Orders',
       total: kpis.pendingOrders,
       percent: kpis.pendingChange,
-      icon: 'solar:clock-circle-bold-duotone',
+      lowerIsBetter: true,
+      icon: 'solar:clock-circle-linear',
       color: 'warning',
       href: `${paths.admin.orders.root}?status=Pending`,
       moduleLabel: 'Pending orders',
@@ -123,7 +124,8 @@ export function DashboardView() {
       title: 'Low Stock Items',
       total: kpis.lowStock,
       percent: kpis.lowStockChange,
-      icon: 'solar:box-bold-duotone',
+      lowerIsBetter: true,
+      icon: 'solar:box-linear',
       color: 'error',
       href: `${paths.admin.products.root}?status=Low Stock`,
       moduleLabel: 'Low stock',
@@ -143,10 +145,10 @@ export function DashboardView() {
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} sx={{ mb: 4 }}>
         <Box>
           <Typography variant="h4" component="h1">
-            {greeting()}, {displayName} 👋
+            {greeting()}, {displayName}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {dayjs().format('dddd, D MMMM YYYY')} · Here’s what’s happening at New Insaf Cloth House today.
+            {dayjs().format('dddd, D MMMM YYYY')}
           </Typography>
         </Box>
         <Stack direction="row" spacing={1.5}>
@@ -173,25 +175,33 @@ export function DashboardView() {
         </Box>
 
         <Box sx={{ gridColumn: { lg: 'span 4' } }}>
-          <SectionCard title="Quick Actions">
-            <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: 'repeat(2, 1fr)', px: 3, pb: 3 }}>
+          <SectionCard title="Quick actions">
+            <Box
+              sx={{
+                display: 'grid',
+                columnGap: 1,
+                gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: 'minmax(0, 1fr)' },
+                px: { xs: 1, md: 2 },
+                pb: 2,
+              }}
+            >
               {QUICK_ACTIONS.map((action) => (
                 <ButtonBase
                   key={action.label}
                   component={RouterLink}
                   href={action.href}
                   sx={{
-                    p: 2,
-                    gap: 1,
+                    px: 1,
+                    gap: 1.5,
+                    minHeight: 52,
                     borderRadius: 1.5,
-                    flexDirection: 'column',
-                    bgcolor: 'background.neutral',
-                    transition: (theme) => theme.transitions.create(['background-color', 'transform']),
-                    '&:hover': { bgcolor: 'primary.lighter', transform: 'translateY(-2px)' },
+                    justifyContent: 'flex-start',
+                    transition: (theme) => theme.transitions.create('background-color'),
+                    '&:hover, &:focus-visible': { bgcolor: 'background.neutral' },
                   }}
                 >
-                  <Iconify icon={action.icon} width={30} sx={{ color: 'primary.main' }} />
-                  <Typography variant="subtitle2" sx={{ textAlign: 'center' }}>
+                  <Iconify icon={action.icon} width={22} sx={{ flexShrink: 0, color: 'primary.main' }} />
+                  <Typography variant="subtitle2" sx={{ textAlign: 'left' }}>
                     {action.label}
                   </Typography>
                 </ButtonBase>
@@ -211,7 +221,7 @@ export function DashboardView() {
             onRowClick={(o) => router.push(paths.admin.orders.details(o.id))}
             emptyTitle="No orders yet"
             toolbar={
-              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 3, pt: 2.5, pb: 1 }}>
+              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: { xs: 2, md: 3 }, pt: 2.5, pb: 1 }}>
                 <Typography variant="h6" component="h2">
                   Recent Orders
                 </Typography>
@@ -251,7 +261,7 @@ export function DashboardView() {
 
         <Box sx={{ gridColumn: { lg: 'span 6' } }}>
           <SectionCard title="Low Stock Products" action={viewAll(`${paths.admin.products.root}?status=Low Stock`)}>
-            <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />} sx={{ px: 3, pb: 2 }}>
+            <Stack divider={<Divider />} sx={{ px: { xs: 2, md: 3 }, pb: 2 }}>
               {(data?.lowStockProducts ?? []).map((product) => (
                 <Stack key={product.id} direction="row" alignItems="center" spacing={2} sx={{ py: 1.25 }}>
                   <ProductMedia product={product} ratio="1 / 1" sx={{ width: 44, borderRadius: 1, flexShrink: 0 }} />
@@ -274,7 +284,7 @@ export function DashboardView() {
               ))}
               {!isLoading && !data?.lowStockProducts?.length && (
                 <Typography variant="body2" sx={{ color: 'text.secondary', py: 2 }}>
-                  All products are well stocked. 🎉
+                  All products are well stocked.
                 </Typography>
               )}
             </Stack>
@@ -283,7 +293,7 @@ export function DashboardView() {
 
         <Box sx={{ gridColumn: { lg: 'span 6' } }}>
           <SectionCard title="Recent Customer Messages" action={<Chip size="small" label={`${messages.filter((m) => !m.read).length} unread`} />}>
-            <Stack divider={<Divider sx={{ borderStyle: 'dashed' }} />} sx={{ px: 3, pb: 2 }}>
+            <Stack divider={<Divider />} sx={{ px: { xs: 2, md: 3 }, pb: 2 }}>
               {messages.slice(0, 5).map((message) => (
                 <Stack key={message.id} direction="row" spacing={2} sx={{ py: 1.25 }}>
                   <Avatar sx={{ bgcolor: message.read ? 'background.neutral' : 'primary.lighter', color: 'primary.dark', fontSize: 14, fontWeight: 700 }}>
@@ -300,7 +310,7 @@ export function DashboardView() {
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                       {message.message}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       {fShopDateTime(message.date)}
                     </Typography>
                   </Box>

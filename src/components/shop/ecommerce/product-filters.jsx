@@ -11,11 +11,13 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-import { SEASONS, colorHex, SUIT_TYPES, FABRIC_TYPES, PRICE_RANGES, AVAILABILITY_OPTIONS } from 'src/utils/constants';
+import { SEASONS, SUIT_TYPES, FABRIC_TYPES, PRICE_RANGES, AVAILABILITY_OPTIONS } from 'src/utils/constants';
 
 import { Iconify } from 'src/components/iconify';
 
 import { FILTER_PARAMS, filterProducts } from 'src/features/products/filter-utils';
+
+import { Swatch } from '../common';
 
 const GROUPS = [
   { key: 'seasons', label: 'Season', options: SEASONS.map((v) => ({ id: v, label: v })) },
@@ -47,12 +49,12 @@ function ProductFiltersBase({ products = [], filters, lockedFilters = {}, onTogg
     }).length;
 
   return (
-    <Stack spacing={2.5} divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} aria-label="Product filters" component="section">
+    <Stack spacing={2.5} divider={<Divider flexItem />} aria-label="Product filters" component="section">
       <Stack direction="row" alignItems="center" justifyContent="space-between">
-        <Typography variant="h6" component="h2" sx={{ fontFamily: (theme) => theme.typography.h3.fontFamily }}>
+        <Typography variant="h6" component="h2">
           Filters
         </Typography>
-        <Button size="small" color="primary" onClick={onReset} disabled={!activeCount} startIcon={<Iconify icon="solar:restart-bold" width={16} />}>
+        <Button size="small" color="primary" onClick={onReset} disabled={!activeCount} startIcon={<Iconify icon="solar:restart-linear" width={16} />}>
           Clear all
         </Button>
       </Stack>
@@ -82,7 +84,7 @@ function ProductFiltersBase({ products = [], filters, lockedFilters = {}, onTogg
                   label={
                     <Stack direction="row" justifyContent="space-between" sx={{ width: 1 }}>
                       <Typography variant="body2">{option.label}</Typography>
-                      <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                         {count}
                       </Typography>
                     </Stack>
@@ -109,19 +111,14 @@ function ProductFiltersBase({ products = [], filters, lockedFilters = {}, onTogg
                     aria-label={`Color ${color}`}
                     aria-pressed={selected}
                     sx={{
-                      width: 30,
-                      height: 30,
-                      borderRadius: '50%',
-                      bgcolor: colorHex(color),
-                      border: (theme) => `solid 1px ${theme.vars.palette.divider}`,
-                      outline: selected ? '2px solid' : 'none',
-                      outlineColor: 'primary.main',
-                      outlineOffset: 2,
-                      color: 'common.white',
-                      '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'secondary.main' },
+                      p: 0.375,
+                      borderRadius: 1,
+                      outline: '2px solid',
+                      outlineColor: selected ? 'primary.main' : 'transparent',
+                      '&.Mui-focusVisible': { outlineColor: 'info.main' },
                     }}
                   >
-                    {selected && <Iconify icon="eva:checkmark-fill" width={16} sx={{ filter: 'drop-shadow(0 0 2px rgba(0,0,0,0.6))' }} />}
+                    <Swatch color={color} size={32} />
                   </ButtonBase>
                 </Tooltip>
               );

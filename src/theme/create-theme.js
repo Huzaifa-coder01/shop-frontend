@@ -11,7 +11,7 @@ export function createTheme(localeComponents, settings) {
     shadows: shadows(settings.colorScheme),
     customShadows: customShadows(settings.colorScheme),
     direction: settings.direction,
-    shape: { borderRadius: 8 },
+    shape: { borderRadius: 4 },
     components,
     typography: {
       ...typography,
@@ -23,26 +23,13 @@ export function createTheme(localeComponents, settings) {
 
   const updateTheme = updateCoreWithSettings(initialTheme, settings);
 
-  const theme = extendTheme(
-    updateTheme,
-    localeComponents,
-    updateComponentsWithSettings(settings),
-    overridesTheme
-  );
+  const theme = extendTheme(updateTheme, localeComponents, updateComponentsWithSettings(settings), overridesTheme);
 
   return theme;
 }
 
 function shouldSkipGeneratingVar(keys, value) {
-  const skipGlobalKeys = [
-    'mixins',
-    'overlays',
-    'direction',
-    'breakpoints',
-    'cssVarPrefix',
-    'unstable_sxConfig',
-    'typography',
-  ];
+  const skipGlobalKeys = ['mixins', 'overlays', 'direction', 'breakpoints', 'cssVarPrefix', 'unstable_sxConfig', 'typography'];
 
   const skipPaletteKeys = {
     global: ['tonalOffset', 'dividerChannel', 'contrastThreshold'],
@@ -61,4 +48,3 @@ function shouldSkipGeneratingVar(keys, value) {
 
   return keys.some((key) => skipGlobalKeys?.includes(key));
 }
-

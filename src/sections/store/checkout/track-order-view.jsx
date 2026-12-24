@@ -15,7 +15,7 @@ import { useSearchParams } from 'src/routes/hooks';
 import { normalizePhone } from 'src/utils/formatters';
 
 import { Iconify } from 'src/components/iconify';
-import { GoldDivider, ShopBreadcrumbs, OrderStatusTimeline } from 'src/components/shop/common';
+import { ShopBreadcrumbs, OrderStatusTimeline } from 'src/components/shop/common';
 
 import { useLazyGetOrderQuery } from 'src/store/Reducer/shop-api';
 
@@ -57,8 +57,7 @@ export function TrackOrderView() {
         <Typography variant="h2" component="h1">
           Track My Order
         </Typography>
-        <GoldDivider align="left" sx={{ my: 1.5 }} />
-        <Typography variant="body1" sx={{ color: 'text.secondary' }}>
+        <Typography variant="body1" sx={{ mt: 1, color: 'text.secondary' }}>
           Enter the order number from your confirmation (e.g. NIC-1001) and the phone number used at checkout.
         </Typography>
       </Box>
@@ -93,7 +92,7 @@ export function TrackOrderView() {
             variant="contained"
             color="primary"
             size="large"
-            startIcon={<Iconify icon="solar:magnifer-bold" />}
+            startIcon={<Iconify icon="eva:search-fill" />}
             sx={{ height: 54, flexShrink: 0, px: 3 }}
           >
             Track

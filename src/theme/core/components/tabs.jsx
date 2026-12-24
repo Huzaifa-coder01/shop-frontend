@@ -4,7 +4,6 @@ const MuiTabs = {
   defaultProps: {
     textColor: 'inherit',
     variant: 'scrollable',
-    allowScrollButtonsMobile: true,
   },
 
   styleOverrides: {
@@ -12,11 +11,15 @@ const MuiTabs = {
       ...(ownerState.variant !== 'fullWidth' && {
         gap: '24px',
         [theme.breakpoints.up('sm')]: {
-          gap: '40px',
+          gap: '32px',
         },
       }),
+      ...(ownerState.orientation === 'vertical' && {
+        gap: '4px',
+        [theme.breakpoints.up('sm')]: { gap: '4px' },
+      }),
     }),
-    indicator: { backgroundColor: 'currentColor' },
+    indicator: ({ theme }) => ({ backgroundColor: theme.vars.palette.primary.main }),
   },
 };
 

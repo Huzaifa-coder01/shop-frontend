@@ -72,6 +72,7 @@ export function SearchBar({ autoFocus, onDone, sx }) {
           }
         }}
         noOptionsText="No matching fabrics"
+        slotProps={{ popper: { placement: 'bottom-end', sx: { minWidth: { lg: 400 } } } }}
         renderOption={({ key, ...props }, option) => (
           <Box component="li" key={option.id} {...props}>
             <Stack direction="row" spacing={1.5} alignItems="center" sx={{ width: 1 }}>
@@ -84,7 +85,7 @@ export function SearchBar({ autoFocus, onDone, sx }) {
                   {option.fabricType} · {option.suitType}
                 </Typography>
               </Box>
-              <Typography variant="subtitle2" sx={{ color: 'primary.main', flexShrink: 0 }}>
+              <Typography variant="subtitle2" sx={{ flexShrink: 0 }}>
                 {fPKR(getEffectivePrice(option))}
               </Typography>
             </Stack>
@@ -95,16 +96,21 @@ export function SearchBar({ autoFocus, onDone, sx }) {
             {...inputParams}
             autoFocus={autoFocus}
             size="small"
-            placeholder="Search lawn, khaddar, 3 piece…"
+            placeholder="Search fabrics"
             inputProps={{ ...inputParams.inputProps, 'aria-label': 'Search products', enterKeyHint: 'search' }}
             InputProps={{
               ...inputParams.InputProps,
               startAdornment: (
                 <InputAdornment position="start">
-                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.secondary' }} />
                 </InputAdornment>
               ),
-              sx: { borderRadius: 5, bgcolor: 'background.paper', pl: '12px !important' },
+              sx: {
+                bgcolor: 'background.neutral',
+                pl: '12px !important',
+                '& .MuiOutlinedInput-notchedOutline': { borderColor: 'transparent' },
+                '&.Mui-focused': { bgcolor: 'background.paper' },
+              },
             }}
           />
         )}

@@ -1,6 +1,7 @@
 export * from './media';
 export * from './app-logo';
 export * from './fabric-art';
+export * from './textile';
 export * from './state-views';
 export * from './status-chip';
 export * from './price-display';

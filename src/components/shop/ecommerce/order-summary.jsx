@@ -109,7 +109,7 @@ export function OrderSummary({ totals, coupon, couponWarning, onApplyCoupon, onR
       component="section"
       aria-label={title}
     >
-      <Typography variant="h5" component="h2" sx={{ mb: 2.5, fontFamily: (theme) => theme.typography.h3.fontFamily }}>
+      <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
         {title}
       </Typography>
 
@@ -140,7 +140,7 @@ export function OrderSummary({ totals, coupon, couponWarning, onApplyCoupon, onR
           <LinearProgress
             variant="determinate"
             value={progress}
-            color={progress >= 100 ? 'success' : 'secondary'}
+            color={progress >= 100 ? 'success' : 'primary'}
             sx={{ mt: 0.75, height: 6, borderRadius: 1 }}
             aria-label="Progress towards free shipping"
           />
@@ -153,7 +153,7 @@ export function OrderSummary({ totals, coupon, couponWarning, onApplyCoupon, onR
         </Box>
       )}
 
-      <Divider sx={{ my: 2.5, borderStyle: 'dashed' }} />
+      <Divider sx={{ my: 2.5 }} />
 
       <SummaryRow label="Total" value={fPKR(totals.total)} emphasis />
       <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', textAlign: 'right', mt: 0.5 }}>
@@ -167,7 +167,7 @@ export function OrderSummary({ totals, coupon, couponWarning, onApplyCoupon, onR
       )}
 
       {footer ?? (
-        <Alert severity="info" icon={<Iconify icon="solar:hand-money-bold-duotone" />} sx={{ mt: 2.5, bgcolor: 'background.neutral', color: 'text.secondary' }}>
+        <Alert severity="info" icon={<Iconify icon="solar:hand-money-linear" />} sx={{ mt: 2.5, bgcolor: 'background.neutral', color: 'text.secondary' }}>
           Cash on Delivery available nationwide.
         </Alert>
       )}
